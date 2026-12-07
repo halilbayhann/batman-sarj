@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-07T07:34:31",
- "sure_sn": 48.5,
+ "calisma": "2026-12-07T08:52:22",
+ "sure_sn": 52.0,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,14 +22,14 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-07T07:34:31"
+   "tarih": "2026-12-07T08:52:22"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-07T07:34:31"
+   "tarih": "2026-12-07T08:52:22"
   }
  ],
  "firmalar": [

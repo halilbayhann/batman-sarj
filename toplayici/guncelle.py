@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import bankalar as B
+import indirim as IN
 import istasyonlar as I
 import okuyucu as O
 from firmalar import FIRMALAR
@@ -185,18 +186,37 @@ class Toplayici:
         return {"ac": ac, "dc": dc, "kanit": kanit, "yontem": yontem, "hata": eksik}
 
     # ---- kampanya ----
+    @staticmethod
+    def indirim_ekle(a, govde, html=None, taban=None):
+        """Kampanyaya okunabilen indirim koşullarını ekler (indirim.py). Banka/kart adı geçen kampanyada banka
+        koşulları da okunur (_banka_ind; topla.py banka kampanyası kaydına taşır)."""
+        try:
+            ind = IN.firma_kosullari(a.get("baslik") or "", govde or "")
+            if ind:
+                a["indirim"] = ind
+            if B.BANKA_ADI_RE.search(f"{a.get('baslik', '')} {a.get('ozet', '')}"):
+                bi = IN.banka_kosullari(a.get("baslik") or "", govde or "", html, taban)
+                if bi:
+                    a["_banka_ind"] = bi
+        except Exception:                       # koşul okunamadı: kampanya yine gösterilir, yalnız hesaba katılmaz
+            pass
+        return a
+
     def kampanya(self, f):
         k = f.get("kampanya")
         if not k:
             return {"kampanyalar": [], "kmp_url": None, "kmp_not": None}
         if k.get("tekil"):
-            d = O.kampanya_detay(k["tekil"], self.bugun)
+            son, html = O.indir(k["tekil"])
+            d = O.kampanya_detay(k["tekil"], self.bugun, onceden=(son, html))
+            govde = d.pop("govde", "")
+            d.pop("ozet_govde", None)
             d["link"] = k["tekil"]
-            return {"kampanyalar": [d], "kmp_url": k["tekil"], "kmp_not": None}
+            return {"kampanyalar": [self.indirim_ekle(d, govde, html, son)], "kmp_url": k["tekil"], "kmp_not": None}
         if k.get("cumle"):
             son, html = self.sayfa(f["fiyat_url"])
-            return {"kampanyalar": O.cumle_kampanyalari(O.metin(html, ana=True, nokta=True), f["fiyat_url"], self.bugun),
-                    "kmp_url": f["fiyat_url"], "kmp_not": None}
+            out = O.cumle_kampanyalari(O.metin(html, ana=True, nokta=True), f["fiyat_url"], self.bugun)
+            return {"kampanyalar": [self.indirim_ekle(a, a["baslik"]) for a in out], "kmp_url": f["fiyat_url"], "kmp_not": None}
         url = k["url"]
         if k.get("mod") == "yalniz_baglanti":
             return {"kampanyalar": [], "kmp_url": url,
@@ -228,16 +248,17 @@ class Toplayici:
         if k.get("detay") and adaylar:
             def ayrinti(a):
                 try:
-                    d = O.kampanya_detay(a["link"], self.bugun)
+                    son, html = O.indir(a["link"])
+                    d = O.kampanya_detay(a["link"], self.bugun, onceden=(son, html))
                 except Exception:
-                    return a
+                    return self.indirim_ekle(a, "")
                 if d["baslik"] and (len(a["baslik"]) < 8 or len(a["baslik"]) > 100):
                     a["baslik"] = d["baslik"]
                 a["ozet"], a["ozet_govde"] = d["ozet"], d["ozet_govde"]
                 if not a["bit"]:
                     a["bas"], a["bit"] = d["bas"], d["bit"]
                 a["bitti"] = a["bitti"] or d["bitti"]
-                return a
+                return self.indirim_ekle(a, d["govde"], html, son)
             with ThreadPoolExecutor(4) as ex:
                 adaylar = list(ex.map(ayrinti, adaylar))
             # Sitenin her sayfada aynı olan genel açıklaması → sayfa gövdesinden alınan özete geç
@@ -259,6 +280,8 @@ class Toplayici:
             a.pop("ozet_govde", None)
             if not a["baslik"]:
                 a["baslik"] = re.sub(r"[-_]+", " ", a["link"].rstrip("/").split("/")[-1]).strip().capitalize()
+            if not k.get("detay"):
+                self.indirim_ekle(a, "")
         return {"kampanyalar": adaylar, "kmp_url": url, "kmp_not": None}
 
     def kapat(self):

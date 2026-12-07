@@ -238,7 +238,8 @@ def _genel_baslik(a):
 
 
 def kampanya_detay(url, bugun=None, onceden=None):
-    """Kampanya ayrıntı sayfasından {baslik, ozet, bas, bit, bitti} çıkarır (düz indirme).
+    """Kampanya ayrıntı sayfasından {baslik, ozet, bas, bit, bitti, govde} çıkarır (düz indirme).
+    govde: sayfanın ana metni (indirim koşullarını okumak için; veri dosyasına yazılmaz).
     onceden=(son_url, html) verilirse yeniden indirilmez."""
     son, html = onceden or indir(url)
 
@@ -272,7 +273,7 @@ def kampanya_detay(url, bugun=None, onceden=None):
         ozet = ozet_govde
     bas, bit = kampanya_tarihleri(baslik, ozet, govde[:6000], bugun)
     return {"baslik": baslik, "ozet": kisalt(ozet), "ozet_govde": ozet_govde, "bas": bas, "bit": bit,
-            "bitti": bool(BITTI_RE.search(govde[:800]))}
+            "bitti": bool(BITTI_RE.search(govde[:800])), "govde": govde[:30000]}
 
 
 def cumle_kampanyalari(yazi, link, bugun=None):

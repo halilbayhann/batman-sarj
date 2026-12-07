@@ -16,6 +16,7 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import indirim as IN
 import okuyucu as O
 
 # grup: bankanın adı (sayfada kutu başlığı) · kart: kredi kartı markası
@@ -301,9 +302,17 @@ def banka_tara(b, bugun, sure=SINIRSIZ):
             return None
         tur = tur_bul(f"{baslik} {href}")
         bas, bit, bitti = (None, None, False) if tur == "kredi" else (d["bas"], d["bit"], bool(d["bitti"] or arsivde))
-        return {"banka": b["grup"] + (f" · {b['kart']}" if b.get("kart") else ""), "grup": b["grup"],
-                "baslik": baslik[:160], "ozet": d["ozet"], "link": href, "bas": bas, "bit": bit,
-                "bitti": bitti, "tur": tur, "kaynak": "banka"}
+        k = {"banka": b["grup"] + (f" · {b['kart']}" if b.get("kart") else ""), "grup": b["grup"],
+             "baslik": baslik[:160], "ozet": d["ozet"], "link": href, "bas": bas, "bit": bit,
+             "bitti": bitti, "tur": tur, "kaynak": "banka"}
+        if tur == "kart" and not bitti:
+            try:                                 # indirim koşulları (oran, tavan, geçerli firmalar…)
+                ind = IN.banka_kosullari(baslik, d["govde"], h2, s2, timeout=sure.zaman(20))
+                if ind:
+                    k["indirim"] = ind
+            except Exception:
+                pass
+        return k
 
     with ThreadPoolExecutor(4) as ex:
         out = [x for x in ex.map(ayrinti, secilen) if x]
@@ -388,6 +397,11 @@ def firma_kampanyasindan(firma_ad, k):
     banka = m.group(1)
     if banka.lower().startswith("kredi kart"):
         banka = "Kredi kartı"
-    return {"banka": f"{banka} × {firma_ad}", "grup": grup_bul(banka), "baslik": k.get("baslik", ""),
-            "ozet": k.get("ozet", ""), "link": k.get("link"), "bas": k.get("bas"), "bit": k.get("bit"),
-            "bitti": k.get("bitti", False), "tur": tur_bul(yazi), "kaynak": "firma"}
+    out = {"banka": f"{banka} × {firma_ad}", "grup": grup_bul(banka), "baslik": k.get("baslik", ""),
+           "ozet": k.get("ozet", ""), "link": k.get("link"), "bas": k.get("bas"), "bit": k.get("bit"),
+           "bitti": k.get("bitti", False), "tur": tur_bul(yazi), "kaynak": "firma"}
+    if k.get("_banka_ind"):
+        # şarj firmasının sitesindeki kart kampanyası yalnız o firmada geçer
+        out["indirim"] = dict(k["_banka_ind"], kapsam="liste", firmalar=[k["firmaId"]] if k.get("firmaId") else [],
+                              liste_kaynak="firma")
+    return out

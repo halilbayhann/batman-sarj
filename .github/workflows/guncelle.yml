@@ -33,6 +33,10 @@ jobs:
         with:
           python-version: "3.13"
 
+      # bankaların PDF'teki "kampanyaya dahil firmalar" listesi için; kurulamazsa toplayıcı PDF'siz çalışır
+      - name: PDF okuyucu
+        run: python -m pip install -q --disable-pip-version-check pypdf==5.4.0 || echo "::warning::pypdf kurulamadı; PDF firma listeleri okunmayacak"
+
       - name: Testler
         working-directory: toplayici
         run: python -X utf8 -m unittest discover -s test -p "test_*.py"

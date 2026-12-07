@@ -19,6 +19,19 @@ NASIL ÇALIŞIR
   Bilgisayardan: Actions › Güncelle › Run workflow.
 - Hiçbir aşamada yapay zekâ/token kullanılmaz; GitHub'ın ücretsiz kotası içinde kalır.
 
+İNDİRİMLERLE FİYAT
+- toplayici/indirim.py kampanya sayfalarının metninden koşulları çıkarır (k.indirim):
+  firma: oran, AC/DC, gün (ayın son günü, salı…), kişi (doğum günü, favori, Togg, Ford, müşteri, kod),
+  kapsam (tüm / listedeki istasyonlar → haritadaki konum anahtarı / seçili / Batman yok);
+  banka: oran ya da sabit ödül, alt-üst tutar, işlem/ay/toplam tavan, puan mı indirim mi, katılım,
+  geçerli firmalar (kampanya metninden ya da PDF listesinden; PDF için pypdf, iş akışında kurulur).
+- Uygulama hesaplar: bugün bu konumda herkese kendiliğinden geçen en iyi firma indirimi (birleşmez) →
+  üstüne seçili kartın (kart seçilmemişse en iyi bankanın) ödülü, indirimli tutar üzerinden.
+  Güne/kişiye bağlı olanlar "Koşula bağlı" altında, yalnız bugünkünden ucuzsa. En ucuz sıralaması
+  firma indirimini sayar, banka ödülünü saymaz (kartı olmayana yanlış olmasın).
+- Togg indirimi Aracım'da model Togg seçiliyse doğrudan uygulanır.
+- Eşleşmeyen indirimli istasyon "Kaynakların durumu › İndirim koşulları"nda 🟡 ile yazılır.
+
 DOĞRULAMA KAPISI (yanlış veri gösterilmesin diye)
 - Fiyat 3–40 TL/kWh dışındaysa kullanılmaz.
 - Son bilinen fiyattan %40'tan fazla fark: Araclo da aynısını söylemiyorsa bekletilir, eski fiyat + uyarı.
@@ -39,7 +52,7 @@ DOSYALAR
 - docs/veri/harita.json — internetsiz harita (TKGM ilçe sınırları, OpenStreetMap yolları)
 - toplayici/topla.py — ana toplayıcı (python topla.py | --pc | --istasyon-yenile)
 - toplayici/okuyucu.py, firmalar.py, istasyonlar.py, bankalar.py, guncelle.py, cdp.py — sarj-fiyatlari projesinden
-  (cdp.py Linux'ta Chrome'u da bulur), akaryakit.py — Opet/PO
+  (cdp.py Linux'ta Chrome'u da bulur), akaryakit.py — Opet/PO, indirim.py — kampanya koşulları
 - toplayici/durum/ — fiyat geçmişi, ilk görülme tarihleri ("Yeni" rozeti), istasyon önbelleği, sorunlar
 - toplayici/test/ — internetsiz testler:  cd toplayici  &  python -X utf8 -m unittest discover -s test
 - .github/workflows/guncelle.yml — günde 3 + elle güncelleme;  erisim-testi.yml — sunucudan hangi site açılıyor

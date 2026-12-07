@@ -123,11 +123,12 @@ button.satir:active, .satir.tik:active { background: var(--kart2); }
 .oneri-kart .rakam span { font-size: 12.5px; color: var(--soluk); }
 .oneri-kart .neden { font-size: 13.5px; margin-top: 10px; color: var(--yazi); }
 .ozet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.ozet { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 12px 13px; box-shadow: var(--golge); text-align: left; }
+.ozet { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 12px 13px; box-shadow: var(--golge); text-align: left; min-width: 0; }
 .ozet .e { font-size: 12.5px; color: var(--soluk); font-weight: 550; }
 .ozet .d { font-size: 22px; font-weight: 750; letter-spacing: -.02em; margin-top: 2px; }
 .ozet .d small { font-size: 12.5px; color: var(--soluk); font-weight: 500; }
 .ozet .a { font-size: 12.5px; color: var(--soluk); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ozet .a.iki { white-space: normal; }
 
 /* ---------- harita ---------- */
 .harita-kap { position: relative; height: 46vh; min-height: 280px; max-height: 520px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--cizgi); background: var(--harita-bg); }
@@ -196,6 +197,31 @@ dialog.alt-sayfa[open] { animation: yukari .22s cubic-bezier(.2,.8,.2,1); }
 .kmp .alt { font-size: 12.5px; color: var(--soluk); margin-top: 2px; }
 .kmp .gec { font-size: 12.5px; font-weight: 600; color: var(--vurgu-yazi); margin-top: 2px; }
 .kmp .gec.hayir { color: var(--soluk); font-weight: 500; }
+.kmp .kosul { font-size: 12.5px; color: var(--yazi); margin-top: 2px; }
+/* indirimler */
+.ind-renk, .satir .alt.ind-renk { color: var(--vurgu-yazi); }
+.satir .alt.ind-renk { font-weight: 650; }
+s { text-decoration-thickness: 1.5px; }
+.satir .sag s, .lf .fy s { color: var(--soluk); font-weight: 500; }
+.ind h3 .not { margin-left: auto; font-size: 12.5px; color: var(--soluk); font-weight: 500; }
+.ind-ozet { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin: 2px 0 6px; }
+.ind-ozet s { font-size: 16px; color: var(--soluk); }
+.ind-ozet .ok-ind { color: var(--soluk); }
+.ind-ozet > b { font-size: 26px; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; color: var(--vurgu-yazi); }
+.ind-ozet > b small { font-size: 13px; color: var(--soluk); font-weight: 500; letter-spacing: 0; }
+.ind-ozet .ind-tutar { flex-basis: 100%; font-size: 13px; color: var(--soluk); }
+.ind-ozet .ind-tutar b { color: var(--yazi); font-weight: 650; }
+.ind-adim, .ind-kosul { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0; border-top: 1px dashed var(--cizgi); font-size: 14px; }
+h4 + .ind-kosul { border-top: 0; }
+.ind-adim > div, .ind-kosul > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ind-adim .tik { color: var(--vurgu); font-weight: 800; flex: none; width: 14px; }
+.ind-adim .alt, .ind-kosul .alt { font-size: 12.5px; color: var(--soluk); margin-top: 2px; }
+.ind-adim .alt b { color: var(--yazi); }
+.ind-adim > div > a, .ind-kosul > div > a { color: var(--yazi); font-weight: 600; }
+.ind-kosul > b { flex: none; font-size: 15px; font-weight: 700; }
+.ind-ipucu { font-size: 13px; color: var(--soluk); margin-top: 8px; }
+.ind-ipucu b { color: var(--yazi); }
+.ind-not { font-size: 12px; color: var(--soluk); margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--cizgi); }
 .lf { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px dashed var(--cizgi); }
 .lf:first-of-type, h3 + .lf { border-top: 0; }
 .lf .orta { flex: 1; min-width: 0; }

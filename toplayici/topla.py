@@ -20,6 +20,7 @@ sys.path.insert(0, str(KOK))
 import akaryakit as A
 import bankalar as B
 import guncelle as G
+import indirim as IN
 import istasyonlar as I
 import okuyucu as O
 from firmalar import FIRMALAR
@@ -118,6 +119,37 @@ def lok_anahtari(l):
     """Konumun kalıcı kimliği: içindeki EPDK istasyon numaralarının en küçüğü (sıra numarası değişebilir)."""
     nolar = sorted(n for lf in l["firmalar"] for n in lf.get("nolar", []))
     return nolar[0] if nolar else f"{l['ad']}|{l.get('enlem')}|{l.get('boylam')}"
+
+
+# ───────────────────────── indirimler ─────────────────────────
+def istasyonlari_bagla(ind, lokasyonlar, fid):
+    """Firma kampanyasındaki il il listenin Batman satırlarını haritadaki konumların kalıcı anahtarına çevirir."""
+    if not ind or "batman" not in ind:
+        return
+    eslesen, eslesmeyen = IN.istasyon_eslestir(ind.pop("batman"), lokasyonlar, fid)
+    ind["istasyonlar"] = sorted({e["anahtar"] for e in eslesen})
+    fiyatli = {e["anahtar"]: {"tip": e["tip"], "fiyat": e["fiyat"]} for e in eslesen if e.get("fiyat")}
+    if fiyatli:
+        ind["istasyon_fiyat"] = fiyatli
+    if eslesmeyen:
+        ind["eslesmeyen"] = eslesmeyen
+
+
+def indirim_ozeti(firmalar, banka_kmp):
+    """Kaynak durumu satırı: kaç kampanyanın koşulu okundu, eşleşmeyen istasyon var mı → (durum, ayrıntı)."""
+    nf = sum(1 for f in firmalar for k in f["kampanyalar"] if k.get("indirim"))
+    kartlar = [k for k in banka_kmp if k.get("tur") == "kart" and not k.get("bitti")]
+    nb = sum(1 for k in kartlar if (k.get("indirim") or {}).get("kapsam") in ("tum", "liste"))
+    pdf = sum(1 for k in kartlar if (k.get("indirim") or {}).get("liste_kaynak") == "pdf")
+    eslesmeyen = [f"{f['ad']}: {a}" for f in firmalar for k in f["kampanyalar"] for a in (k.get("indirim") or {}).get("eslesmeyen", [])]
+    ayrinti = f"{nf} firma kampanyası, {nb}/{len(kartlar)} kart kampanyasının koşulu okundu"
+    if pdf:
+        ayrinti += f" ({pdf} firma listesi PDF'ten)"
+    if IN.pypdf is None and any(IN.LISTELI_RE.search(f"{k['baslik']} {k.get('ozet', '')}") for k in kartlar):
+        ayrinti += "; PDF okuyucu kurulu değil, PDF'teki firma listeleri okunmadı"
+    if eslesmeyen:
+        ayrinti += "; haritada eşleşmeyen indirimli istasyon: " + ", ".join(eslesmeyen)
+    return ("kismen" if eslesmeyen else "ok"), ayrinti
 
 
 # ───────────────────────── firma fiyatı birleştirme ─────────────────────────
@@ -335,6 +367,8 @@ def calistir(zorla_istasyon=False):
                   "kmp_hata": km["kmp_hata"] + " (önceki liste gösteriliyor)"}
         kayit.update(kampanyalar=km.get("kampanyalar", []), kmp_url=km.get("kmp_url") or (f.get("kampanya") or {}).get("url"),
                      kmp_not=km.get("kmp_not"), kmp_hata=km.get("kmp_hata"))
+        for k in kayit["kampanyalar"]:
+            istasyonlari_bagla(k.get("indirim"), il["lokasyonlar"], f["id"])
         if f["fiyat_mod"] in ("araclo", "yok"):
             okuma = "atlandi"
         elif r.get("ac") or r.get("dc"):
@@ -370,10 +404,17 @@ def calistir(zorla_istasyon=False):
     for x in cikti_firmalar:                     # şarj firmasının kampanyasında banka adı geçiyorsa bankaya da ekle
         for k in x["kampanyalar"]:
             b = B.firma_kampanyasindan(x["ad"], k)
+            if b:
+                if k.get("indirim"):
+                    k["indirim"]["banka"] = True     # kart kampanyası: firmanın kendi indirimi sayılmaz
+                if b.get("indirim"):
+                    b["indirim"]["firmalar"] = [x["id"]]
             if b and b["link"] not in linkler:
                 b["firma"] = x["id"]
                 banka["kampanyalar"].append(b)
                 linkler.add(b["link"])
+            k.pop("_banka_ind", None)
+    kaynak("İndirim koşulları", "indirim", *indirim_ozeti(cikti_firmalar, banka["kampanyalar"]), an.isoformat())
 
     # 5) yenilikler, değişiklikler, geçmiş
     tum_kmp = [k for x in cikti_firmalar for k in x["kampanyalar"]] + banka["kampanyalar"]

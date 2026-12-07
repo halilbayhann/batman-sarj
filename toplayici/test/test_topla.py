@@ -222,6 +222,11 @@ class VeriDosyasi(unittest.TestCase):
             self.assertTrue(T.fiyat_makul(f["ac"]) and T.fiyat_makul(f["dc"]))
             for g in f["gecmis"]:
                 self.assertEqual(len(g), 3)
+        # iç alanlar (sayfa metni, ham istasyon satırları) yayınlanmamalı
+        kmp = [k for f in v["firmalar"] for k in f["kampanyalar"]] + v["bankalar"]["kampanyalar"]
+        for k in kmp:
+            self.assertFalse({"govde", "ozet_govde", "_banka_ind"} & set(k), k.get("baslik"))
+            self.assertNotIn("batman", k.get("indirim") or {})
 
 
 if __name__ == "__main__":

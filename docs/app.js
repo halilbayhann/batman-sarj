@@ -135,12 +135,15 @@
   function lfAd(lf) { return lf.firma && FID[lf.firma] ? FID[lf.firma].ad : ilBas(lf.marka); }
   function ifFiyat(x, tip) { return x.f ? x.f[tip] : null; }
   function lfFiyat(lf, tip) { var f = lf.firma && FID[lf.firma]; return f ? f[tip] : null; }
+  // konumdaki en ucuz firma: p = herkese kendiliğinden geçen firma indirimiyle fiyat, taban = genel tarife
   function lokEnUcuz(l, tip) {
     var en = null;
     l.firmalar.forEach(function (lf) {
       if (!(tip === "dc" ? lf.dc_sayi : lf.ac_sayi)) return;
       var a = lfFiyat(lf, tip);
-      if (a && (!en || a[1] < en.a[1])) en = { lf: lf, a: a };
+      if (!a) return;
+      var fi = firmaIndirimHesap(lf.firma, l, tip);
+      if (!en || fi.fiyat < en.p) en = { lf: lf, a: a, p: fi.fiyat, taban: fi.taban, ind: fi.ana, tip: tip };
     });
     return en;
   }
@@ -180,6 +183,15 @@
   function kmpGecerlilik(k) {
     if (k.tur === "kredi") return { tur: "kredi", yazi: "Elektrikli araç kredisi", hepsi: [] };
     if (k.tur === "cekilis") return { tur: "cekilis", yazi: "Çekiliş", hepsi: [] };
+    var i = k.indirim, ek = i ? [i.ozel_kart ? "yalnız " + i.ozel_kart + " ile" : "", i.kart_notu || ""].filter(Boolean).join(", ") : "";
+    ek = ek ? " (" + ek + ")" : "";
+    if (i && i.kapsam === "tum") return { tur: "genel", evet: true, hepsi: [], yazi: "Tüm şarj istasyonlarında (Batman dahil)" + ek };
+    if (i && i.kapsam === "liste" && (i.firmalar || []).length) {
+      var ildeki = i.firmalar.filter(function (id) { return IL_FIRMA[id]; });
+      if (ildeki.length) return { tur: "firma", evet: true, hepsi: i.firmalar.slice(), yazi: "Batman'da geçerli: " + ildeki.map(function (id) { return ifAd(IL_FIRMA[id]) + " (" + IL_FIRMA[id].konum + " konum)"; }).join(", ") + ek };
+      var adlar = i.firmalar.map(function (id) { return FID[id] ? FID[id].ad : ((V.diger_firmalar || []).filter(function (x) { return x.id === id; })[0] || { ad: id }).ad; });
+      return { tur: "firma", evet: false, hepsi: i.firmalar.slice(), yazi: adlar.length > 3 ? "Listedeki " + adlar.length + " firmanın hiçbirinin Batman'da istasyonu yok" : adlar.join(", ") + " — Batman'da istasyonu yok" };
+    }
     var t = kucuk(k.baslik + " " + (k.ozet || "") + " " + (k.banka || ""));
     var anilan = ISIM_KALIP.filter(function (x) { return x.k.length > 2 && new RegExp("(^|[^a-zçğıöşü])" + x.k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-zçğıöşü]|$)").test(t); });
     var hepsi = anilan.map(function (x) { return x.id; }).filter(Boolean);
@@ -220,6 +232,8 @@
     return '<div class="kmp">' + ust + dis(k.link, esc(k.baslik), "bslk") +
       (k.yeni ? ' <span class="etiket yeni">Yeni</span>' : "") + (secenek.banka && kartimVar(k) ? ' <span class="etiket yesil">Kartın var</span>' : "") +
       '<div class="alt">' + esc(kisaBitis(k)) + (secenek.ozet !== false && k.ozet && kucuk(k.ozet).indexOf(kucuk(k.baslik).slice(0, 30)) < 0 ? " · " + esc(kisalt(k.ozet, secenek.uzun ? 220 : 120)) : "") + "</div>" +
+      (k.durum !== "bitti" && k.indirim ? (k.tur === "kart" ? (k.indirim.oran || k.indirim.sabit) && !k.indirim.belirsiz ? '<div class="kosul">' + esc(bankaKosulYazi(k.indirim)) + "</div>" : ""
+        : !k.indirim.banka && k.indirim.oran ? '<div class="kosul">' + esc(firmaKosulYazi(k.indirim)) + "</div>" : "") : "") +
       (g.yazi && k.tur === "kart" && secenek.gec !== false ? '<div class="gec' + (g.evet ? "" : " hayir") + '">' + (g.evet ? "✓ " : "") + esc(g.yazi) + "</div>" : "") + "</div>";
   }
   function bankaGruplari() {
@@ -229,6 +243,167 @@
     return gr;
   }
   function kartAdi(grup) { var t = (BANKA.taranan || []).filter(function (x) { return x.grup === grup; })[0]; return t && t.kart ? t.kart : ""; }
+
+  // ═════════════ İNDİRİMLER ═════════════
+  // Koşulları toplayıcı kampanya sayfalarından okur (k.indirim). Burada yalnız hesaplanır:
+  // ana fiyat = bugün, bu konumda, herkese kendiliğinden geçen en iyi firma indirimi (firma indirimleri birleşmez);
+  // üstüne kartla ödeyince bankanın vereceği ödül; kişiye/güne bağlı olanlar "koşula bağlı" diye ayrı gösterilir.
+  var GUN_ADI = ["pazar", "pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi"];
+  var KISI_YAZI = { dogum: "doğum gününde", favori: "favori istasyonunu seçersen", togg: "Togg sahiplerine", musteri: "firmanın müşterilerine",
+    kod: "indirim koduyla", ilk: "ilk şarja" };
+  function aktif(k) { return k.durum === "suruyor" || k.durum === "suresiz" || k.durum === "tarihsiz"; }
+  function gunUyar(g, d) {
+    d = d || new Date();
+    if (g === "ay_sonu") return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getDate() === 1;
+    if (g === "hafta_sonu") return d.getDay() === 0 || d.getDay() === 6;
+    return GUN_ADI[d.getDay()] === g;
+  }
+  function gunYazi(g) { return g === "ay_sonu" ? "ayın son günü" : g === "hafta_sonu" ? "hafta sonu" : g + " günleri"; }
+  function kisiYazi(x) { return KISI_YAZI[x] || (x.indexOf("marka:") === 0 ? buyukBas(x.slice(6)) + " sahiplerine" : x); }
+  function aracTogg() { return /^togg/.test(S.arac.model || ""); }
+  function firmaIndirimleri(fid) {
+    var f = FID[fid];
+    return f ? f.kampanyalar.filter(function (k) { var i = k.indirim; return i && !i.banka && aktif(k) && i.kapsam !== "batman_yok" && (i.oran || i.istasyon_fiyat); }) : [];
+  }
+  // tek firma kampanyası → { k, fiyat, kosul: [yazı], istasyon: [lok] } ya da null (bu konumda/tipte geçmez, ucuzlatmaz)
+  function indirimDegerlendir(k, l, tip, taban) {
+    var i = k.indirim, kosul = [], fiyat = null, ist = null;
+    if (i.tip && i.tip !== tip) return null;
+    if (i.kapsam === "istasyon") {
+      if (l) {
+        if ((i.istasyonlar || []).indexOf(l.anahtar) < 0) return null;
+        var sf = i.istasyon_fiyat && i.istasyon_fiyat[l.anahtar];
+        if (sf && sf.tip === tip && sf.fiyat > 0) fiyat = sf.fiyat;
+      } else {
+        ist = (i.istasyonlar || []).map(function (a) { return LOKA[a]; }).filter(Boolean);
+        if (!ist.length) return null;
+      }
+    } else if (i.kapsam === "secili") kosul.push("seçili istasyonlarda");
+    if (fiyat == null && i.oran) fiyat = Math.round(taban * (100 - i.oran)) / 100;
+    if (fiyat == null || !(fiyat < taban)) return null;
+    if (i.gun && !gunUyar(i.gun)) kosul.push(gunYazi(i.gun));
+    (i.kisi || []).forEach(function (x) { if (!(x === "togg" && aracTogg())) kosul.push(kisiYazi(x)); });
+    if (ist) kosul.push("yalnız " + (ist.length === 1 ? "şu istasyonda" : "şu " + ist.length + " istasyonda"));   // adlar bağlantı olarak ardından
+    return { k: k, fiyat: fiyat, kosul: kosul, istasyon: ist };
+  }
+  // firmanın bu konumda (l yoksa genelde) tip fiyatı → { taban, fiyat, ana, ayrica } ya da null (fiyat bilinmiyor)
+  function firmaIndirimHesap(fid, l, tip) {
+    var f = FID[fid], a = f && f[tip];
+    if (!a) return null;
+    var taban = a[1], ana = null, ayrica = [];
+    firmaIndirimleri(fid).forEach(function (k) {
+      var d = indirimDegerlendir(k, l, tip, taban);
+      if (!d) return;
+      if (!d.kosul.length) { if (!ana || d.fiyat < ana.fiyat) ana = d; }
+      else ayrica.push(d);
+    });
+    var simdi = ana ? ana.fiyat : taban;             // firma indirimleri birleşmez: bugünkünden ucuz olmayan koşullu indirim gereksiz
+    ayrica = ayrica.filter(function (d) { return d.fiyat < simdi; }).sort(function (x, y) { return x.fiyat - y.fiyat; });
+    return { taban: taban, fiyat: simdi, ana: ana, ayrica: ayrica };
+  }
+  function bankaUygun(k, fid) {
+    var i = k.indirim;
+    if (k.tur !== "kart" || !aktif(k) || !i || i.belirsiz || i.ozel_kart || !(i.oran || i.sabit)) return false;
+    return i.kapsam === "tum" || (i.kapsam === "liste" && (i.firmalar || []).indexOf(fid) >= 0);
+  }
+  function bankaOdul(i, tutar) {
+    if (i.alt && tutar < i.alt) return { odul: 0, eksik: i.alt - tutar };
+    if (i.ust && tutar >= i.ust) return { odul: 0, fazla: true };
+    var o = i.sabit || tutar * i.oran / 100;
+    [i.islem_tavan, i.tavan_ay, i.tavan].forEach(function (t) { if (t && o > t) o = t; });
+    return { odul: o };
+  }
+  // seçili kartlardan (kart seçilmemişse bütün bankalardan) bu tutara en çok ödül veren
+  function enIyiBanka(fid, tutar) {
+    var secili = !!(S.kartlar && S.kartlar.length);
+    var l = BANKA.kampanyalar.filter(function (k) { return bankaUygun(k, fid); })
+      .map(function (k) { var r = bankaOdul(k.indirim, tutar); return { k: k, odul: r.odul, eksik: r.eksik, benim: kartimVar(k) }; })
+      .sort(function (a, b) { return b.odul - a.odul || (b.benim ? 1 : 0) - (a.benim ? 1 : 0); });
+    var genel = l.filter(function (x) { return x.odul > 0; })[0] || null;
+    var benim = l.filter(function (x) { return x.benim && x.odul > 0; })[0] || null;
+    var ipucu = l.filter(function (x) { return !x.odul && x.eksik && (!secili || x.benim); }).sort(function (a, b) { return a.eksik - b.eksik; })[0] || null;
+    return { sec: secili ? benim : genel, genel: genel, secili: secili, ipucu: ipucu };
+  }
+  function indirimHesap(fid, l, tip, kwh) {
+    var fi = firmaIndirimHesap(fid, l, tip);
+    if (!fi) return null;
+    var tutar = fi.fiyat * kwh, b = enIyiBanka(fid, tutar), odul = b.sec ? b.sec.odul : 0;
+    return { taban: fi.taban, p1: fi.fiyat, ana: fi.ana, ayrica: fi.ayrica, banka: b, tutar: tutar, odul: odul, son: (tutar - odul) / kwh };
+  }
+  function bankaAdi(k) { return String(k.banka || "").replace(/\s*·\s*/, " "); }
+  function odulYazi(i, odul) { return tl(odul) + (i.odul === "puan" ? " puan" : " indirim"); }
+  function bankaKosulYazi(i) {
+    var p = [i.sabit ? tl(i.sabit) + (i.odul === "puan" ? " puan" : " indirim") : "%" + i.oran + (i.odul === "puan" ? " puan" : " indirim")];
+    if (i.alt) p.push(tl(i.alt) + " ve üzeri harcamaya");
+    if (i.ust) p.push(tl(i.ust) + " altı işlemlerde");
+    if (i.islem_tavan) p.push("işlem başına en çok " + tl(i.islem_tavan));
+    if (i.tavan_ay) p.push("ayda en çok " + tl(i.tavan_ay));
+    if (i.tavan) p.push("toplam en çok " + tl(i.tavan));
+    if (i.katilim) p.push("önce katılmak gerekir");
+    if (i.kart_notu) p.push(i.kart_notu);
+    return p.join(" · ");
+  }
+  function firmaKosulYazi(i) {
+    var p = ["%" + i.oran + (i.tip ? " " + i.tip.toUpperCase() : "")];
+    if (i.gun) p.push(gunYazi(i.gun));
+    (i.kisi || []).forEach(function (x) { p.push(kisiYazi(x)); });
+    if (i.kapsam === "istasyon") {
+      var ad = (i.istasyonlar || []).map(function (a) { return LOKA[a] ? LOKA[a].ad : null; }).filter(Boolean);
+      p.push(ad.length ? "Batman'da: " + ad.join(", ") : "Batman'daki istasyonu listede bulunamadı");
+    } else if (i.kapsam === "batman_yok") p.push("listede Batman'da istasyon yok");
+    else if (i.kapsam === "secili") p.push("seçili istasyonlarda");
+    if (i.otomatik && !(i.kisi || []).length) p.push("kendiliğinden uygulanır");
+    return p.join(" · ");
+  }
+  // indirim kutusu (firma ve konum sayfası): normal → indirimli fiyat, adımlar, koşula bağlı olanlar
+  function indirimBlok(fid, l, tip, kwh) {
+    var h = indirimHesap(fid, l, tip, kwh);
+    if (!h || !(h.ana || h.banka.sec || h.banka.genel || h.banka.ipucu || h.ayrica.length)) return "";
+    var f = FID[fid], b = h.banka, s = "";
+    var ucuz = h.son < h.taban - 0.004;
+    s += '<div class="blok ind"><h3>İndirimlerle · ' + tip.toUpperCase() + (l ? "" : ' <span class="not">' + esc(f.ad) + "</span>") + "</h3>";
+    if (ucuz) {
+      s += '<div class="ind-ozet"><s class="sayi">' + para(h.taban) + '</s><span class="ok-ind">→</span><b class="sayi">' + para(h.son) + "<small> ₺/kWh</small></b>" +
+        '<span class="ind-tutar sayi">' + sayiTr(kwh, 0) + " kWh ≈ <b>" + tl(h.son * kwh) + "</b> · normalde " + tl(h.taban * kwh) + "</span></div>";
+    } else {
+      s += '<div class="ind-ozet"><b class="sayi">' + para(h.taban) + '<small> ₺/kWh</small></b><span class="ind-tutar">Bugün ' + (l ? "burada" : "bu firmada") + " herkese geçen indirim yok.</span></div>";
+    }
+    if (h.ana) {
+      var i = h.ana.k.indirim;
+      s += '<div class="ind-adim"><span class="tik">✓</span><div>' + dis(h.ana.k.link, esc(kisalt(h.ana.k.baslik, 70))) +
+        '<div class="alt">' + (i.oran ? "%" + i.oran + " · " : "") + (i.gun ? "bugün " + gunYazi(i.gun).replace(/ günleri$/, "") + " · " : "") + ((i.kisi || []).indexOf("togg") >= 0 ? "Togg'un için · " : "") +
+        (i.otomatik ? "kendiliğinden uygulanır" : "koşulları kampanya sayfasında") + ' → <b class="sayi">' + para(h.p1) + " ₺</b></div></div></div>";
+    }
+    if (b.sec) {
+      var bi = b.sec.k.indirim;
+      s += '<div class="ind-adim"><span class="tik">✓</span><div><b>' + esc(bankaAdi(b.sec.k)) + "</b> ile öde " + (b.secili ? '<span class="etiket yesil">Kartın var</span>' : '<span class="etiket gri">kartın varsa</span>') +
+        " · " + dis(b.sec.k.link, "kampanya ↗") + '<div class="alt">' + esc(bankaKosulYazi(bi)) + " → bu şarjda <b>" + esc(odulYazi(bi, b.sec.odul)) + "</b></div></div></div>";
+    } else if (b.secili && b.genel) {
+      var gs = (h.tutar - b.genel.odul) / kwh;
+      s += '<div class="ind-ipucu">Seçtiğin kartlarla burada geçen kart kampanyası yok. <b>' + esc(bankaAdi(b.genel.k)) + "</b> kartıyla " + esc(odulYazi(b.genel.k.indirim, b.genel.odul)) +
+        ' → <b class="sayi">' + para(gs) + " ₺/kWh</b> olurdu · " + dis(b.genel.k.link, "kampanya ↗") + "</div>";
+    }
+    var ii = b.ipucu && b.ipucu.k.indirim, io = ii ? bankaOdul(ii, ii.alt).odul : 0;
+    if (ii && b.ipucu.eksik < h.tutar / 2 && io > (b.sec ? b.sec.odul : 0)) {    // alt sınıra yakın ve daha çok kazandırıyorsa
+      s +='<div class="ind-ipucu">' + esc(bankaAdi(b.ipucu.k)) + " " + tl(ii.alt) + " ve üzeri harcamada " + esc(odulYazi(ii, io)) + " veriyor; bu şarj " + tl(h.tutar) + " (" + tl(b.ipucu.eksik) + " eksik).</div>";
+    }
+    if (h.ayrica.length) {
+      s += "<h4>Koşula bağlı</h4>" + h.ayrica.map(function (d) {
+        var ist = d.istasyon ? d.istasyon.map(function (x) { return '<a href="#" data-lok="' + x.id + '">' + esc(x.ad) + "</a>"; }).join(", ") : "";
+        return '<div class="ind-kosul"><div>' + dis(d.k.link, esc(kisalt(d.k.baslik, 70))) + '<div class="alt">%' + d.k.indirim.oran + " · " +
+          esc(d.kosul.join(" · ")) + (ist ? ": " + ist : "") + '</div></div><b class="sayi">' + para(d.fiyat) + "</b></div>";
+      }).join("");
+    }
+    s += '<div class="ind-not">Koşullar kampanya sayfalarından otomatik okundu; firmanın kampanyaları birbiriyle birleşmez, en iyisi alındı. ' +
+      "Banka ödülü firmanın indirimli tutarı üzerinden hesaplandı. Şarjdan önce uygulamada ve kampanya sayfasında teyit et.</div></div>";
+    return s;
+  }
+  // öneri kartı ve listeler için tek satırlık banka notu
+  function bankaSatiri(fid, p, kwh) {
+    var b = enIyiBanka(fid, p * kwh);
+    if (!b.sec) return "";
+    return '<div class="ind-ipucu">💳 <b>' + esc(bankaAdi(b.sec.k)) + "</b> " + (b.secili ? "kartınla" : "kartıyla (varsa)") + " ödersen ≈ <b class=\"sayi\">" + para((p * kwh - b.sec.odul) / kwh) + " ₺/kWh</b> (" + esc(odulYazi(b.sec.k.indirim, b.sec.odul)) + ")</div>";
+  }
 
   // ═════════════ ÜST BİLGİ / ŞERİTLER ═════════════
   function ustBilgi() {
@@ -263,14 +438,16 @@
   function adaylar(tip) { return LOK.filter(function (l) { return l.halka && l.enlem != null && (tip === "dc" ? l.dc_sayi : l.ac_sayi); }); }
   function oneriKart(l, tip, baslik, ana, neden, kwh) {
     var en = lokEnUcuz(l, tip), m = lokMesafe(l);
-    var fiyat = en ? '<div class="rakam"><b class="sayi">' + para(en.a[1]) + "<small> ₺/kWh</small></b><span>" + esc(lfAd(en.lf)) + (en.a[0] < en.a[1] ? " · seçili yerlerde " + para(en.a[0]) : "") + "</span></div>" +
-      '<div class="rakam"><b class="sayi">' + tl(en.a[1] * kwh) + "</b><span>" + sayiTr(kwh, 0) + " kWh şarj</span></div>"
+    var fiyat = en ? '<div class="rakam"><b class="sayi' + (en.ind ? " ind-renk" : "") + '">' + para(en.p) + "<small> ₺/kWh</small></b><span>" + esc(lfAd(en.lf)) +
+      (en.ind ? " · kampanyalı, normalde " + para(en.taban) : en.a[0] < en.a[1] ? " · seçili yerlerde " + para(en.a[0]) : "") + "</span></div>" +
+      '<div class="rakam"><b class="sayi">' + tl(en.p * kwh) + "</b><span>" + sayiTr(kwh, 0) + " kWh şarj</span></div>"
       : '<div class="rakam"><b>—</b><span>fiyat uygulamada</span></div>';
     return '<div class="oneri-kart' + (ana ? " ana" : "") + '">' +
       '<div class="ust-satir">' + baslik + (l.yeni ? ' <span class="etiket yeni">Yeni</span>' : "") + "</div>" +
       '<h3>' + esc(l.ad) + "</h3>" +
       '<div class="firma">' + esc(l.ilce) + (m != null ? " · " + km(m * YOL_KATSAYI) + " (yaklaşık yol)" : "") + " · " + esc(lokSoket(l, tip)) + "</div>" +
       '<div class="rakamlar">' + fiyat + "</div>" +
+      (en && en.lf.firma ? bankaSatiri(en.lf.firma, en.p, kwh) : "") +
       (neden ? '<div class="neden">' + neden + "</div>" : "") +
       '<div class="dugmeler">' + dis(yolTarifi(l.enlem, l.boylam), "Yol tarifi ↗", "dugme" + (ana ? " ana" : "")) +
       '<button type="button" class="dugme" data-lok="' + l.id + '">Ayrıntı</button></div></div>';
@@ -280,8 +457,8 @@
     $("#kwh-not").textContent = kh.yazi;
     var l = adaylar(tip).map(function (lok) {
       var en = lokEnUcuz(lok, tip), m = r ? mesafe(r, [lok.enlem, lok.boylam]) * YOL_KATSAYI : null;
-      var sarj = en ? en.a[1] * kwh : null;
-      var yolTl = en && m != null ? 2 * (m / 1000) * tuk * en.a[1] : 0;
+      var sarj = en ? en.p * kwh : null;
+      var yolTl = en && m != null ? 2 * (m / 1000) * tuk * en.p : 0;
       return { l: lok, en: en, m: m, sarj: sarj, toplam: sarj == null ? null : sarj + yolTl };
     });
     var h = "";
@@ -325,7 +502,7 @@
     return '<div class="satir tik" data-lok="' + l.id + '" role="button" tabindex="0"><span class="nokta ' + lokTur(l) + '"></span><span class="orta"><span class="ad">' + esc(l.ad) +
       (l.yeni ? ' <span class="etiket yeni">Yeni</span>' : "") + (l.ozel ? ' <span class="etiket gri">Özel</span>' : "") + '</span><span class="alt">' + esc(l.ilce + " · " + firmalar) + "</span>" +
       '<span class="alt">' + esc([l.dc_sayi ? "DC " + l.dc_sayi : "", l.ac_sayi ? "AC " + l.ac_sayi : ""].filter(Boolean).join(" · ") + " soket" + (l.max_guc ? " · en çok " + Math.round(l.max_guc) + " kW" : "")) + "</span></span>" +
-      '<span class="sag">' + (en ? '<span class="fiyat sayi">' + para(en.a[1]) + '<small> ₺</small></span><span class="alt">' + (en.lf.dc_sayi && lfFiyat(en.lf, "dc") === en.a ? "DC" : "AC") + "</span>" : '<span class="alt">fiyat<br>uygulamada</span>') +
+      '<span class="sag">' + (en ? '<span class="fiyat sayi' + (en.ind ? " ind-renk" : "") + '">' + para(en.p) + '<small> ₺</small></span><span class="alt">' + (en.ind ? '<s class="sayi">' + para(en.taban) + "</s> " : "") + en.tip.toUpperCase() + "</span>" : '<span class="alt">fiyat<br>uygulamada</span>') +
       (m != null ? '<span class="alt">' + km(m * YOL_KATSAYI) + "</span>" : "") + "</span>" +
       '<button type="button" class="yildiz" data-fav="' + esc(l.anahtar) + '" aria-pressed="' + fav + '" aria-label="Favori">' + yildizSvg(fav) + "</button></div>";
   }
@@ -364,15 +541,28 @@
     $("#yenilikler").innerHTML = o.length ? '<div class="kart ic" style="font-size:14px">' + o.slice(0, 8).map(function (x) { return '<div style="padding:6px 0;border-top:1px dashed var(--cizgi)">' + x.h + ' <span class="alt" style="font-size:12px;color:var(--soluk)">' + esc(tarih(x.t)) + "</span></div>"; }).join("").replace('border-top:1px dashed var(--cizgi)', "") + "</div>"
       : '<div class="kart ic" style="font-size:14px;color:var(--soluk)">Son 30 günde yeni istasyon, yeni kampanya ya da fiyat değişikliği yok.</div>';
   }
+  // firmanın halka açık konumlarındaki en düşük fiyat (herkese kendiliğinden geçen indirimle) → { x, p, taban, ind, l } ya da null
+  function firmaEnUcuz(x, tip) {
+    if (!ifFiyat(x, tip)) return null;
+    var en = null;
+    x.lokler.forEach(function (l) {
+      var lf = l.firmalar.filter(function (z) { return lfKey(z) === x.key; })[0];
+      if (!lf || !lf.halka || !(tip === "dc" ? lf.dc_sayi : lf.ac_sayi)) return;
+      var fi = firmaIndirimHesap(x.f.id, l, tip);
+      if (!en || fi.fiyat < en.p) en = { x: x, p: fi.fiyat, taban: fi.taban, ind: fi.ana, l: fi.ana && fi.ana.k.indirim.kapsam === "istasyon" ? l : null };
+    });
+    return en;
+  }
   function enUcuzFirma(tip) {
-    return IL_FIRMALAR.filter(function (x) { return ifFiyat(x, tip) && (tip === "dc" ? x.dc : x.ac) && x.halkaKonum; })
-      .sort(function (a, b) { return ifFiyat(a, tip)[1] - ifFiyat(b, tip)[1]; })[0];
+    return IL_FIRMALAR.map(function (x) { return firmaEnUcuz(x, tip); }).filter(Boolean)
+      .sort(function (a, b) { return a.p - b.p || a.taban - b.taban; })[0] || null;
   }
   function ozetGrid() {
     var h = "";
     [["dc", "En ucuz hızlı (DC)"], ["ac", "En ucuz yavaş (AC)"]].forEach(function (t) {
-      var x = enUcuzFirma(t[0]);
-      h += '<button type="button" class="ozet" ' + (x ? 'data-firma="' + esc(x.key) + '"' : "") + '><div class="e">' + t[1] + "</div>" + (x ? '<div class="d sayi">' + para(ifFiyat(x, t[0])[1]) + "<small> ₺/kWh</small></div><div class=\"a\">" + esc(ifAd(x)) + " · " + x.lokler.filter(function (l) { return t[0] === "dc" ? l.dc_sayi : l.ac_sayi; }).length + " konum</div>" : '<div class="d">—</div>') + "</button>";
+      var e = enUcuzFirma(t[0]), x = e && e.x;
+      var alt = !e ? "" : e.l ? esc(ifAd(x)) + " · " + esc(e.l.ad) + " (kampanyalı)" : esc(ifAd(x)) + " · " + x.lokler.filter(function (l) { return t[0] === "dc" ? l.dc_sayi : l.ac_sayi; }).length + " konum" + (e.ind ? " · kampanyalı" : "");
+      h += '<button type="button" class="ozet" ' + (x ? 'data-firma="' + esc(x.key) + '"' : "") + '><div class="e">' + t[1] + "</div>" + (e ? '<div class="d sayi' + (e.ind ? " ind-renk" : "") + '">' + para(e.p) + "<small> ₺/kWh</small></div><div class=\"a" + (e.l ? " iki" : "") + "\">" + alt + "</div>" : '<div class="d">—</div>') + "</button>";
     });
     var halka = LOK.filter(function (l) { return l.halka; });
     h += '<button type="button" class="ozet" data-git="harita"><div class="e">Halka açık istasyon</div><div class="d sayi">' + halka.length + '<small> konum</small></div><div class="a">' + halka.filter(function (l) { return l.dc_sayi; }).length + " konumda DC var</div></button>";
@@ -433,7 +623,7 @@
       var x = lokEnUcuz(a, tip), y = lokEnUcuz(b, tip);
       if (!x && !y) return a.ad.localeCompare(b.ad, "tr");
       if (!x) return 1; if (!y) return -1;
-      return x.a[1] - y.a[1] || b.max_guc - a.max_guc;
+      return x.p - y.p || b.max_guc - a.max_guc;
     });
     $("#ist-bas").textContent = (S.ilce ? S.ilce + " · " : "") + l.length + " konum";
     $("#ist-not").textContent = r ? "yakından uzağa" : "ucuzdan pahalıya (" + tip.toUpperCase() + ")";
@@ -641,7 +831,12 @@
     $("#firma-liste").innerHTML = '<div class="liste">' + liste.map(function (x) {
       var a = ifFiyat(x, t), var_mi = t === "dc" ? x.dc : x.ac;
       var fiyat;
-      if (a && var_mi) { sira++; fiyat = '<span class="fiyat sayi">' + aralik(a) + '</span><span class="alt sayi">' + tl(a[1] * kh.kwh) + "</span>"; }
+      if (a && var_mi) {
+        sira++;
+        var ei = firmaEnUcuz(x, t);
+        fiyat = '<span class="fiyat sayi">' + aralik(a) + '</span><span class="alt sayi">' + tl(a[1] * kh.kwh) + "</span>" +
+          (ei && ei.ind ? '<span class="alt ind-renk sayi">kampanyalı ' + para(ei.p) + "</span>" : "");
+      }
       else if (!var_mi) fiyat = '<span class="alt">Batman\'da<br>' + t.toUpperCase() + " yok</span>";
       else fiyat = '<span class="alt">' + (x.f && x.f.durum === "yok" ? "fiyat<br>uygulamada" : "fiyat<br>bilinmiyor") + "</span>";
       var alt = x.konum + " konum · " + [x.dc ? x.dc + " DC" : "", x.ac ? x.ac + " AC" : ""].filter(Boolean).join(", ") + " soket" + (x.dcGuc ? " · " + Math.round(x.dcGuc) + " kW'a kadar" : "");
@@ -788,22 +983,23 @@
     h += '<div class="bolum-bas"><h2>Bir şarj kaç TL?</h2><span class="not sayi">' + esc(kh.yazi) + "</span></div><div class=\"blok\">";
     if (!a.batarya) h += '<div class="alt" style="margin-bottom:6px">Batarya girilmediği için 40 kWh varsayıldı.</div>';
     h += [["DC", dcF, "dc"], ["AC", acF, "ac"]].map(function (t) {
-      if (!t[1]) return "";
-      var p = ifFiyat(t[1], t[2]);
-      return '<div class="form-satir"><label>En ucuz ' + t[0] + "<small>" + esc(ifAd(t[1])) + " · " + para(p[1]) + ' ₺/kWh</small></label><b class="sayi" style="font-size:18px">' + tl(p[1] * kh.kwh) + "</b></div>";
+      var e = t[1];
+      if (!e) return "";
+      return '<div class="form-satir"><label>En ucuz ' + t[0] + "<small>" + esc(ifAd(e.x)) + (e.l ? " · " + esc(e.l.ad) : "") + " · " + para(e.p) + " ₺/kWh" + (e.ind ? " (kampanyalı, normalde " + para(e.taban) + ")" : "") +
+        '</small></label><b class="sayi" style="font-size:18px">' + tl(e.p * kh.kwh) + "</b></div>";
     }).join("") +
       (a.tuketim ? '<div class="alt" style="margin-top:6px">Bu enerjiyle yaklaşık <b>' + Math.round(kh.kwh / a.tuketim * 100) + " km</b> gidilir.</div>" : "") + "</div>";
     // 100 km karşılaştırması
     var yakitAd = { benzin: "Benzinli", motorin: "Dizel", lpg: "LPG'li" }[a.yakit] || "Benzinli";
     var satir = [];
-    if (dcF) satir.push(["Elektrik · DC", ifFiyat(dcF, "dc")[1] * a.tuketim, ""]);
-    if (acF) satir.push(["Elektrik · AC", ifFiyat(acF, "ac")[1] * a.tuketim, ""]);
+    if (dcF) satir.push(["Elektrik · DC", dcF.p * a.tuketim, ""]);
+    if (acF) satir.push(["Elektrik · AC", acF.p * a.tuketim, ""]);
     if (a.evTl > 0) satir.push(["Evde şarj", a.evTl * a.tuketim, ""]);
     if (y[a.yakit]) satir.push([yakitAd + " araç", y[a.yakit] * a.yakitTuk, "yakit"]);
     var enb = Math.max.apply(null, satir.map(function (s) { return s[1]; }).concat([1]));
     h += '<div class="bolum-bas"><h2>100 km kaç TL?</h2><span class="not">Batman fiyatlarıyla</span></div><div class="blok">' +
       satir.map(function (s) { return '<div class="cubuk-satir"><span>' + s[0] + '</span><span class="cubuk ' + s[2] + '" style="width:' + (s[1] / enb * 100).toFixed(1) + '%"></span><b>' + tl(s[1]) + "</b></div>"; }).join("") +
-      (y[a.yakit] && acF ? '<div class="alt" style="margin-top:6px">En ucuz AC ile 100 km, ' + yakitAd.toLocaleLowerCase("tr") + " araca göre <b>%" + Math.round((1 - ifFiyat(acF, "ac")[1] * a.tuketim / (y[a.yakit] * a.yakitTuk)) * 100) + "</b> daha ucuz.</div>" : "") +
+      (y[a.yakit] && acF ? '<div class="alt" style="margin-top:6px">En ucuz AC ile 100 km, ' + yakitAd.toLocaleLowerCase("tr") + " araca göre <b>%" + Math.round((1 - acF.p * a.tuketim / (y[a.yakit] * a.yakitTuk)) * 100) + "</b> daha ucuz.</div>" : "") +
       '<div class="form-satir" style="margin-top:6px"><label for="a-yakit">Karşılaştırılan araç</label><select id="a-yakit"><option value="benzin"' + (a.yakit === "benzin" ? " selected" : "") + '>Benzinli</option><option value="motorin"' + (a.yakit === "motorin" ? " selected" : "") + '>Dizel</option><option value="lpg"' + (a.yakit === "lpg" ? " selected" : "") + ">LPG'li</option></select></div>" +
       '<div class="form-satir"><label for="a-yakittuk">Yakıt tüketimi<small>litre / 100 km</small></label><input id="a-yakittuk" type="number" inputmode="decimal" step="0.1" min="2" max="25" value="' + a.yakitTuk + '"></div>' +
       '<div class="form-satir"><label for="a-ev">Ev elektriği<small>isteğe bağlı, ₺/kWh</small></label><input id="a-ev" type="number" inputmode="decimal" step="0.01" min="0" max="20" value="' + (a.evTl || "") + '" placeholder="—"></div>' +
@@ -887,16 +1083,20 @@
     var enDC = lokEnUcuz(l, "dc"), enAC = lokEnUcuz(l, "ac");
     h += '<div class="blok"><h3>Firmalar ve fiyatlar</h3>' + l.firmalar.map(function (lf) {
       var f = lf.firma && FID[lf.firma], fy = [];
+      var p = {};
       ["dc", "ac"].forEach(function (t) {
         if (!(t === "dc" ? lf.dc_sayi : lf.ac_sayi)) return;
-        var a = lfFiyat(lf, t);
-        fy.push("<span>" + t.toUpperCase() + " " + (a ? aralik(a) + " ₺" : f && f.durum === "yok" ? "uygulamada" : "?") + "</span>");
+        var a = lfFiyat(lf, t), fi = a ? firmaIndirimHesap(lf.firma, l, t) : null;
+        if (fi) p[t] = fi.fiyat;
+        fy.push("<span>" + t.toUpperCase() + " " + (fi && fi.ana ? '<s>' + para(fi.taban) + '</s> <b class="ind-renk">' + para(fi.fiyat) + "</b> ₺" : a ? aralik(a) + " ₺" : f && f.durum === "yok" ? "uygulamada" : "?") + "</span>");
       });
       var ucuz = (enDC && enDC.lf === lf) || (enAC && enAC.lf === lf);
-      var tutar = lfFiyat(lf, S.tip) && (S.tip === "dc" ? lf.dc_sayi : lf.ac_sayi) ? '<span class="alt">' + sayiTr(kh.kwh, 0) + " kWh ≈ " + tl(lfFiyat(lf, S.tip)[1] * kh.kwh) + "</span>" : "";
+      var tutar = p[S.tip] ? '<span class="alt">' + sayiTr(kh.kwh, 0) + " kWh ≈ " + tl(p[S.tip] * kh.kwh) + "</span>" : "";
       return '<div class="lf' + (ucuz ? " en-ucuz" : "") + '">' + avatar(lfAd(lf)) + '<div class="orta"><a href="#" class="ad" data-firma="' + esc(lfKey(lf)) + '">' + esc(lfAd(lf)) + " ›</a>" +
         '<div class="alt">' + esc(soketYazi(lf)) + (lf.ozel && !l.ozel ? " · özel" : "") + "</div>" + tutar + "</div>" + '<div class="fy sayi">' + fy.join("") + "</div></div>";
     }).join("") + "</div>";
+    var enS = S.tip === "dc" ? enDC || enAC : enAC || enDC;
+    if (enS && enS.lf.firma) h += indirimBlok(enS.lf.firma, l, enS.tip, kh.kwh);
     // burada geçen kampanyalar
     var ids = l.firmalar.map(function (lf) { return lf.firma; }).filter(Boolean);
     var fk = [];
@@ -934,6 +1134,10 @@
       return '<div class="fiyat-kutu' + (t[0] === S.tip ? " ana" : "") + '">' + ic + "</div>";
     }).join("") + "</div>";
     if (f && f.uyari) h += '<div class="serit uyari"><span>⚠️</span><div class="ic">' + esc(f.uyari) + "</div></div>";
+    if (f) {
+      var itip = x && !(S.tip === "dc" ? x.dc : x.ac) ? (S.tip === "dc" ? "ac" : "dc") : S.tip;
+      h += indirimBlok(f.id, null, itip, kh.kwh);
+    }
     // fiyat geçmişi
     if (f && f.gecmis && f.gecmis.length) {
       var gt = S.grafikTip || S.tip;

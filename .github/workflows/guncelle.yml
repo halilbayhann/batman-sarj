@@ -25,12 +25,16 @@ jobs:
     timeout-minutes: 20
     environment:
       name: github-pages
-      url: ${{ steps.yayin.outputs.page_url }}
+      url: ${{ steps.yayin.outputs.page_url || steps.yayin2.outputs.page_url }}
     env:
       TZ: Europe/Istanbul
       PYTHONIOENCODING: utf-8
     steps:
+      # ref: main → başlatıldığı anki değil, sırası gelince depodaki en son hâli alır
+      # (art arda iki istek gelirse ikincisi birincinin verisini görür, kaydederken çakışmaz)
       - uses: actions/checkout@v7
+        with:
+          ref: main
 
       # zamanlanmış çalışmada son güncelleme 45 dakikadan yeniyse (asıl ya da yedek çalışma yapmış) gerisi atlanır
       - name: Zaman denetimi
@@ -84,8 +88,13 @@ jobs:
             exit 0
           fi
           git commit -q -m "Veri $(date '+%d.%m.%Y %H:%M')"
+          # çakışmada bu çalışmanın (en yeni) verisi kazanır; takılan birleştirme bırakılıp yeniden denenir
           for i in 1 2 3; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            if git pull -q --rebase -X theirs origin main; then
+              git push -q origin HEAD:main && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
             sleep 5
           done
           echo "Depoya yazılamadı" && exit 1
@@ -98,8 +107,19 @@ jobs:
         with:
           path: docs
 
+      # GitHub ara sıra az önce yüklenen paketi bulamıyor ("Found 0 artifact(s)", 7 Ara 2026):
+      # ilk deneme düşerse 30 sn bekleyip bir kez daha dener; ikisi de düşerse çalışma kırmızı biter
       - id: yayin
         if: steps.zaman.outputs.atla != 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Yayın için bekle
+        if: steps.zaman.outputs.atla != 'true' && steps.yayin.outcome == 'failure'
+        run: sleep 30
+
+      - id: yayin2
+        if: steps.zaman.outputs.atla != 'true' && steps.yayin.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Sağlık denetimi

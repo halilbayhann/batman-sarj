@@ -1,8 +1,9 @@
 /* Batman Şarj — çevrimdışı önbellek.
    veri/durum: önce ağ (güncel olsun), ağ yoksa son kaydedilen.
    diğer her şey: önbellekten hemen, arkada tazele. */
-var AD = "bs-v1";
-var KABUK = ["./", "index.html", "app.css?v=1", "app.js?v=1", "manifest.webmanifest", "ikon/ikon-192.png", "ikon/apple-touch-icon.png", "veri/harita.json?v=1", "veri/veri.json", "veri/durum.json"];
+// app.js / app.css değişince: index.html'deki ?v= ile buradaki sürümü birlikte artır
+var AD = "bs-v2";
+var KABUK = ["./", "index.html", "app.css?v=1", "app.js?v=2", "manifest.webmanifest", "ikon/ikon-192.png", "ikon/apple-touch-icon.png", "veri/harita.json?v=1", "veri/veri.json", "veri/durum.json"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(AD).then(function (c) { return c.addAll(KABUK); }).then(function () { return self.skipWaiting(); }));

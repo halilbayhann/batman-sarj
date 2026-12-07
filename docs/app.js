@@ -247,7 +247,7 @@
     var h = "";
     if (navigator.onLine === false) h += '<div class="serit uyari"><span>📶</span><div class="ic"><b>İnternet yok.</b> Son kaydedilen veriler gösteriliyor' + (D ? " (" + tarih(D.calisma) + " " + saat(D.calisma) + ")" : "") + ".</div></div>";
     else if (D && saatFarki(D.calisma) > ESKI_SAAT && !bekleniyor()) h += '<div class="serit uyari"><span>⏱</span><div class="ic"><b>Veriler ' + once(D.calisma) + ' güncellendi.</b> Otomatik güncelleme gecikmiş olabilir; sağ üstteki ↻ ile şimdi güncelleyebilirsin.</div></div>';
-    if (bekleniyor()) h += '<div class="serit bilgi"><span>↻</span><div class="ic"><b>Güncelleme istendi.</b> Sunucu siteleri okuyor; yeni veri 2–3 dakikada kendiliğinden gelir.<div class="alt" id="guncelle-durum" style="font-size:12.5px;color:var(--soluk)"></div></div></div>';
+    if (bekleniyor()) h += '<div class="serit bilgi"><span>↻</span><div class="ic"><b>Güncelleme istendi.</b> Sunucu siteleri okuyor; yeni veri 2–3 dakikada kendiliğinden gelir, sayfayı açık tutman yeter.<div class="alt" id="guncelle-durum" style="font-size:12.5px;color:var(--soluk)"></div></div></div>';
     $("#seritler").innerHTML = h;
   }
 
@@ -662,9 +662,11 @@
     if (S.kmp === "kartlarim") h = kartlarimHTML();
     else if (S.kmp === "bankalar") h = bankalarHTML();
     else if (S.kmp === "firmalar") h = firmaKampanyaHTML();
-    else h = instagramHTML();
     $("#kmp-icerik").innerHTML = h;
-    if (S.kmp === "instagram") instagramYukle();
+    // Instagram çerçevesi bir kez kurulur, sonra yalnız gizlenip gösterilir (her geçişte yeniden yüklenmesin)
+    var ig = $("#ig-kap");
+    ig.hidden = S.kmp !== "instagram";
+    if (S.kmp === "instagram" && !ig.dataset.kuruldu) { ig.innerHTML = instagramHTML(); instagramYukle(); }
   }
   function kartSecHTML() {
     var sec = S.kartlar || [];
@@ -755,6 +757,7 @@
     var kap = $("#ig-ic");
     if (!kap) return;
     if (navigator.onLine === false) { kap.innerHTML = '<div class="bos">İnternet yok — paylaşımlar görünmüyor.</div>'; return; }
+    $("#ig-kap").dataset.kuruldu = "1";
     kap.innerHTML = '<iframe src="https://www.instagram.com/sarj.kampanyasi/embed/" title="Instagram @sarj.kampanyasi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   }
   function kampanyaRozeti() {
@@ -1061,7 +1064,7 @@
       "<li><b>Başlıklar</b> → <i>Authorization</i> = <kbd>Bearer </kbd> + kopyaladığın anahtar; <i>Accept</i> = <kbd>application/vnd.github+json</kbd></li>" +
       "<li><b>İstek Gövdesi</b>: <i>JSON</i> → yeni alan: anahtar <kbd>ref</kbd>, değer <kbd>main</kbd>.</li>" +
       "<li>Bitti. İstersen paylaş menüsünden <b>Ana Ekrana Ekle</b>.</li></ol></div>" +
-      '<div class="blok"><h3>3. Dene</h3><div style="font-size:14px">Aşağıdaki düğme Kestirme\'yi çalıştırır. 2–3 dakika içinde üstte “Güncellendi az önce” görünmeli.</div>' +
+      '<div class="blok"><h3>3. Dene</h3><div style="font-size:14px">Aşağıdaki düğme Kestirme\'yi çalıştırır. Kestirmeler uygulaması açılıp “bitti” deyince <b>Batman Şarj\'a geri dön</b>; 2–3 dakika içinde üstte “Güncellendi az önce” görünür.</div>' +
       '<div class="dugmeler"><button type="button" class="dugme ana tam" data-kestirme-tamam>Kurdum, şimdi güncelle</button></div></div>' +
       '<p class="dipnot">Anahtarın süresi dolunca (1 yıl) aynı adımlarla yenisini oluşturup Kestirme\'deki Authorization değerini değiştirmen yeter. Telefon kaybolursa GitHub › Settings › Personal access tokens\'tan silebilirsin.</p>';
     altAc('<div class="orta"><h2>Şimdi güncelle</h2><div class="alt">bir kerelik kurulum</div></div>', h, { tur: "kestirme" });
@@ -1219,13 +1222,14 @@
 
   // ═════════════ BAŞLAT ═════════════
   function yukle() {
+    // indirme hatası ayrı ele alınır; çizimde çıkan bir hata yutulmaz (konsolda görünür)
     return Promise.all([getir("veri/veri.json", true), getir("veri/durum.json", true).catch(function () { return null; })]).then(function (r) {
       V = r[0]; D = r[1];
       hazirla();
       $("#yukleniyor").hidden = true;
       ciz();
       if (!$('.sayfa:not([hidden])')) sekmeAc(S.sekme);
-    }).catch(function (e) {
+    }, function (e) {
       if (V) { seritler(); return; }
       $("#yukleniyor").innerHTML = "Veriler alınamadı (" + esc(e.message) + ").<br>İnternet bağlantını kontrol edip tekrar dene.<div class=\"dugmeler\" style=\"justify-content:center\"><button type=\"button\" class=\"dugme ana\" onclick=\"location.reload()\">Tekrar dene</button></div>";
     });

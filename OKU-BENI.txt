@@ -1,0 +1,49 @@
+BATMAN ŞARJ — iPhone için şarj istasyonu, fiyat ve kampanya uygulaması
+=====================================================================
+
+Adres (iPhone Safari'de aç → Paylaş → Ana Ekrana Ekle):
+  https://halilbayhann.github.io/batman-sarj/
+
+Kaynak kodu ve çalıştırmalar:
+  https://github.com/halilbayhann/batman-sarj
+  https://github.com/halilbayhann/batman-sarj/actions
+
+NASIL ÇALIŞIR
+-------------
+- GitHub sunucusu her gün 07:00, 13:00, 19:00'da (Türkiye) toplayici/topla.py'yi çalıştırır:
+  EPDK istasyon listesi, 15 firmanın fiyat ve kampanya sayfası, 12 banka, Araclo, Opet/Petrol Ofisi.
+  Sonuç docs/veri/veri.json (yalnız veri değişince değişir) ve docs/veri/durum.json (her çalıştırmada).
+- Sayfa (docs/) GitHub Pages'te yayınlanır; telefonda internetsiz de açılır (son kaydedilen veriyle).
+- Elle güncelleme: uygulamadaki ↻ düğmesi iPhone'daki "Batman Şarj Güncelle" Kestirmesini çalıştırır.
+  Kurulum adımları uygulamanın içinde (Aracım › Kestirme kurulumu). Anahtar yalnız telefondaki Kestirmede durur.
+  Bilgisayardan: Actions › Güncelle › Run workflow.
+- Hiçbir aşamada yapay zekâ/token kullanılmaz; GitHub'ın ücretsiz kotası içinde kalır.
+
+DOĞRULAMA KAPISI (yanlış veri gösterilmesin diye)
+- Fiyat 3–40 TL/kWh dışındaysa kullanılmaz.
+- Son bilinen fiyattan %40'tan fazla fark: Araclo da aynısını söylemiyorsa bekletilir, eski fiyat + uyarı.
+- EPDK listesi öncekinin %70'inden kısaysa eski liste gösterilir.
+- Banka taraması başarısızsa önceki tarama; akaryakıt okunamazsa son bilinen.
+- Firma sitesi okunamazsa sıra: bilgisayardan okunan (14 günden yeniyse) → Araclo → son bilinen.
+- Yeni bir sorun çıkarsa çalıştırma kırmızı biter → GitHub e-posta atar (aynı sorun için bir kez).
+
+GITHUB'IN AÇAMADIĞI SİTELER (Promaster 403, TÜVTÜRK zaman aşımı, Eşarj)
+- PC-Fiyat-Gonder.bat bu bilgisayardan okur, toplayici/durum/pc_fiyat.json'ı gönderir, güncellemeyi başlatır.
+  Ayrı bir kopyada çalışır (toplayici\yerel\pc-kopya); bu klasördeki dosyalara dokunmaz.
+- Haftada bir çalıştırmak yeter (fiyat 14 günden eskiyse "güncellenemedi" sorunu sayılır).
+- Sessiz: PC-Fiyat-Gonder.bat /sessiz  (Görev Zamanlayıcı'ya eklenebilir)
+
+DOSYALAR
+- docs/index.html, app.css, app.js, sw.js, manifest.webmanifest, ikon/ — uygulama
+  app.js ya da app.css değişince index.html'deki ?v= ve sw.js'deki sürümü birlikte artır (telefon önbelleği yenilensin).
+- docs/veri/harita.json — internetsiz harita (TKGM ilçe sınırları, OpenStreetMap yolları)
+- toplayici/topla.py — ana toplayıcı (python topla.py | --pc | --istasyon-yenile)
+- toplayici/okuyucu.py, firmalar.py, istasyonlar.py, bankalar.py, guncelle.py, cdp.py — sarj-fiyatlari projesinden
+  (cdp.py Linux'ta Chrome'u da bulur), akaryakit.py — Opet/PO
+- toplayici/durum/ — fiyat geçmişi, ilk görülme tarihleri ("Yeni" rozeti), istasyon önbelleği, sorunlar
+- toplayici/test/ — internetsiz testler:  cd toplayici  &  python -X utf8 -m unittest discover -s test
+- .github/workflows/guncelle.yml — günde 3 + elle güncelleme;  erisim-testi.yml — sunucudan hangi site açılıyor
+
+TERCİHLER (favoriler, kartlar, araç, konum) yalnız telefonda (localStorage) saklanır; sunucuya gitmez.
+
+SONRAYA: Telegram bildirimi (durum.json'daki "yeni_sorunlar" ve "degisiklikler" hazır), yol üstü şarj.

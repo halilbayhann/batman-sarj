@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-07T08:53:37",
- "sure_sn": 41.7,
+ "calisma": "2026-12-07T11:01:33",
+ "sure_sn": 39.0,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,14 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-07T08:53:37"
+   "tarih": "2026-12-07T11:01:33"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-07T08:53:37"
+   "tarih": "2026-12-07T11:01:33"
+  },
+  {
+   "ad": "İndirim koşulları",
+   "tur": "indirim",
+   "durum": "ok",
+   "ayrinti": "11 firma kampanyası, 9/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-07T11:01:33"
   }
  ],
  "firmalar": [
@@ -100,10 +107,10 @@
   {
    "id": "sarjmatik",
    "ad": "Şarjmatik",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "eski",
+   "hata": "Site 500 hatası verdi",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "trugo",
@@ -157,5 +164,6 @@
  "sorunlar": [],
  "yeni_sorunlar": [],
  "yeni_sorun": false,
- "veri_tarihi": "2026-12-07T07:14:53"
+ "veri_degisti": true,
+ "veri_tarihi": "2026-12-07T11:01:33"
 }

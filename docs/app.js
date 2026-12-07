@@ -672,6 +672,9 @@
     } else {
       $("#h-telif").textContent = "Harita çizimi yüklenemedi — yalnız noktalar";
     }
+    // istasyon iğnesi: tepesi (0,0)'da; başı (0,-17) merkezli; içine logo ya da şimşek
+    h += '<defs><clipPath id="h-kirp"><circle cx="0" cy="-17" r="8.6"/></clipPath>' +
+      '<path id="h-simsek" d="M1.6,-24 L-4.2,-15.8 H-0.4 L-1.6,-10 L4.2,-18.4 H0.4 Z"/></defs>';
     h += '<g id="h-isaret"></g>';
     svg.innerHTML = h;
     HR.kur = true;
@@ -707,8 +710,8 @@
     if (olculur(b)) { HR.px = b; HR.en = v[2] / b[0]; }
     HR.svg.classList.toggle("uzak", v[2] > 260);
     $$("#harita .olc").forEach(function (t) {
-      // yer adları noktanın 16 px üstüne: merkezdeki istasyon işaretlerinin altında kalmasın
-      t.setAttribute("x", t.dataset.x); t.setAttribute("y", parseFloat(t.dataset.y) - (t.dataset.ust ? 16 * HR.en : 0));
+      // yer adları noktanın 19 px altına: istasyon iğneleri noktadan yukarı uzandığı için onların altında kalmasın
+      t.setAttribute("x", t.dataset.x); t.setAttribute("y", parseFloat(t.dataset.y) + (t.dataset.ust ? 19 * HR.en : 0));
       t.setAttribute("font-size", (parseFloat(t.dataset.fs) * HR.en).toFixed(3));
       t.style.strokeWidth = (3 * HR.en) + "px";
     });
@@ -719,11 +722,21 @@
     var gorunen = {};
     suzulmus().forEach(function (l) { gorunen[l.id] = 1; });
     var liste = LOK.filter(function (l) { return l.enlem != null && (gorunen[l.id] || S.ozel || !l.ozel); });
-    liste.sort(function (a, b) { return (gorunen[a.id] ? 1 : 0) - (gorunen[b.id] ? 1 : 0) || (a.dc_sayi ? 1 : 0) - (b.dc_sayi ? 1 : 0); });
+    // önce soluklar, sonra kuzeyden güneye (alttaki iğne üsttekinin önünde), seçili en önde
+    liste.sort(function (a, b) {
+      return (gorunen[a.id] ? 1 : 0) - (gorunen[b.id] ? 1 : 0) || (S.secili === a.id ? 1 : 0) - (S.secili === b.id ? 1 : 0) || b.enlem - a.enlem;
+    });
+    var nl = LOGO_SIRA.length;
     var h = liste.map(function (l) {
-      var r = l.dc_sayi ? (l.max_guc >= 150 ? 11 : 9.5) : 8, n = l.firmalar.length;
+      var n = l.firmalar.length, i = n === 1 ? LOGO_SIRA.indexOf(l.firmalar[0].firma) : -1;
+      var ic = i >= 0
+        ? '<circle class="ic-zemin" cx="0" cy="-17" r="8.6"/><g clip-path="url(#h-kirp)"><svg x="-8.6" y="-25.6" width="17.2" height="17.2" viewBox="' + i * 96 + ' 0 96 96">' +
+          '<image href="ikon/firmalar.jpg?v=1" width="' + nl * 96 + '" height="96"/></svg></g>'
+        : '<use href="#h-simsek" class="simsek"/>';
       return '<g class="isar ' + lokTur(l) + (gorunen[l.id] ? "" : " soluk") + (l.yeni ? " yeni" : "") + (S.secili === l.id ? " secili" : "") + '" data-id="' + l.id + '" data-x="' + hx(l.boylam).toFixed(2) + '" data-y="' + hy(l.enlem).toFixed(2) + '">' +
-        '<circle class="hedef" r="20"/><circle class="dis" r="' + r + '"/>' + (n > 1 ? '<text font-size="10.5">' + n + "</text>" : "") + "</g>";
+        '<ellipse class="golge" rx="4.5" ry="1.8"/><g' + (l.max_guc >= 150 ? ' transform="scale(1.15)"' : "") + '>' +
+        '<circle class="hedef" cy="-15" r="19"/><path class="ign" d="M0,0 C-3,-5 -11,-10 -11,-17 A11,11 0 1 1 11,-17 C11,-10 3,-5 0,0 Z"/>' + ic +
+        (n > 1 ? '<g class="rozet"><circle cx="9.5" cy="-26" r="6.5"/><text x="9.5" y="-26" font-size="9">' + n + "</text></g>" : "") + "</g></g>";
     }).join("");
     if (S.konum) h += '<g class="isar h-ben" data-x="' + hx(S.konum.lo).toFixed(2) + '" data-y="' + hy(S.konum.la).toFixed(2) + '"><circle class="hale" r="16"/><circle r="7"/></g>';
     var r = refKonum();

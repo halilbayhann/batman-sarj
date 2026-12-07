@@ -146,12 +146,16 @@ button.satir:active, .satir.tik:active { background: var(--kart2); }
 .h-su { fill: none; stroke: var(--harita-su); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
 .h-yer { fill: var(--harita-yazi); font-weight: 650; paint-order: stroke; stroke: var(--harita-bg); text-anchor: middle; pointer-events: none; }
 .h-ilce-ad { fill: var(--harita-yazi); opacity: .55; font-weight: 600; text-anchor: middle; pointer-events: none; letter-spacing: .08em; }
-.isar circle.dis { stroke: #fff; stroke-width: 2; }
 .isar circle.hedef { fill: transparent; }
-.isar.dc circle.dis { fill: var(--vurgu); } .isar.ac circle.dis { fill: var(--mavi); } .isar.ozel circle.dis { fill: #8a939d; }
+.isar .ign { stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.isar.dc .ign { fill: var(--vurgu); } .isar.ac .ign { fill: var(--mavi); } .isar.ozel .ign { fill: #8a939d; }
+.isar .golge { fill: rgba(0,0,0,.3); }
+.isar .ic-zemin { fill: #fff; }
+.isar .simsek { fill: #fff; }
+.isar .rozet circle { fill: #1f2933; stroke: #fff; stroke-width: 1.5; }
 .isar text { fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.isar.secili circle.dis { stroke: var(--turuncu); stroke-width: 3.5; }
-.isar.yeni circle.dis { stroke: var(--turuncu); }
+.isar.secili .ign { stroke: var(--turuncu); stroke-width: 3; }
+.isar.yeni .ign { stroke: var(--turuncu); }
 .isar.soluk { opacity: .25; }
 .h-ben circle { fill: #1a73e8; stroke: #fff; stroke-width: 3; }
 .h-ben circle.hale { fill: rgba(26,115,232,.18); stroke: none; }

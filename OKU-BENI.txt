@@ -49,8 +49,10 @@ DOĞRULAMA KAPISI (yanlış veri gösterilmesin diye)
 GITHUB'IN AÇAMADIĞI SİTELER (Promaster 403, TÜVTÜRK zaman aşımı, Eşarj)
 - PC-Fiyat-Gonder.bat bu bilgisayardan okur, toplayici/durum/pc_fiyat.json'ı gönderir, güncellemeyi başlatır.
   Ayrı bir kopyada çalışır (toplayici\yerel\pc-kopya); bu klasördeki dosyalara dokunmaz.
-- Haftada bir çalıştırmak yeter (fiyat 14 günden eskiyse "güncellenemedi" sorunu sayılır).
-- Sessiz: PC-Fiyat-Gonder.bat /sessiz  (Görev Zamanlayıcı'ya eklenebilir)
+- Görev Zamanlayıcı'da "Batman Sarj - PC fiyat gonder" görevi her gün 20:00'de çalıştırır (7 Ara 2026 kuruldu);
+  bilgisayar o saatte kapalıysa açılınca çalışır. Pencere açmaz: PC-Fiyat-Gonder-gizli.vbs bat'i /sessiz çalıştırır,
+  son çıktıyı toplayici\yerel\pc-gonder-son.log'a yazar. Fiyat 14 günden eskiyse "güncellenemedi" sorunu sayılır.
+- Elle: PC-Fiyat-Gonder.bat'a çift tıkla. Görevi kaldırmak: Görev Zamanlayıcı › Batman Sarj - PC fiyat gonder › Sil.
 
 DOSYALAR
 - docs/index.html, app.css, app.js, sw.js, manifest.webmanifest, ikon/ — uygulama

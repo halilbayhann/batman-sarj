@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-07T07:06:57",
- "sure_sn": 46.7,
+ "calisma": "2026-12-07T07:14:53",
+ "sure_sn": 50.5,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,14 +22,14 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-07T07:06:57"
+   "tarih": "2026-12-07T07:14:53"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-07T07:06:57"
+   "tarih": "2026-12-07T07:14:53"
   }
  ],
  "firmalar": [
@@ -60,7 +60,7 @@
   {
    "id": "esarj",
    "ad": "Eşarj",
-   "gosterilen": "araclo",
+   "gosterilen": "site",
    "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
    "github": "hata"
@@ -92,7 +92,7 @@
   {
    "id": "promaster",
    "ad": "Promaster Şarj",
-   "gosterilen": "eski",
+   "gosterilen": "site",
    "hata": "Site 403 hatası verdi",
    "uyari": null,
    "github": "hata"
@@ -124,7 +124,7 @@
   {
    "id": "tuvturk",
    "ad": "TÜVTÜRK",
-   "gosterilen": "eski",
+   "gosterilen": "site",
    "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
    "github": "hata"
@@ -158,5 +158,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-07T07:06:57"
+ "veri_tarihi": "2026-12-07T07:14:53"
 }

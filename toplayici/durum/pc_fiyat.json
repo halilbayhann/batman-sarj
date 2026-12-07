@@ -8,8 +8,8 @@
    9.9,
    14.9
   ],
-  "kanit": "yararlanarak aracınızı güvenle şarj edin. AC Tüm lokasyonlar 9,90 TL/kWh DC Fiyatlar lokasyona göre belirtilen aralıkta değişkenlik gösterebilir. 9,90 - 14,90 TL/kWh AC ve DC şarj üniteleri arasında",
-  "t": "2026-12-07T07:14:13"
+  "kanit": "yararlanarak aracınızı güvenle şarj edin. QRCB AC Tüm lokasyonlar 9,90 TL/kWh DC Fiyatlar lokasyona göre belirtilen aralıkta değişkenlik gösterebilir. 9,90 - 14,90 TL/kWh AC ve DC şarj üniteleri arasında",
+  "t": "2026-12-07T17:43:24"
  },
  "promaster": {
   "ac": [
@@ -21,7 +21,7 @@
    11.5
   ],
   "kanit": "AC veya DC şarj seçenekleriyle şarj edin. AC TARİFE AC Şarj 8,50 TL / kWh Konut, iş yeri ve uzun süreli … park alanları için ekonomik şarj seçeneği. DC TARİFE DC Hızlı Şarj 11,50 TL / kWh Hızlı enerji ihtiyacı bulunan",
-  "t": "2026-12-07T07:14:13"
+  "t": "2026-12-07T17:43:24"
  },
  "tuvturk": {
   "ac": [
@@ -33,6 +33,6 @@
    13.7
   ],
   "kanit": "AC Soketler 9.90 TL / KWh DC Soketler 13.70 TL / KWh true false Elektrikli",
-  "t": "2026-12-07T07:14:13"
+  "t": "2026-12-07T17:43:24"
  }
 }

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+toplayici/erisim.json
+toplayici/yerel/
+*.tmp

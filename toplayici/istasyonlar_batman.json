@@ -1,0 +1,2031 @@
+{
+ "il": "BATMAN",
+ "toplam_epdk": 17349,
+ "istasyon_sayisi": 73,
+ "halka_sayisi": 61,
+ "lokasyonlar": [
+  {
+   "id": 1,
+   "ad": "Auto Store",
+   "diger_adlar": [
+    "Emin Auto"
+   ],
+   "ilce": "Merkez",
+   "adres": "Girbereşik Mahallesi 3763 Sokağı",
+   "enlem": 37.906472,
+   "boylam": 41.104199,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Emin Auto"
+     ],
+     "nolar": [
+      "ŞRJ/9802"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    },
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 4,
+     "adlar": [
+      "Auto Store"
+     ],
+     "nolar": [
+      "ŞRJ/3149",
+      "ŞRJ/3150",
+      "ŞRJ/3151",
+      "ŞRJ/3152"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 4,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 4,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 5,
+   "konum_not": null
+  },
+  {
+   "id": 2,
+   "ad": "BMC Servis",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Siirt Yolu Üzeri Mahallesi Kösetarla",
+   "enlem": 37.8933,
+   "boylam": 41.214,
+   "firmalar": [
+    {
+     "marka": "Trugo",
+     "firma": "trugo",
+     "unvan": "TRUGO AKILLI ŞARJ ÇÖZÜMLERİ SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "BMC Servis"
+     ],
+     "nolar": [
+      "ŞRJ/7962"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 180.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 180.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 3,
+   "ad": "Balpet Petrol",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Kültür Mahallesi Yeni Diyarbakır Caddesi Halısaha Yanı",
+   "enlem": 37.9064,
+   "boylam": 41.1247,
+   "firmalar": [
+    {
+     "marka": "Fast-Go",
+     "firma": "fastgo",
+     "unvan": "YENİ MODEL YAPAY ZEKA VE ROBOTİK TEKNOLOJİ HİZMETLERİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Balpet Petrol"
+     ],
+     "nolar": [
+      "ŞRJ/7433"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 4,
+   "ad": "Batmanpark AVM",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Kültür Mah. Mahallesi No:3158-101 Batmanpark Avm",
+   "enlem": 37.903878,
+   "boylam": 41.13111,
+   "firmalar": [
+    {
+     "marka": "Fast-Go",
+     "firma": "fastgo",
+     "unvan": "YENİ MODEL YAPAY ZEKA VE ROBOTİK TEKNOLOJİ HİZMETLERİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Batman Park AVM"
+     ],
+     "nolar": [
+      "ŞRJ/7434"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    },
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Batmanpark AVM"
+     ],
+     "nolar": [
+      "ŞRJ/9433"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 4,
+     "dc_guc": 80.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 6,
+   "max_guc": 120.0,
+   "istasyon": 2,
+   "konum_not": null
+  },
+  {
+   "id": 5,
+   "ad": "Buket Lahmacun",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Kültür Mahallesi No:243",
+   "enlem": 37.906244,
+   "boylam": 41.119927,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 1,
+     "adlar": [
+      "Buket Lahmacun"
+     ],
+     "nolar": [
+      "ŞRJ/2333"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 2,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 2,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 6,
+   "ad": "Degirmen Grup Soil",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Bayındırlık Mahallesi Hasankeyf Yolu",
+   "enlem": 37.855231,
+   "boylam": 41.171569,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Degirmen Grup Soil"
+     ],
+     "nolar": [
+      "ŞRJ/5162"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 1,
+     "dc_guc": 50.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 1,
+   "max_guc": 50.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 7,
+   "ad": "F1 Sitesi",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Çamlıtepe Mahallesi 4056 Sokağı",
+   "enlem": 37.908193,
+   "boylam": 41.153176,
+   "firmalar": [
+    {
+     "marka": "Otopriz",
+     "firma": "otopriz",
+     "unvan": "DİCLE KÖK ENERJİ YATIRIM ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "F1 Sitesi"
+     ],
+     "nolar": [
+      "ŞRJ/20713"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 2,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 2,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 8,
+   "ad": "Gizvan Kuruyemiş",
+   "diger_adlar": [
+    "Nujen Sitesi"
+   ],
+   "ilce": "Merkez",
+   "adres": "Tilmerç Mah. Mahallesi Ataullah Hamid Cad. No:19 Caddesi",
+   "enlem": 37.912194,
+   "boylam": 41.152389,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Gizvan Kuruyemiş"
+     ],
+     "nolar": [
+      "ŞRJ/24181"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 1,
+     "ac_guc": 22.0,
+     "dc_sayi": 2,
+     "dc_guc": 60.0
+    },
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 1,
+     "adlar": [
+      "Nujen Sitesi"
+     ],
+     "nolar": [
+      "ŞRJ/7872"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 2,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 3,
+   "dc_sayi": 2,
+   "max_guc": 60.0,
+   "istasyon": 2,
+   "konum_not": null
+  },
+  {
+   "id": 9,
+   "ad": "Güney Grup Otomotiv",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Petrol Mahallesi No:69",
+   "enlem": 37.885886,
+   "boylam": 41.159033,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Güney Grup Otomotiv"
+     ],
+     "nolar": [
+      "ŞRJ/5159"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 1,
+     "dc_guc": 50.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 1,
+   "max_guc": 50.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 10,
+   "ad": "HFC Mimarlık",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Gültepe Mahallesi Eflatun Caddesi No:30",
+   "enlem": 37.9168,
+   "boylam": 41.133,
+   "firmalar": [
+    {
+     "marka": "Otopriz",
+     "firma": "otopriz",
+     "unvan": "DİCLE KÖK ENERJİ YATIRIM ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "HFC Mimarlık"
+     ],
+     "nolar": [
+      "ŞRJ/17470"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 6,
+     "ac_guc": 22.0,
+     "dc_sayi": 4,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 6,
+   "dc_sayi": 4,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 11,
+   "ad": "Hibrit",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Yenişehir Mahallesi No:17AA",
+   "enlem": 37.850005,
+   "boylam": 41.099138,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 1,
+     "adlar": [
+      "Hibrit"
+     ],
+     "nolar": [
+      "ŞRJ/1976"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 1,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 1,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 12,
+   "ad": "Karmersan Petrol",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Cudi Mahallesi No:233",
+   "enlem": 37.889556,
+   "boylam": 41.154598,
+   "firmalar": [
+    {
+     "marka": "Otopriz",
+     "firma": "otopriz",
+     "unvan": "DİCLE KÖK ENERJİ YATIRIM ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Karmersan Petrol"
+     ],
+     "nolar": [
+      "ŞRJ/19431"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 13,
+   "ad": "Kofan",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Korik Mahallesi No:92 Kofan Petrol Sitesi Kofan Petrol Blok",
+   "enlem": 37.888471,
+   "boylam": 41.156697,
+   "firmalar": [
+    {
+     "marka": "Otopriz",
+     "firma": "otopriz",
+     "unvan": "DİCLE KÖK ENERJİ YATIRIM ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Kofan"
+     ],
+     "nolar": [
+      "ŞRJ/6405"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 1,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 1,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 14,
+   "ad": "MSA Otomotiv Bosch Car Service",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Güzeltepe Mahallesi Yeni Sanayi Cad. Caddesi 22 Sokağı No:447/b/3",
+   "enlem": 37.924023,
+   "boylam": 41.133428,
+   "firmalar": [
+    {
+     "marka": "zes",
+     "firma": "zes",
+     "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "MSA Otomotiv Bosch Car Service"
+     ],
+     "nolar": [
+      "ŞRJ/7236"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 2,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 2,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 15,
+   "ad": "Mim Ada",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Çamlıtepe Mahallesi 4037/b Sokağı",
+   "enlem": 37.904857,
+   "boylam": 41.152523,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 3,
+     "adlar": [
+      "Mim Ada"
+     ],
+     "nolar": [
+      "ŞRJ/2069",
+      "ŞRJ/2070",
+      "ŞRJ/2071"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 3,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 3,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 3,
+   "konum_not": null
+  },
+  {
+   "id": 16,
+   "ad": "Otopratik (Eren Tic.)",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Pazaryeri Mahallesi No:267/1 Otogar Yanı B Blok",
+   "enlem": 37.906806,
+   "boylam": 41.113722,
+   "firmalar": [
+    {
+     "marka": "eşarj",
+     "firma": "esarj",
+     "unvan": "EŞARJ ELEKTRİKLİ ARAÇLAR ŞARJ SİSTEMLERİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Otopratik (Eren Tic.)"
+     ],
+     "nolar": [
+      "ŞRJ/9079"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 1,
+     "dc_guc": 30.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 1,
+   "max_guc": 30.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 17,
+   "ad": "Otoyurt",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Gırbereşık Mahallesi 4127 Sokağı",
+   "enlem": 37.9067,
+   "boylam": 41.108136,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Otoyurt"
+     ],
+     "nolar": [
+      "ŞRJ/4756"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 3,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 3,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 18,
+   "ad": "Otoyurt 2",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Gırbereşık Mahallesi 4127 Sokağı",
+   "enlem": 37.908567,
+   "boylam": 41.103586,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Otoyurt"
+     ],
+     "nolar": [
+      "ŞRJ/5018"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 3,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 3,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 19,
+   "ad": "Petrolcity AVM",
+   "diger_adlar": [
+    "Petrolcity"
+   ],
+   "ilce": "Merkez",
+   "adres": "Gültepe Mag. Mahallesi No:60",
+   "enlem": 37.920154,
+   "boylam": 41.136155,
+   "firmalar": [
+    {
+     "marka": "Otopriz",
+     "firma": "otopriz",
+     "unvan": "DİCLE KÖK ENERJİ YATIRIM ANONİM ŞİRKETİ",
+     "istasyon": 3,
+     "adlar": [
+      "Petrolcity"
+     ],
+     "nolar": [
+      "ŞRJ/17110",
+      "ŞRJ/6406",
+      "ŞRJ/21467"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 6,
+     "dc_guc": 240.0
+    },
+    {
+     "marka": "Trugo",
+     "firma": "trugo",
+     "unvan": "TRUGO AKILLI ŞARJ ÇÖZÜMLERİ SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+     "istasyon": 2,
+     "adlar": [
+      "Petrolcity AVM"
+     ],
+     "nolar": [
+      "ŞRJ/5719",
+      "ŞRJ/19697"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 4,
+     "dc_guc": 180.0
+    },
+    {
+     "marka": "Fast-Go",
+     "firma": "fastgo",
+     "unvan": "YENİ MODEL YAPAY ZEKA VE ROBOTİK TEKNOLOJİ HİZMETLERİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Petrolcity AVM"
+     ],
+     "nolar": [
+      "ŞRJ/5547"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    },
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Petrolcity AVM"
+     ],
+     "nolar": [
+      "ŞRJ/9432"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 4,
+     "dc_guc": 80.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 16,
+   "max_guc": 240.0,
+   "istasyon": 7,
+   "konum_not": "EPDK kaydındaki koordinat hatalı; aynı adresteki istasyonun konumu kullanıldı."
+  },
+  {
+   "id": 20,
+   "ad": "Ramada Erzinia",
+   "diger_adlar": [
+    "Ramada Otel"
+   ],
+   "ilce": "Merkez",
+   "adres": "Gültepe Mahallesi No:68",
+   "enlem": 37.945848,
+   "boylam": 41.141368,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 3,
+     "adlar": [
+      "Ramada Erzinia",
+      "Ramada Otel"
+     ],
+     "nolar": [
+      "ŞRJ/2156",
+      "ŞRJ/16444",
+      "ŞRJ/2335"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 4,
+     "ac_guc": 22.0,
+     "dc_sayi": 1,
+     "dc_guc": 50.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 4,
+   "dc_sayi": 1,
+   "max_guc": 50.0,
+   "istasyon": 3,
+   "konum_not": null
+  },
+  {
+   "id": 21,
+   "ad": "Ramanlılar Petrol",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Cudi Mahallesi",
+   "enlem": 37.885264,
+   "boylam": 41.139473,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Ramanlılar Petrol"
+     ],
+     "nolar": [
+      "ŞRJ/9801"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 22,
+   "ad": "Safir Plaza Batman",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Gap Mahallesi Diyarbakır Caddesi 2509 Sokağı",
+   "enlem": 37.900772,
+   "boylam": 41.131752,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 1,
+     "adlar": [
+      "Safir Plaza Batman"
+     ],
+     "nolar": [
+      "ŞRJ/2334"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 2,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 2,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 23,
+   "ad": "Sidelya Evleri",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Akça Köyü Mahallesi Hasankeyf Yolu Üzeri Caddesi",
+   "enlem": 37.85321,
+   "boylam": 41.172091,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Sidelya Evleri"
+     ],
+     "nolar": [
+      "ŞRJ/10844"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 24,
+   "ad": "Soil Petrol",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Fatih Mahallesi No:137",
+   "enlem": 37.895559,
+   "boylam": 41.147925,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 2,
+     "adlar": [
+      "Soil Petrol"
+     ],
+     "nolar": [
+      "ŞRJ/2078",
+      "ŞRJ/2079"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 3,
+     "ac_guc": 22.0,
+     "dc_sayi": 1,
+     "dc_guc": 50.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 3,
+   "dc_sayi": 1,
+   "max_guc": 50.0,
+   "istasyon": 2,
+   "konum_not": null
+  },
+  {
+   "id": 25,
+   "ad": "TP FSM Petrol Batman",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Bayındır Mahallesi No:54",
+   "enlem": 37.86868,
+   "boylam": 41.163921,
+   "firmalar": [
+    {
+     "marka": "zes",
+     "firma": "zes",
+     "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "TP FSM Petrol Batman"
+     ],
+     "nolar": [
+      "ŞRJ/860"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 2,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 2,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 26,
+   "ad": "TÜVTÜRK Araç Muayene İstasyonu",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Site Mahallesi No:180",
+   "enlem": 37.86182,
+   "boylam": 41.16057,
+   "firmalar": [
+    {
+     "marka": "TÜVTURK",
+     "firma": "tuvturk",
+     "unvan": "TÜVTURK KUZEY TAŞIT MUAYENE İSTASYONLARI YAPIM VE İŞLETİM ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "TÜVTÜRK Araç Muayene İstasyonu"
+     ],
+     "nolar": [
+      "ŞRJ/5598"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 1,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 1,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 27,
+   "ad": "Worldmar AVM",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Pınarbaşı Mahallesi",
+   "enlem": 37.89692,
+   "boylam": 41.12998,
+   "firmalar": [
+    {
+     "marka": "ASTOR",
+     "firma": "astor",
+     "unvan": "ASTOR ENERJİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Worldmar AVM"
+     ],
+     "nolar": [
+      "ŞRJ/6195"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 180.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 180.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 28,
+   "ad": "Yaşam Hastanesi",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Pınarbaşı Mahallesi 2204 Sokağı No:9",
+   "enlem": 37.89485,
+   "boylam": 41.12885,
+   "firmalar": [
+    {
+     "marka": "ASTOR",
+     "firma": "astor",
+     "unvan": "ASTOR ENERJİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Yaşam Hastanesi"
+     ],
+     "nolar": [
+      "ŞRJ/7029"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 2,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 2,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 29,
+   "ad": "Yeşil Batman Otomotiv",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Bayındır Mahallesi No:Yeşil Batman Plaza 25 /1",
+   "enlem": 37.87946,
+   "boylam": 41.167322,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Yeşil Batman Otomotiv"
+     ],
+     "nolar": [
+      "ŞRJ/13409"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 1,
+     "ac_guc": 22.0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 1,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 30,
+   "ad": "Ziyade",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Belde Mahallesi 3233 Sokağı No:1",
+   "enlem": 37.909116,
+   "boylam": 41.136544,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 2,
+     "adlar": [
+      "Ziyade"
+     ],
+     "nolar": [
+      "ŞRJ/2076",
+      "ŞRJ/2077"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 4,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 4,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 2,
+   "konum_not": null
+  },
+  {
+   "id": 31,
+   "ad": "İl Özel İdaresi Çok Katlı Otopark",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Meydan Mahallesi Cumhuriyet Caddesi",
+   "enlem": 37.880714,
+   "boylam": 41.12639,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "İl Özel İdaresi Çok Katlı Otopark"
+     ],
+     "nolar": [
+      "ŞRJ/10842"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 32,
+   "ad": "Alpoil Petrol",
+   "diger_adlar": [],
+   "ilce": "Beşiri",
+   "adres": "Mehmet Yatkın Mahallesi No:29",
+   "enlem": 37.924244,
+   "boylam": 41.295961,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Alpoil Petrol"
+     ],
+     "nolar": [
+      "ŞRJ/12839"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 33,
+   "ad": "Aydiş Petrol",
+   "diger_adlar": [],
+   "ilce": "Beşiri",
+   "adres": "Örme Göze Küme Evler Mahallesi Organize Sanayi Bölgesi",
+   "enlem": 37.897263,
+   "boylam": 41.220225,
+   "firmalar": [
+    {
+     "marka": "Otojet",
+     "firma": "otojet",
+     "unvan": "OTOJET ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Aydiş Petrol"
+     ],
+     "nolar": [
+      "ŞRJ/5770"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 60.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 60.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 34,
+   "ad": "Beşiri Belediyesi",
+   "diger_adlar": [],
+   "ilce": "Beşiri",
+   "adres": "Mili Egemenlik Mahallesi Cumhuriyet Caddesi",
+   "enlem": 37.915511,
+   "boylam": 41.293089,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Beşiri Belediyesi"
+     ],
+     "nolar": [
+      "ŞRJ/5442"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 4,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 4,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 35,
+   "ad": "Beşiri PTT",
+   "diger_adlar": [],
+   "ilce": "Beşiri",
+   "adres": "Mehmet Yatkın Mahallesi Namık Kemal Caddesi",
+   "enlem": 37.918694,
+   "boylam": 41.291022,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Beşiri PTT"
+     ],
+     "nolar": [
+      "ŞRJ/17358"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 3,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 3,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 36,
+   "ad": "Mesire Alanı",
+   "diger_adlar": [],
+   "ilce": "Beşiri",
+   "adres": "Bağdu Mahallesi",
+   "enlem": 37.906173,
+   "boylam": 41.265955,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Mesire Alanı"
+     ],
+     "nolar": [
+      "ŞRJ/12840"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 40.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 40.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 37,
+   "ad": "Ayaz Çiçek Midyat Antik Otel",
+   "diger_adlar": [],
+   "ilce": "Gercüş",
+   "adres": "Bağlarbaşı Mah Mahallesi Yeni Çevre Yolu Cad Caddesi No:0 Yolağzı Köyü",
+   "enlem": 37.604074,
+   "boylam": 41.301183,
+   "firmalar": [
+    {
+     "marka": "ŞarjMatik",
+     "firma": "sarjmatik",
+     "unvan": "ŞARJMATİK ENERJİ BİLİŞİM LİMİTED ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Ayaz Çiçek Midyat Antik Otel"
+     ],
+     "nolar": [
+      "ŞRJ/13385"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 1,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 1,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 38,
+   "ad": "Gercüş Öğretmenevi",
+   "diger_adlar": [],
+   "ilce": "Gercüş",
+   "adres": "Bağlarbaşı Mahallesi Hükümet Caddesi No:49",
+   "enlem": 37.569,
+   "boylam": 41.385,
+   "firmalar": [
+    {
+     "marka": "Trugo",
+     "firma": "trugo",
+     "unvan": "TRUGO AKILLI ŞARJ ÇÖZÜMLERİ SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Gercüş Öğretmenevi"
+     ],
+     "nolar": [
+      "ŞRJ/22049"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 39,
+   "ad": "Hasankeyf Asmalı Konak",
+   "diger_adlar": [],
+   "ilce": "Hasankeyf",
+   "adres": "D955 Caddesi Suçeken Köyü",
+   "enlem": 37.733734,
+   "boylam": 41.307026,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 2,
+     "adlar": [
+      "Hasankeyf Asmalı Konak"
+     ],
+     "nolar": [
+      "ŞRJ/1978",
+      "ŞRJ/1980"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 1,
+     "ac_guc": 22.0,
+     "dc_sayi": 1,
+     "dc_guc": 50.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 1,
+   "dc_sayi": 1,
+   "max_guc": 50.0,
+   "istasyon": 2,
+   "konum_not": null
+  },
+  {
+   "id": 40,
+   "ad": "Hasankeyf Kale Petrol",
+   "diger_adlar": [],
+   "ilce": "Hasankeyf",
+   "adres": "Dicle Mahallesi No:4",
+   "enlem": 37.73697,
+   "boylam": 41.40855,
+   "firmalar": [
+    {
+     "marka": "ASPLUS",
+     "firma": "asplus",
+     "unvan": "ASPLUS ŞARJ İSTASYONLARI İŞLETMELERİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Hasankeyf Kale Petrol"
+     ],
+     "nolar": [
+      "ŞRJ/23594"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 180.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 180.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 41,
+   "ad": "Hasbahçe Oteli",
+   "diger_adlar": [],
+   "ilce": "Hasankeyf",
+   "adres": "Kültür Mahallesi 337 Sokağı No:1",
+   "enlem": 37.72909,
+   "boylam": 41.422571,
+   "firmalar": [
+    {
+     "marka": "CheckPoint",
+     "firma": "checkpoint",
+     "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Hasbahçe Oteli"
+     ],
+     "nolar": [
+      "ŞRJ/12838"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 120.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 120.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 42,
+   "ad": "Shell Batman Kozluk",
+   "diger_adlar": [],
+   "ilce": "Kozluk",
+   "adres": "Kozluk Mahallesi Diyarbakır Bitlis Yolu",
+   "enlem": 38.1682,
+   "boylam": 41.481,
+   "firmalar": [
+    {
+     "marka": "Trugo",
+     "firma": "trugo",
+     "unvan": "TRUGO AKILLI ŞARJ ÇÖZÜMLERİ SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Shell Batman Kozluk"
+     ],
+     "nolar": [
+      "ŞRJ/14836"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 0,
+     "ac_guc": 0,
+     "dc_sayi": 2,
+     "dc_guc": 180.0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 0,
+   "dc_sayi": 2,
+   "max_guc": 180.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 43,
+   "ad": "Başaksehir Konutları",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Yenişehir Mahallesi Mereto Caddesi No:22",
+   "enlem": 37.906732,
+   "boylam": 41.138693,
+   "firmalar": [
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 4,
+     "adlar": [
+      "Başaksehir Konutları",
+      "Başakşehir Konutları"
+     ],
+     "nolar": [
+      "ŞRJ/2326",
+      "ŞRJ/2327",
+      "ŞRJ/2329",
+      "ŞRJ/2330"
+     ],
+     "halka": false,
+     "ozel": true,
+     "ac_sayi": 8,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": false,
+   "ozel": true,
+   "ac_sayi": 8,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 4,
+   "konum_not": null
+  },
+  {
+   "id": 44,
+   "ad": "Derya Park",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Belde Mahallesi No:251",
+   "enlem": 37.90385,
+   "boylam": 41.14148,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 2,
+     "adlar": [
+      "Derya Park"
+     ],
+     "nolar": [
+      "ŞRJ/5019",
+      "ŞRJ/5020"
+     ],
+     "halka": false,
+     "ozel": true,
+     "ac_sayi": 8,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": false,
+   "ozel": true,
+   "ac_sayi": 8,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 2,
+   "konum_not": null
+  },
+  {
+   "id": 45,
+   "ad": "Garden sitesi",
+   "diger_adlar": [
+    "Bizimkent"
+   ],
+   "ilce": "Merkez",
+   "adres": "Tilmerc Mahallesi 3860 Sokağı No:16",
+   "enlem": 37.915366,
+   "boylam": 41.156672,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Garden sitesi"
+     ],
+     "nolar": [
+      "ŞRJ/11046"
+     ],
+     "halka": false,
+     "ozel": true,
+     "ac_sayi": 3,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    },
+    {
+     "marka": "turuncu mühendislik",
+     "firma": "turuncu",
+     "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ.",
+     "istasyon": 1,
+     "adlar": [
+      "Bizimkent"
+     ],
+     "nolar": [
+      "ŞRJ/2332"
+     ],
+     "halka": false,
+     "ozel": true,
+     "ac_sayi": 2,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": false,
+   "ozel": true,
+   "ac_sayi": 5,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 2,
+   "konum_not": null
+  },
+  {
+   "id": 46,
+   "ad": "Heaven's Garden Sitesi",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Kardelen Mahallesi 4580 Sokağı No:2A/1",
+   "enlem": 37.833,
+   "boylam": 41.085,
+   "firmalar": [
+    {
+     "marka": "VOLTRUN",
+     "firma": "voltrun",
+     "unvan": "VOLTRUN ENERJİ ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Heaven's Garden Sitesi"
+     ],
+     "nolar": [
+      "ŞRJ/17220"
+     ],
+     "halka": false,
+     "ozel": true,
+     "ac_sayi": 1,
+     "ac_guc": 11.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": false,
+   "ozel": true,
+   "ac_sayi": 1,
+   "dc_sayi": 0,
+   "max_guc": 11.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
+   "id": 47,
+   "ad": "Nova Park",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Belde Mahallesi No:85",
+   "enlem": 37.900719,
+   "boylam": 41.13713,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 2,
+     "adlar": [
+      "Nova Park"
+     ],
+     "nolar": [
+      "ŞRJ/5163",
+      "ŞRJ/5165"
+     ],
+     "halka": false,
+     "ozel": true,
+     "ac_sayi": 10,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": false,
+   "ozel": true,
+   "ac_sayi": 10,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 2,
+   "konum_not": null
+  },
+  {
+   "id": 48,
+   "ad": "Rafineri",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Site Mahallesi",
+   "enlem": 37.8718,
+   "boylam": 41.1396,
+   "firmalar": [
+    {
+     "marka": "wat mobilite",
+     "firma": "wat",
+     "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Rafineri"
+     ],
+     "nolar": [
+      "ŞRJ/19799"
+     ],
+     "halka": false,
+     "ozel": true,
+     "ac_sayi": 1,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": false,
+   "ozel": true,
+   "ac_sayi": 1,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  }
+ ],
+ "markalar": [
+  {
+   "marka": "turuncu mühendislik",
+   "firma": "turuncu",
+   "istasyon": 25,
+   "halka": 20,
+   "ac": 36,
+   "dc": 3,
+   "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ."
+  },
+  {
+   "marka": "PROMASTER",
+   "firma": "promaster",
+   "istasyon": 11,
+   "halka": 6,
+   "ac": 34,
+   "dc": 2,
+   "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "CheckPoint",
+   "firma": "checkpoint",
+   "istasyon": 11,
+   "halka": 11,
+   "ac": 2,
+   "dc": 26,
+   "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "Otopriz",
+   "firma": "otopriz",
+   "istasyon": 7,
+   "halka": 7,
+   "ac": 9,
+   "dc": 12,
+   "unvan": "DİCLE KÖK ENERJİ YATIRIM ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "Trugo",
+   "firma": "trugo",
+   "istasyon": 5,
+   "halka": 5,
+   "ac": 0,
+   "dc": 10,
+   "unvan": "TRUGO AKILLI ŞARJ ÇÖZÜMLERİ SANAYİ VE TİCARET ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "Fast-Go",
+   "firma": "fastgo",
+   "istasyon": 3,
+   "halka": 3,
+   "ac": 0,
+   "dc": 6,
+   "unvan": "YENİ MODEL YAPAY ZEKA VE ROBOTİK TEKNOLOJİ HİZMETLERİ ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "ASTOR",
+   "firma": "astor",
+   "istasyon": 2,
+   "halka": 2,
+   "ac": 2,
+   "dc": 2,
+   "unvan": "ASTOR ENERJİ ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "zes",
+   "firma": "zes",
+   "istasyon": 2,
+   "halka": 2,
+   "ac": 4,
+   "dc": 0,
+   "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "ŞarjMatik",
+   "firma": "sarjmatik",
+   "istasyon": 1,
+   "halka": 1,
+   "ac": 1,
+   "dc": 0,
+   "unvan": "ŞARJMATİK ENERJİ BİLİŞİM LİMİTED ŞİRKETİ"
+  },
+  {
+   "marka": "TÜVTURK",
+   "firma": "tuvturk",
+   "istasyon": 1,
+   "halka": 1,
+   "ac": 1,
+   "dc": 0,
+   "unvan": "TÜVTURK KUZEY TAŞIT MUAYENE İSTASYONLARI YAPIM VE İŞLETİM ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "Otojet",
+   "firma": "otojet",
+   "istasyon": 1,
+   "halka": 1,
+   "ac": 0,
+   "dc": 2,
+   "unvan": "OTOJET ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "eşarj",
+   "firma": "esarj",
+   "istasyon": 1,
+   "halka": 1,
+   "ac": 0,
+   "dc": 1,
+   "unvan": "EŞARJ ELEKTRİKLİ ARAÇLAR ŞARJ SİSTEMLERİ ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "ASPLUS",
+   "firma": "asplus",
+   "istasyon": 1,
+   "halka": 1,
+   "ac": 0,
+   "dc": 2,
+   "unvan": "ASPLUS ŞARJ İSTASYONLARI İŞLETMELERİ ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "VOLTRUN",
+   "firma": "voltrun",
+   "istasyon": 1,
+   "halka": 0,
+   "ac": 1,
+   "dc": 0,
+   "unvan": "VOLTRUN ENERJİ ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "wat mobilite",
+   "firma": "wat",
+   "istasyon": 1,
+   "halka": 0,
+   "ac": 1,
+   "dc": 0,
+   "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ"
+  }
+ ],
+ "tarih": "2026-12-06T19:52:18",
+ "eski": false
+}

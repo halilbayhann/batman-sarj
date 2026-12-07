@@ -1,0 +1,23 @@
+name: Erişim testi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Kaynaklara erişim
+        working-directory: toplayici
+        env:
+          TZ: Europe/Istanbul
+          PYTHONIOENCODING: utf-8
+        run: python -X utf8 erisim_testi.py

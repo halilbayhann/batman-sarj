@@ -1,0 +1,1242 @@
+/* Batman Şarj — uygulama (internet varsa güncel veriyi çeker, yoksa son kaydedileni gösterir) */
+(function () {
+  "use strict";
+  var SURUM = "1.0";
+  var DEPO = "halilbayhann/batman-sarj";
+  var KESTIRME = "Batman Şarj Güncelle";
+  var OTOMATIK_SAATLER = [7, 13, 19];
+  var ESKI_SAAT = 9;                        // bundan eski veri sarı uyarıyla gösterilir
+  var ILCE_MERKEZ = { "Merkez": [37.883574, 41.127756], "Beşiri": [37.916246, 41.292768], "Gercüş": [37.568309, 41.385236],
+    "Hasankeyf": [37.730469, 41.416086], "Kozluk": [38.192585, 41.48829], "Sason": [38.333905, 41.420204] };
+  var ILCE_SIRA = ["Merkez", "Beşiri", "Gercüş", "Hasankeyf", "Kozluk", "Sason"];
+  var YOL_KATSAYI = 1.3;                    // kuş uçuşu → yaklaşık yol
+  var ARAC_MODELLERI = [
+    { id: "togg-std", ad: "Togg T10X · Standart Menzil", batarya: 52.4 },
+    { id: "togg-uzun", ad: "Togg T10X · Uzun Menzil", batarya: 88.5 },
+    { id: "diger", ad: "Diğer (elle gir)", batarya: null }
+  ];
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  // ---------- tercihler (yalnız bu telefonda saklanır) ----------
+  function oku(k, v) { try { var x = localStorage.getItem("bs_" + k); return x === null ? v : x; } catch (e) { return v; } }
+  function yazT(k, v) { try { localStorage.setItem("bs_" + k, v); } catch (e) {} }
+  function okuJ(k, v) { try { var x = localStorage.getItem("bs_" + k); return x ? JSON.parse(x) : v; } catch (e) { return v; } }
+  function yazJ(k, v) { yazT(k, JSON.stringify(v)); }
+  var S = {
+    sekme: oku("sekme", "ana"), tip: oku("tip", "dc"), kmp: oku("kmp", "kartlarim"), ref: oku("ref", ""),
+    konum: okuJ("konum", null), fav: okuJ("fav", []), kartlar: okuJ("kartlar", null),
+    arac: okuJ("arac", { model: "", batarya: null, tuketim: 17, bas: 20, son: 80, yakit: "benzin", yakitTuk: 7, evTl: null }),
+    harApp: oku("harApp", IOS ? "apple" : "google"), tema: oku("tema", "oto"),
+    lf: oku("lf", "tumu"), ozel: oku("ozel", "0") === "1", ilce: oku("ilce", ""), grafikTip: null,
+    istek: +oku("istek", "0"), yigin: []
+  };
+
+  // ---------- yardımcılar ----------
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function para(x) { return x.toFixed(2).replace(".", ","); }
+  function aralik(a) { if (!a) return null; return a[0] === a[1] ? para(a[0]) : para(a[0]) + "–" + para(a[1]); }
+  function tl(x) { return Math.round(x).toLocaleString("tr-TR") + " ₺"; }
+  function km(m) { return m < 950 ? Math.round(m / 10) * 10 + " m" : (m / 1000).toFixed(m < 9500 ? 1 : 0).replace(".", ",") + " km"; }
+  function sayiTr(x, h) { return x.toFixed(h == null ? 1 : h).replace(".", ","); }
+  function tarihNesne(iso) { return new Date(iso.length === 10 ? iso + "T12:00:00" : iso); }
+  function tarih(iso, uzun) {
+    if (!iso) return "";
+    return tarihNesne(iso).toLocaleDateString("tr-TR", uzun ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "short" });
+  }
+  function saat(iso) { return tarihNesne(iso).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); }
+  function once(iso) {
+    var dk = Math.round((Date.now() - tarihNesne(iso).getTime()) / 60000);
+    if (dk < 2) return "az önce";
+    if (dk < 60) return dk + " dk önce";
+    var s = Math.round(dk / 60);
+    if (s < 24) return s + " sa önce";
+    var g = Math.round(s / 24);
+    return g === 1 ? "dün" : g + " gün önce";
+  }
+  function saatFarki(iso) { return (Date.now() - tarihNesne(iso).getTime()) / 36e5; }
+  function bugunISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function gunFarki(iso) { return Math.round((new Date(iso + "T12:00:00") - new Date(bugunISO() + "T12:00:00")) / 864e5); }
+  function renk(ad) { var h = 0; for (var i = 0; i < ad.length; i++) h = (h * 31 + ad.charCodeAt(i)) % 360; return "hsl(" + h + ",48%,42%)"; }
+  function harf(ad) { var p = ad.replace(/\(.*\)/, "").replace(/[·×].*$/, "").trim().split(/\s+/); return (p.length > 1 && p[1].length > 1 && !/^Şarj$|^Mobilite$|^Bankası$|^BBVA$/.test(p[1]) ? p[0][0] + p[1][0] : p[0].slice(0, 2)).toLocaleUpperCase("tr"); }
+  function avatar(ad, kucukMu) { return '<span class="avatar' + (kucukMu ? " kucuk" : "") + '" style="background:' + renk(ad) + '" aria-hidden="true">' + esc(harf(ad)) + "</span>"; }
+  function kucuk(s) { return String(s || "").toLocaleLowerCase("tr"); }
+  function kisalt(s, n) { s = String(s || ""); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "") + "…"; }
+  function ilBas(s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLocaleLowerCase("tr"); }
+  function mesafe(a, b) {
+    var r = 6371000, p1 = a[0] * Math.PI / 180, p2 = b[0] * Math.PI / 180, dp = p2 - p1, dl = (b[1] - a[1]) * Math.PI / 180;
+    var h = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return 2 * r * Math.asin(Math.sqrt(h));
+  }
+  function yolTarifi(la, lo) {
+    return S.harApp === "apple" ? "https://maps.apple.com/?daddr=" + la + "," + lo + "&dirflg=d"
+      : "https://www.google.com/maps/dir/?api=1&destination=" + la + "," + lo + "&travelmode=driving";
+  }
+  function dis(href, yazi, sinif) { return '<a class="' + (sinif || "") + '" target="_blank" rel="noopener" href="' + esc(href) + '">' + yazi + "</a>"; }
+  var bildirimZaman;
+  function bildirim(m, sn) {
+    var b = $("#bildirim"); b.textContent = m; b.classList.add("acik");
+    clearTimeout(bildirimZaman); bildirimZaman = setTimeout(function () { b.classList.remove("acik"); }, (sn || 2.6) * 1000);
+  }
+  function yildizSvg(dolu) { return '<svg><use href="#i-yildiz' + (dolu ? "-dolu" : "") + '"/></svg>'; }
+
+  // ---------- veri ----------
+  var V = null, D = null, H = null;
+  var FIRMALAR = [], FID = {}, LOK = [], LOKID = {}, LOKA = {}, IL_FIRMA = {}, IL_FIRMALAR = [], BANKA = null, ISIM_KALIP = [], BUGUN = bugunISO();
+
+  function getir(yol, taze) {
+    return fetch(yol + (taze ? (yol.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now() : ""), { cache: taze ? "no-store" : "default" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  function kmpDurum(k) {
+    if (k.bitti || (k.bit && k.bit < BUGUN)) return "bitti";
+    if (k.bas && k.bas > BUGUN) return "yakinda";
+    if (k.bit) return "suruyor";
+    if (k.bas) return "suresiz";
+    return "tarihsiz";
+  }
+  function lfKey(lf) { return lf.firma || ("m:" + lf.marka); }
+  function hazirla() {
+    BUGUN = bugunISO();
+    FIRMALAR = V.firmalar || [];
+    FID = {};
+    FIRMALAR.forEach(function (f) {
+      FID[f.id] = f;
+      f.kampanyalar.forEach(function (k) { k.durum = kmpDurum(k); k.firmaId = f.id; });
+    });
+    LOK = V.lokasyonlar || [];
+    LOKID = {}; LOKA = {};
+    LOK.forEach(function (l) { LOKID[l.id] = l; LOKA[l.anahtar] = l; });
+    BANKA = V.bankalar || { kampanyalar: [], taranan: [] };
+    BANKA.kampanyalar.forEach(function (k) { k.durum = kmpDurum(k); });
+    IL_FIRMA = {};
+    LOK.forEach(function (l) {
+      l.firmalar.forEach(function (lf) {
+        var key = lfKey(lf);
+        var x = IL_FIRMA[key] || (IL_FIRMA[key] = { key: key, f: lf.firma ? FID[lf.firma] || null : null, marka: lf.marka, konum: 0, halkaKonum: 0, ac: 0, dc: 0, dcGuc: 0, lokler: [] });
+        x.konum++; if (lf.halka) x.halkaKonum++;
+        x.ac += lf.ac_sayi; x.dc += lf.dc_sayi; x.dcGuc = Math.max(x.dcGuc, lf.dc_guc || 0);
+        x.lokler.push(l);
+      });
+    });
+    IL_FIRMALAR = Object.keys(IL_FIRMA).map(function (k) { return IL_FIRMA[k]; });
+    ISIM_KALIP = [];
+    FIRMALAR.concat(V.diger_firmalar || []).forEach(function (f) {
+      var k = kucuk(f.ad).replace(/\(.*\)/, "").replace(/ şarj| mobilite| supercharger/g, "").trim();
+      ISIM_KALIP.push({ k: k, id: f.id, ad: f.ad });
+    });
+    [["shell", "Shell Recharge"], ["zeplin", "Zeplin"], ["sharz", "Sharz"]].forEach(function (x) { ISIM_KALIP.push({ k: x[0], id: null, ad: x[1] }); });
+    // kaydedilmiş favori anahtarı artık yoksa (istasyon kaldırıldı) sessizce düşür
+    S.fav = S.fav.filter(function (a) { return LOKA[a]; });
+  }
+  function ifAd(x) { return x.f ? x.f.ad : ilBas(x.marka); }
+  function lfAd(lf) { return lf.firma && FID[lf.firma] ? FID[lf.firma].ad : ilBas(lf.marka); }
+  function ifFiyat(x, tip) { return x.f ? x.f[tip] : null; }
+  function lfFiyat(lf, tip) { var f = lf.firma && FID[lf.firma]; return f ? f[tip] : null; }
+  function lokEnUcuz(l, tip) {
+    var en = null;
+    l.firmalar.forEach(function (lf) {
+      if (!(tip === "dc" ? lf.dc_sayi : lf.ac_sayi)) return;
+      var a = lfFiyat(lf, tip);
+      if (a && (!en || a[1] < en.a[1])) en = { lf: lf, a: a };
+    });
+    return en;
+  }
+  function lokTur(l) { return l.ozel ? "ozel" : (l.dc_sayi ? "dc" : "ac"); }
+  function soketYazi(lf) {
+    var p = [];
+    if (lf.dc_sayi) p.push("DC " + lf.dc_sayi + "×" + Math.round(lf.dc_guc) + " kW");
+    if (lf.ac_sayi) p.push("AC " + lf.ac_sayi + "×" + Math.round(lf.ac_guc) + " kW");
+    return p.join(" · ");
+  }
+  function lokSoket(l, tip) {
+    var en = 0, say = 0;
+    l.firmalar.forEach(function (lf) { if (tip === "dc" && lf.dc_sayi) { say += lf.dc_sayi; en = Math.max(en, lf.dc_guc); } if (tip === "ac" && lf.ac_sayi) { say += lf.ac_sayi; en = Math.max(en, lf.ac_guc); } });
+    return say ? tip.toUpperCase() + " " + say + " soket · " + Math.round(en) + " kW" : "";
+  }
+  function refKonum() {
+    if (S.ref === "konum" && S.konum) return [S.konum.la, S.konum.lo];
+    if (S.ref.indexOf("y:") === 0) return ILCE_MERKEZ[S.ref.slice(2)] || null;
+    return null;
+  }
+  function refAd() { return S.ref === "konum" ? "konumunuz" : S.ref.indexOf("y:") === 0 ? (S.ref.slice(2) === "Merkez" ? "Batman merkez" : S.ref.slice(2) + " merkezi") : ""; }
+  function refYonelme() { return S.ref === "konum" ? "konumunuza" : S.ref.indexOf("y:") === 0 ? (S.ref.slice(2) === "Merkez" ? "Batman merkeze" : S.ref.slice(2) + " merkezine") : ""; }
+  var ILCE_BULUNMA = { "Merkez": "Batman merkezde", "Beşiri": "Beşiri'de", "Gercüş": "Gercüş'te", "Hasankeyf": "Hasankeyf'te", "Kozluk": "Kozluk'ta", "Sason": "Sason'da" };
+  function buyukBas(s) { return s.charAt(0).toLocaleUpperCase("tr") + s.slice(1); }
+  function lokMesafe(l) { var r = refKonum(); return r && l.enlem != null ? mesafe(r, [l.enlem, l.boylam]) : null; }
+  function kwhHesap() {
+    var a = S.arac;
+    if (a.batarya > 0 && a.son > a.bas) {
+      var k = a.batarya * (a.son - a.bas) / 100;
+      return { kwh: k, yazi: "%" + a.bas + "→%" + a.son + " = " + sayiTr(k) + " kWh" };
+    }
+    return { kwh: 40, yazi: "40 kWh şarj için (Aracım'dan değiştir)" };
+  }
+
+  // ---------- kampanya geçerliliği ----------
+  var GENEL_KELIME = ["elektrikli", "araç", "tüm", "bütün", "seçili", "anlaşmalı", "şarj", "hızlı", "kamusal", "belirli", "olan", "ve", "yeni", "dc", "ac"];
+  function kmpGecerlilik(k) {
+    if (k.tur === "kredi") return { tur: "kredi", yazi: "Elektrikli araç kredisi", hepsi: [] };
+    if (k.tur === "cekilis") return { tur: "cekilis", yazi: "Çekiliş", hepsi: [] };
+    var t = kucuk(k.baslik + " " + (k.ozet || "") + " " + (k.banka || ""));
+    var anilan = ISIM_KALIP.filter(function (x) { return x.k.length > 2 && new RegExp("(^|[^a-zçğıöşü])" + x.k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-zçğıöşü]|$)").test(t); });
+    var hepsi = anilan.map(function (x) { return x.id; }).filter(Boolean);
+    if (!anilan.length) {
+      var m = t.match(/([a-zçğıöşü0-9'’-]{3,})\s+şarj\s+istasyon/);
+      if (m && GENEL_KELIME.indexOf(m[1]) < 0) {
+        var marka = m[1].replace(/['’].*$/, "");
+        var ildeMi = ((V.il || {}).markalar || []).some(function (x) { return kucuk(x.marka).replace(/\s+/g, "").indexOf(marka) === 0; });
+        return { tur: "firma", evet: ildeMi ? undefined : false, hepsi: [], yazi: marka.charAt(0).toLocaleUpperCase("tr") + marka.slice(1) + " istasyonlarına özel" + (ildeMi ? "" : " — Batman'da istasyonu yok") };
+      }
+      if (/seçili|anlaşmalı/.test(t) && /şarj/.test(t)) return { tur: "secili", hepsi: [], yazi: "Seçili istasyonlarda — hangileri olduğu kampanya sayfasında" };
+      if (/şarj istasyon|şarj harcama|şarj ödeme|elektrikli araç şarj/.test(t)) return { tur: "genel", evet: true, hepsi: [], yazi: "Tüm şarj istasyonlarında (Batman dahil)" };
+      return { tur: "?", hepsi: [], yazi: "" };
+    }
+    var ilde = anilan.filter(function (x) { return x.id && IL_FIRMA[x.id]; });
+    if (ilde.length) return { tur: "firma", evet: true, hepsi: hepsi, yazi: "Batman'da geçerli: " + ilde.map(function (x) { return x.ad + " (" + IL_FIRMA[x.id].konum + " konum)"; }).join(", ") };
+    return { tur: "firma", evet: false, hepsi: hepsi, yazi: anilan.map(function (x) { return x.ad; }).join(", ") + " — Batman'da istasyonu yok" };
+  }
+  var SIRA = { suruyor: 0, yakinda: 1, suresiz: 2, tarihsiz: 3, bitti: 4 };
+  function kmpSirala(a, b) {
+    return SIRA[a.durum] - SIRA[b.durum] ||
+      (a.durum === "suruyor" ? (a.bit < b.bit ? -1 : a.bit > b.bit ? 1 : 0) : 0) ||
+      (a.durum === "bitti" ? ((b.bit || "") < (a.bit || "") ? -1 : 1) : 0);
+  }
+  function kisaBitis(k) {
+    if (k.durum === "suruyor") { var g = gunFarki(k.bit); return "son gün " + tarih(k.bit) + (g === 0 ? " (bugün)" : " · " + g + " gün kaldı"); }
+    if (k.durum === "yakinda") return "başlangıç " + tarih(k.bas);
+    if (k.durum === "bitti") return k.bit ? "bitti " + tarih(k.bit) : "süresi doldu";
+    if (k.durum === "suresiz") return "bitiş tarihi yok";
+    return k.tur === "kredi" ? "ürün sayfası" : "tarih belirtilmemiş";
+  }
+  function bankaGrubu(k) { return k.grup || String(k.banka || "").split(/[·×]/)[0].trim(); }
+  function kartimVar(k) { return !!(S.kartlar && S.kartlar.indexOf(bankaGrubu(k)) >= 0); }
+  function kmpHTML(k, secenek) {
+    secenek = secenek || {};
+    var g = kmpGecerlilik(k);
+    var ust = secenek.banka ? "<b>" + esc(k.banka) + "</b> · " : "";
+    return '<div class="kmp">' + ust + dis(k.link, esc(k.baslik), "bslk") +
+      (k.yeni ? ' <span class="etiket yeni">Yeni</span>' : "") + (secenek.banka && kartimVar(k) ? ' <span class="etiket yesil">Kartın var</span>' : "") +
+      '<div class="alt">' + esc(kisaBitis(k)) + (secenek.ozet !== false && k.ozet && kucuk(k.ozet).indexOf(kucuk(k.baslik).slice(0, 30)) < 0 ? " · " + esc(kisalt(k.ozet, secenek.uzun ? 220 : 120)) : "") + "</div>" +
+      (g.yazi && k.tur === "kart" && secenek.gec !== false ? '<div class="gec' + (g.evet ? "" : " hayir") + '">' + (g.evet ? "✓ " : "") + esc(g.yazi) + "</div>" : "") + "</div>";
+  }
+  function bankaGruplari() {
+    var gr = [];
+    (BANKA.taranan || []).forEach(function (t) { if (t.grup && gr.indexOf(t.grup) < 0) gr.push(t.grup); });
+    BANKA.kampanyalar.forEach(function (k) { var g = bankaGrubu(k); if (g && gr.indexOf(g) < 0) gr.push(g); });
+    return gr;
+  }
+  function kartAdi(grup) { var t = (BANKA.taranan || []).filter(function (x) { return x.grup === grup; })[0]; return t && t.kart ? t.kart : ""; }
+
+  // ═════════════ ÜST BİLGİ / ŞERİTLER ═════════════
+  function ustBilgi() {
+    var a = $("#ust-alt");
+    if (!D) { a.textContent = V && V.tarih ? "veri: " + tarih(V.tarih) : ""; return; }
+    var s = saatFarki(D.calisma);
+    a.textContent = "Güncellendi " + once(D.calisma) + " · " + saat(D.calisma);
+    a.classList.toggle("eski", s > ESKI_SAAT);
+  }
+  function sonrakiOtomatik() {
+    var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+    for (var i = 0; i < OTOMATIK_SAATLER.length; i++) if (OTOMATIK_SAATLER[i] > h) return "bugün " + OTOMATIK_SAATLER[i] + ":00";
+    return "yarın " + OTOMATIK_SAATLER[0] + ":00";
+  }
+  function seritler() {
+    var h = "";
+    if (navigator.onLine === false) h += '<div class="serit uyari"><span>📶</span><div class="ic"><b>İnternet yok.</b> Son kaydedilen veriler gösteriliyor' + (D ? " (" + tarih(D.calisma) + " " + saat(D.calisma) + ")" : "") + ".</div></div>";
+    else if (D && saatFarki(D.calisma) > ESKI_SAAT && !bekleniyor()) h += '<div class="serit uyari"><span>⏱</span><div class="ic"><b>Veriler ' + once(D.calisma) + ' güncellendi.</b> Otomatik güncelleme gecikmiş olabilir; sağ üstteki ↻ ile şimdi güncelleyebilirsin.</div></div>';
+    if (bekleniyor()) h += '<div class="serit bilgi"><span>↻</span><div class="ic"><b>Güncelleme istendi.</b> Sunucu siteleri okuyor; yeni veri 2–3 dakikada kendiliğinden gelir.<div class="alt" id="guncelle-durum" style="font-size:12.5px;color:var(--soluk)"></div></div></div>';
+    $("#seritler").innerHTML = h;
+  }
+
+  // ═════════════ ANA SAYFA ═════════════
+  function refSecenekleri() {
+    var o = '<option value="">📍 Neredesiniz? Konum ya da ilçe seçin</option>';
+    if (S.konum) o += '<option value="konum">📍 Konumum (' + once(new Date(S.konum.t).toISOString()) + ")</option>";
+    ILCE_SIRA.forEach(function (ad) { o += '<option value="y:' + ad + '">' + (ad === "Merkez" ? "Batman merkez" : ad + " merkezi") + "</option>"; });
+    $("#ref").innerHTML = o;
+    $("#ref").value = S.ref;
+    if ($("#ref").value !== S.ref) { S.ref = ""; $("#ref").value = ""; }
+  }
+  function adaylar(tip) { return LOK.filter(function (l) { return l.halka && l.enlem != null && (tip === "dc" ? l.dc_sayi : l.ac_sayi); }); }
+  function oneriKart(l, tip, baslik, ana, neden, kwh) {
+    var en = lokEnUcuz(l, tip), m = lokMesafe(l);
+    var fiyat = en ? '<div class="rakam"><b class="sayi">' + para(en.a[1]) + "<small> ₺/kWh</small></b><span>" + esc(lfAd(en.lf)) + (en.a[0] < en.a[1] ? " · seçili yerlerde " + para(en.a[0]) : "") + "</span></div>" +
+      '<div class="rakam"><b class="sayi">' + tl(en.a[1] * kwh) + "</b><span>" + sayiTr(kwh, 0) + " kWh şarj</span></div>"
+      : '<div class="rakam"><b>—</b><span>fiyat uygulamada</span></div>';
+    return '<div class="oneri-kart' + (ana ? " ana" : "") + '">' +
+      '<div class="ust-satir">' + baslik + (l.yeni ? ' <span class="etiket yeni">Yeni</span>' : "") + "</div>" +
+      '<h3>' + esc(l.ad) + "</h3>" +
+      '<div class="firma">' + esc(l.ilce) + (m != null ? " · " + km(m * YOL_KATSAYI) + " (yaklaşık yol)" : "") + " · " + esc(lokSoket(l, tip)) + "</div>" +
+      '<div class="rakamlar">' + fiyat + "</div>" +
+      (neden ? '<div class="neden">' + neden + "</div>" : "") +
+      '<div class="dugmeler">' + dis(yolTarifi(l.enlem, l.boylam), "Yol tarifi ↗", "dugme" + (ana ? " ana" : "")) +
+      '<button type="button" class="dugme" data-lok="' + l.id + '">Ayrıntı</button></div></div>';
+  }
+  function oneriler() {
+    var tip = S.tip, kh = kwhHesap(), kwh = kh.kwh, r = refKonum(), tuk = (S.arac.tuketim || 17) / 100;
+    $("#kwh-not").textContent = kh.yazi;
+    var l = adaylar(tip).map(function (lok) {
+      var en = lokEnUcuz(lok, tip), m = r ? mesafe(r, [lok.enlem, lok.boylam]) * YOL_KATSAYI : null;
+      var sarj = en ? en.a[1] * kwh : null;
+      var yolTl = en && m != null ? 2 * (m / 1000) * tuk * en.a[1] : 0;
+      return { l: lok, en: en, m: m, sarj: sarj, toplam: sarj == null ? null : sarj + yolTl };
+    });
+    var h = "";
+    if (!l.length) { $("#oneriler").innerHTML = '<div class="kart ic bos">Batman\'da halka açık ' + tip.toUpperCase() + " istasyon kaydı yok.</div>"; return; }
+    var fiyatli = l.filter(function (x) { return x.en; });
+    var enUcuz = fiyatli.slice().sort(function (a, b) { return a.sarj - b.sarj || (a.m || 0) - (b.m || 0); })[0];
+    if (!r) {
+      h += '<div class="serit bilgi"><span>📍</span><div class="ic">Konumunu paylaşırsan ya da ilçeni seçersen <b>sana en uygun</b> istasyonu yol maliyetiyle birlikte hesaplarım.<div class="dugmeler" style="margin-top:8px"><button type="button" class="dugme kucuk ana" data-konum-al>Konumumu kullan</button></div></div></div>';
+      if (enUcuz) h += oneriKart(enUcuz.l, tip, "Batman'da en ucuz " + tip.toUpperCase(), true, null, kwh);
+      $("#oneriler").innerHTML = h;
+      return;
+    }
+    var enIyi = fiyatli.slice().sort(function (a, b) { return a.toplam - b.toplam || a.m - b.m; })[0];
+    var enYakin = l.slice().sort(function (a, b) { return a.m - b.m; })[0];
+    if (!enIyi) { $("#oneriler").innerHTML = oneriKart(enYakin.l, tip, "En yakın", true, null, kwh); return; }
+    var neden = "";
+    if (enYakin.l !== enIyi.l && enYakin.en) {
+      var fark = enYakin.toplam - enIyi.toplam;
+      neden = "En yakın istasyona göre <b>" + tl(fark) + " daha ucuz</b>, " + km(enIyi.m - enYakin.m) + " daha uzak (gidiş-dönüş yolun elektriği hesaba katıldı).";
+    } else if (enYakin.l === enIyi.l) {
+      neden = buyukBas(refYonelme()) + " hem en yakın hem de en uygun " + tip.toUpperCase() + " istasyonu.";
+    }
+    h += oneriKart(enIyi.l, tip, "Önerim · " + esc(refAd()) + " için", true, neden, kwh);
+    if (enYakin.l !== enIyi.l) h += oneriKart(enYakin.l, tip, "En yakın", false, enYakin.en ? null : "Bu istasyonun fiyatı yalnız firmanın uygulamasında.", kwh);
+    if (enUcuz && enUcuz.l !== enIyi.l && enUcuz.l !== enYakin.l) h += oneriKart(enUcuz.l, tip, "Şarjı en ucuz", false, null, kwh);
+    if (S.ref === "konum" && S.konum && Date.now() - S.konum.t > 30 * 60000) h += '<p class="dipnot">Konum ' + once(new Date(S.konum.t).toISOString()) + ' alındı. <a href="#" data-konum-al>Yenile</a></p>';
+    if (r && mesafe(r, ILCE_MERKEZ.Merkez) > 150000) h += '<div class="serit uyari"><span>ℹ️</span><div class="ic">Batman\'ın uzağındasın; mesafeler kuş uçuşu tahmindir.</div></div>';
+    $("#oneriler").innerHTML = h;
+  }
+  function favoriler() {
+    var tip = S.tip;
+    var l = S.fav.map(function (a) { return LOKA[a]; }).filter(Boolean);
+    $("#fav-not").textContent = l.length ? "" : "";
+    if (!l.length) { $("#favoriler").innerHTML = '<div class="kart ic" style="font-size:14px;color:var(--soluk)">Sık gittiğin istasyonun ayrıntısında <b>☆</b> düğmesine dokun; burada fiyatıyla birlikte görünür.</div>'; return; }
+    $("#favoriler").innerHTML = '<div class="liste">' + l.map(function (x) { return lokSatir(x, tip); }).join("") + "</div>";
+  }
+  function lokSatir(l, tip) {
+    var en = lokEnUcuz(l, tip) || lokEnUcuz(l, tip === "dc" ? "ac" : "dc");
+    var m = lokMesafe(l), fav = S.fav.indexOf(l.anahtar) >= 0;
+    var firmalar = l.firmalar.map(lfAd).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", ");
+    return '<div class="satir tik" data-lok="' + l.id + '" role="button" tabindex="0"><span class="nokta ' + lokTur(l) + '"></span><span class="orta"><span class="ad">' + esc(l.ad) +
+      (l.yeni ? ' <span class="etiket yeni">Yeni</span>' : "") + (l.ozel ? ' <span class="etiket gri">Özel</span>' : "") + '</span><span class="alt">' + esc(l.ilce + " · " + firmalar) + "</span>" +
+      '<span class="alt">' + esc([l.dc_sayi ? "DC " + l.dc_sayi : "", l.ac_sayi ? "AC " + l.ac_sayi : ""].filter(Boolean).join(" · ") + " soket" + (l.max_guc ? " · en çok " + Math.round(l.max_guc) + " kW" : "")) + "</span></span>" +
+      '<span class="sag">' + (en ? '<span class="fiyat sayi">' + para(en.a[1]) + '<small> ₺</small></span><span class="alt">' + (en.lf.dc_sayi && lfFiyat(en.lf, "dc") === en.a ? "DC" : "AC") + "</span>" : '<span class="alt">fiyat<br>uygulamada</span>') +
+      (m != null ? '<span class="alt">' + km(m * YOL_KATSAYI) + "</span>" : "") + "</span>" +
+      '<button type="button" class="yildiz" data-fav="' + esc(l.anahtar) + '" aria-pressed="' + fav + '" aria-label="Favori">' + yildizSvg(fav) + "</button></div>";
+  }
+  // 0: Batman'da kesin geçer · 1: geçerliliği kampanya sayfasında · 2: Batman'da geçmez
+  function gecerSira(k) { var e = kmpGecerlilik(k).evet; return e === true ? 0 : e === false ? 2 : 1; }
+  function benimKampanyalarim() {
+    return BANKA.kampanyalar.filter(function (k) { return k.tur === "kart" && k.durum !== "bitti" && kartimVar(k); })
+      .sort(function (a, b) { return gecerSira(a) - gecerSira(b) || kmpSirala(a, b); });
+  }
+  function kartOzet() {
+    if (!S.kartlar) {
+      $("#kart-ozet").innerHTML = '<div class="kart ic"><div style="font-size:14.5px">Hangi banka kartların var? Seçersen yalnız <b>senin kartlarınla</b> geçen şarj kampanyalarını gösteririm.</div><div class="dugmeler"><button type="button" class="dugme ana" data-kart-sec>Kartlarımı seç</button></div></div>';
+      return;
+    }
+    var l = benimKampanyalarim();
+    var gecerli = l.filter(function (k) { return gecerSira(k) === 0; });
+    if (!l.length) {
+      $("#kart-ozet").innerHTML = '<div class="kart ic" style="font-size:14px">Seçtiğin kartlarla (' + esc(S.kartlar.join(", ") || "—") + ") şu an süren şarj kampanyası yok. " +
+        '<a href="#" data-git="kampanya" data-kmp="bankalar">Bütün bankalara bak</a></div>';
+      return;
+    }
+    $("#kart-ozet").innerHTML = '<div class="kart ic">' + (gecerli.length ? "" : '<div class="alt" style="margin-bottom:4px;font-size:13.5px;color:var(--soluk)">Kartlarınla Batman\'da kesin geçen kampanya yok. Diğerleri:</div>') +
+      l.slice(0, 3).map(function (k) { return kmpHTML(k, { banka: true, ozet: false }); }).join("") +
+      (l.length > 3 ? '<div class="dugmeler"><button type="button" class="dugme kucuk" data-git="kampanya" data-kmp="kartlarim">+' + (l.length - 3) + " kampanya daha</button></div>" : "") + "</div>";
+  }
+  function yenilikler() {
+    var o = [];
+    LOK.forEach(function (l) { if (l.yeni) o.push({ t: l.ilk, h: '<span class="etiket yeni">Yeni istasyon</span> <a href="#" data-lok="' + l.id + '">' + esc(l.ad) + "</a> · " + esc(l.firmalar.map(lfAd).join(", ")) }); });
+    FIRMALAR.forEach(function (f) { f.kampanyalar.forEach(function (k) { if (k.yeni && k.durum !== "bitti") o.push({ t: k.ilk, h: '<span class="etiket yeni">Yeni kampanya</span> <b>' + esc(f.ad) + "</b>: " + dis(k.link, esc(kisalt(k.baslik, 90))) }); }); });
+    BANKA.kampanyalar.forEach(function (k) { if (k.yeni && k.durum !== "bitti") o.push({ t: k.ilk, h: '<span class="etiket yeni">Yeni kampanya</span> <b>' + esc(k.banka) + "</b>: " + dis(k.link, esc(kisalt(k.baslik, 90))) }); });
+    (V.degisiklikler || []).forEach(function (d) {
+      var ind = d.yeni[1] < d.eski[1];
+      o.push({ t: d.t.slice(0, 10), h: '<span class="etiket ' + (ind ? "yesil" : "kirmizi") + '">' + (ind ? "▼ indirim" : "▲ zam") + '</span> <a href="#" data-firma="' + esc(d.id) + '">' + esc(d.ad) + "</a> " + d.tip + ' <span class="sayi">' + aralik(d.eski) + " → <b>" + aralik(d.yeni) + "</b></span>" });
+    });
+    o.sort(function (a, b) { return (b.t || "") > (a.t || "") ? 1 : -1; });
+    $("#yenilikler").innerHTML = o.length ? '<div class="kart ic" style="font-size:14px">' + o.slice(0, 8).map(function (x) { return '<div style="padding:6px 0;border-top:1px dashed var(--cizgi)">' + x.h + ' <span class="alt" style="font-size:12px;color:var(--soluk)">' + esc(tarih(x.t)) + "</span></div>"; }).join("").replace('border-top:1px dashed var(--cizgi)', "") + "</div>"
+      : '<div class="kart ic" style="font-size:14px;color:var(--soluk)">Son 30 günde yeni istasyon, yeni kampanya ya da fiyat değişikliği yok.</div>';
+  }
+  function enUcuzFirma(tip) {
+    return IL_FIRMALAR.filter(function (x) { return ifFiyat(x, tip) && (tip === "dc" ? x.dc : x.ac) && x.halkaKonum; })
+      .sort(function (a, b) { return ifFiyat(a, tip)[1] - ifFiyat(b, tip)[1]; })[0];
+  }
+  function ozetGrid() {
+    var h = "";
+    [["dc", "En ucuz hızlı (DC)"], ["ac", "En ucuz yavaş (AC)"]].forEach(function (t) {
+      var x = enUcuzFirma(t[0]);
+      h += '<button type="button" class="ozet" ' + (x ? 'data-firma="' + esc(x.key) + '"' : "") + '><div class="e">' + t[1] + "</div>" + (x ? '<div class="d sayi">' + para(ifFiyat(x, t[0])[1]) + "<small> ₺/kWh</small></div><div class=\"a\">" + esc(ifAd(x)) + " · " + x.lokler.filter(function (l) { return t[0] === "dc" ? l.dc_sayi : l.ac_sayi; }).length + " konum</div>" : '<div class="d">—</div>') + "</button>";
+    });
+    var halka = LOK.filter(function (l) { return l.halka; });
+    h += '<button type="button" class="ozet" data-git="harita"><div class="e">Halka açık istasyon</div><div class="d sayi">' + halka.length + '<small> konum</small></div><div class="a">' + halka.filter(function (l) { return l.dc_sayi; }).length + " konumda DC var</div></button>";
+    var y = V.akaryakit;
+    h += '<button type="button" class="ozet" data-git="arac"><div class="e">Akaryakıt (Batman)</div>' + (y ? '<div class="d sayi">' + (y.benzin ? para(y.benzin) : "—") + '<small> ₺/L benzin</small></div><div class="a">motorin ' + (y.motorin ? para(y.motorin) : "—") + (y.lpg ? " · LPG " + para(y.lpg) : "") + "</div>" : '<div class="d">—</div>') + "</button>";
+    $("#ozet-grid").innerHTML = h;
+  }
+  function anaSayfa() { refSecenekleri(); oneriler(); favoriler(); kartOzet(); yenilikler(); ozetGrid(); }
+
+  // ═════════════ HARİTA SAYFASI ═════════════
+  function suzulmus() {
+    return LOK.filter(function (l) {
+      if (!S.ozel && l.ozel) return false;
+      if (S.lf === "dc" && !l.dc_sayi) return false;
+      if (S.lf === "ac" && !l.ac_sayi) return false;
+      if (S.ilce && l.ilce !== S.ilce) return false;
+      return true;
+    });
+  }
+  function ilceCipler() {
+    var say = {};
+    LOK.forEach(function (l) { if (l.halka) say[l.ilce] = (say[l.ilce] || 0) + 1; });
+    var tum = LOK.filter(function (l) { return l.halka; }).length;
+    $("#ilce-cipler").innerHTML = '<button type="button" class="cip" data-ilce="" aria-pressed="' + !S.ilce + '">Tümü <small>' + tum + "</small></button>" +
+      ILCE_SIRA.map(function (ad) { return '<button type="button" class="cip" data-ilce="' + ad + '" aria-pressed="' + (S.ilce === ad) + '">' + ad + " <small>" + (say[ad] || 0) + "</small></button>"; }).join("");
+  }
+  function enYakinLok(nokta, tip) {
+    var en = null;
+    LOK.forEach(function (l) {
+      if (!l.halka || l.enlem == null || (tip && !(tip === "dc" ? l.dc_sayi : l.ac_sayi))) return;
+      var m = mesafe(nokta, [l.enlem, l.boylam]);
+      if (!en || m < en.m) en = { l: l, m: m };
+    });
+    return en;
+  }
+  function ilceBilgi() {
+    var kap = $("#ilce-bilgi");
+    if (!S.ilce) { kap.innerHTML = ""; return; }
+    var halka = LOK.filter(function (l) { return l.halka && l.ilce === S.ilce; });
+    var merkez = ILCE_MERKEZ[S.ilce], ad = ILCE_BULUNMA[S.ilce] || S.ilce;
+    var h = "";
+    if (!halka.length) {
+      var en = merkez && enYakinLok(merkez);
+      h = '<div class="serit uyari"><span>⚠️</span><div class="ic"><b>' + esc(ad) + " halka açık şarj istasyonu yok.</b>" +
+        (en ? " İlçe merkezine en yakını <a href=\"#\" data-lok=\"" + en.l.id + "\">" + esc(en.l.ad) + "</a> (" + esc(en.l.ilce) + ", " + km(en.m * YOL_KATSAYI) + " yaklaşık yol). Gitmeden önce menzilini hesapla." +
+          '<div class="dugmeler" style="margin-top:8px">' + dis(yolTarifi(en.l.enlem, en.l.boylam), "Yol tarifi ↗", "dugme kucuk ana") + "</div>" : "") + "</div></div>";
+    } else if (!halka.some(function (l) { return l.dc_sayi; })) {
+      var ed = merkez && enYakinLok(merkez, "dc");
+      h = '<div class="serit bilgi"><span>ℹ️</span><div class="ic">' + esc(ad) + " yalnız yavaş (AC) şarj var." +
+        (ed ? " En yakın hızlı (DC): <a href=\"#\" data-lok=\"" + ed.l.id + "\">" + esc(ed.l.ad) + "</a> (" + km(ed.m * YOL_KATSAYI) + ")." : "") + "</div></div>";
+    }
+    kap.innerHTML = h;
+  }
+  function istasyonListe() {
+    var l = suzulmus(), tip = S.lf === "ac" ? "ac" : S.lf === "dc" ? "dc" : S.tip, r = refKonum();
+    l.sort(function (a, b) {
+      if (r) return (lokMesafe(a) || 9e9) - (lokMesafe(b) || 9e9);
+      var x = lokEnUcuz(a, tip), y = lokEnUcuz(b, tip);
+      if (!x && !y) return a.ad.localeCompare(b.ad, "tr");
+      if (!x) return 1; if (!y) return -1;
+      return x.a[1] - y.a[1] || b.max_guc - a.max_guc;
+    });
+    $("#ist-bas").textContent = (S.ilce ? S.ilce + " · " : "") + l.length + " konum";
+    $("#ist-not").textContent = r ? "yakından uzağa" : "ucuzdan pahalıya (" + tip.toUpperCase() + ")";
+    $("#ist-not").title = r ? refYonelme() + " göre" : "";
+    $("#istasyon-liste").innerHTML = l.length ? '<div class="liste">' + l.map(function (x) { return lokSatir(x, tip); }).join("") + "</div>" : '<div class="kart bos">Bu süzgeçle istasyon yok.</div>';
+    $$("[data-lf]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lf === S.lf); });
+    $("#ozel-dugme").setAttribute("aria-pressed", S.ozel);
+    var ozelSay = LOK.filter(function (x) { return x.ozel; }).length;
+    $("#ozel-dugme").textContent = "Site içi özel (" + ozelSay + ")";
+  }
+  function haritaSayfasi() { ilceCipler(); ilceBilgi(); istasyonListe(); if (HR.kur) haritaIsaretleri(); }
+
+  // ----- harita (internetsiz SVG; sarj-fiyatlari'ndan uyarlandı) -----
+  var HR = { kur: false, vb: null, svg: null, en: 1, px: null };
+  var LAT0 = 37.9, KX = Math.cos(LAT0 * Math.PI / 180);
+  function hx(lon) { return (lon - 40.5) * KX * 1000; }
+  function hy(lat) { return (38.8 - lat) * 1000; }
+  function yolD(p) { var s = ""; for (var i = 0; i < p.length; i++) s += (i ? "L" : "M") + hx(p[i][0]).toFixed(2) + "," + hy(p[i][1]).toFixed(2); return s; }
+  function haritaKur() {
+    if (HR.kur) return;
+    var svg = $("#harita");
+    HR.svg = svg;
+    var h = "";
+    if (H) {
+      h += "<g>" + H.ilceler.map(function (i) { return '<path class="h-ilce" data-ilce="' + esc(ilceAdi(i.ad)) + '" d="' + i.h.map(function (r) { return yolD(r) + "Z"; }).join("") + '"/>'; }).join("") + "</g>";
+      h += "<g>" + H.su.map(function (s) { return '<path class="h-su" d="' + yolD(s.p) + '"/>'; }).join("") + "</g>";
+      var sehir = H.yollar_sehir.slice().sort(function (a, b) { return b.c - a.c; });
+      h += '<g class="sehir-yol">' + sehir.filter(function (y) { return y.c <= 4; }).map(function (y) { return '<path class="h-yol-kenar" d="' + yolD(y.p) + '"/>'; }).join("") +
+        sehir.map(function (y) { return '<path class="h-yol c' + y.c + '" d="' + yolD(y.p) + '"/>'; }).join("") + "</g>";
+      h += "<g>" + H.yollar_il.map(function (y) { return '<path class="h-yol c' + y.c + '" d="' + yolD(y.p) + '"/>'; }).join("") + "</g>";
+      // ilçe adları ayrıca yazılmaz: ilçe merkezlerinin adı (Sason, Kozluk…) aynı yerde zaten görünüyor
+      h += '<g id="h-etiket">' + H.yerler.map(function (y) {
+        return '<text class="h-yer olc" data-ust="1" data-x="' + hx(y.boylam) + '" data-y="' + hy(y.enlem) + '" data-fs="' + (y.c === "city" ? 14 : 12.5) + '">' + esc(y.ad) + "</text>";
+      }).join("") + "</g>";
+      $("#h-telif").textContent = "Harita: " + (H.kaynak || "");
+    } else {
+      $("#h-telif").textContent = "Harita çizimi yüklenemedi — yalnız noktalar";
+    }
+    h += '<g id="h-isaret"></g>';
+    svg.innerHTML = h;
+    HR.kur = true;
+    ilceGorunum(S.ilce);
+    haritaOlaylari();
+    haritaIsaretleri();
+  }
+  function ilceAdi(ad) { return /merkez|batman/i.test(ad) ? "Merkez" : ad; }
+  function ilceGorunum(ilce) {
+    var kutu = null;
+    if (ilce && H) {
+      var p = H.ilceler.filter(function (i) { return ilceAdi(i.ad) === ilce; })[0];
+      if (p) { var xs = p.h[0].map(function (q) { return q[0]; }), ys = p.h[0].map(function (q) { return q[1]; }); kutu = [Math.min.apply(null, ys), Math.min.apply(null, xs), Math.max.apply(null, ys), Math.max.apply(null, xs)]; }
+    }
+    if (!kutu) kutu = [37.855, 41.09, 37.95, 41.185];      // şehir merkezi
+    var x0 = hx(kutu[1]), x1 = hx(kutu[3]), y0 = hy(kutu[2]), y1 = hy(kutu[0]), pad = (x1 - x0) * 0.06;
+    sigdir(x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad);
+    $$(".h-ilce").forEach(function (e) { e.classList.toggle("secili", !!ilce && e.dataset.ilce === ilce); });
+  }
+  function boyut() { var r = HR.svg.getBoundingClientRect(); return [r.width, r.height]; }
+  function olculur(b) { return b[0] > 20 && b[1] > 20; }   // sekme gizliyken ölçü 0 gelir
+  function sigdir(x, y, w, h) {
+    var b = boyut(); if (!olculur(b)) b = [360, 380];
+    var oran = b[1] / b[0];
+    if (h / w > oran) { var nw = h / oran; x -= (nw - w) / 2; w = nw; } else { var nh = w * oran; y -= (nh - h) / 2; h = nh; }
+    HR.vb = [x, y, w, h];
+    uygula();
+  }
+  function uygula() {
+    var v = HR.vb;
+    HR.svg.setAttribute("viewBox", v.map(function (n) { return n.toFixed(3); }).join(" "));
+    var b = boyut();
+    if (olculur(b)) { HR.px = b; HR.en = v[2] / b[0]; }
+    HR.svg.classList.toggle("uzak", v[2] > 260);
+    $$("#harita .olc").forEach(function (t) {
+      // yer adları noktanın 16 px üstüne: merkezdeki istasyon işaretlerinin altında kalmasın
+      t.setAttribute("x", t.dataset.x); t.setAttribute("y", parseFloat(t.dataset.y) - (t.dataset.ust ? 16 * HR.en : 0));
+      t.setAttribute("font-size", (parseFloat(t.dataset.fs) * HR.en).toFixed(3));
+      t.style.strokeWidth = (3 * HR.en) + "px";
+    });
+    $$("#h-isaret .isar").forEach(function (g) { g.setAttribute("transform", "translate(" + g.dataset.x + "," + g.dataset.y + ") scale(" + HR.en.toFixed(4) + ")"); });
+  }
+  function haritaIsaretleri() {
+    if (!HR.kur) return;
+    var gorunen = {};
+    suzulmus().forEach(function (l) { gorunen[l.id] = 1; });
+    var liste = LOK.filter(function (l) { return l.enlem != null && (gorunen[l.id] || S.ozel || !l.ozel); });
+    liste.sort(function (a, b) { return (gorunen[a.id] ? 1 : 0) - (gorunen[b.id] ? 1 : 0) || (a.dc_sayi ? 1 : 0) - (b.dc_sayi ? 1 : 0); });
+    var h = liste.map(function (l) {
+      var r = l.dc_sayi ? (l.max_guc >= 150 ? 11 : 9.5) : 8, n = l.firmalar.length;
+      return '<g class="isar ' + lokTur(l) + (gorunen[l.id] ? "" : " soluk") + (l.yeni ? " yeni" : "") + (S.secili === l.id ? " secili" : "") + '" data-id="' + l.id + '" data-x="' + hx(l.boylam).toFixed(2) + '" data-y="' + hy(l.enlem).toFixed(2) + '">' +
+        '<circle class="hedef" r="20"/><circle class="dis" r="' + r + '"/>' + (n > 1 ? '<text font-size="10.5">' + n + "</text>" : "") + "</g>";
+    }).join("");
+    if (S.konum) h += '<g class="isar h-ben" data-x="' + hx(S.konum.lo).toFixed(2) + '" data-y="' + hy(S.konum.la).toFixed(2) + '"><circle class="hale" r="16"/><circle r="7"/></g>';
+    var r = refKonum();
+    // ilçe merkezi seçiliyse yalnız turuncu nokta (adı haritada zaten yazıyor)
+    if (r && S.ref !== "konum") h += '<g class="isar h-ref" data-x="' + hx(r[1]).toFixed(2) + '" data-y="' + hy(r[0]).toFixed(2) + '"><circle r="6"/></g>';
+    $("#h-isaret").innerHTML = h;
+    uygula();
+  }
+  // görünür boyut değişince (döndürme, sekme açılması) merkez ve ölçek korunur; görünüm büyümez
+  function boyutUyar() {
+    if (!HR.vb) return;
+    var b = boyut();
+    if (!olculur(b) || (HR.px && Math.abs(b[0] - HR.px[0]) < 1 && Math.abs(b[1] - HR.px[1]) < 1)) return;
+    var en = HR.px ? HR.vb[2] / HR.px[0] : HR.vb[2] / b[0];
+    var cx = HR.vb[0] + HR.vb[2] / 2, cy = HR.vb[1] + HR.vb[3] / 2, w = b[0] * en, h = b[1] * en;
+    HR.vb = [cx - w / 2, cy - h / 2, w, h];
+    uygula();
+  }
+  function noktaya(cx, cy, w) { var b = boyut(); if (!olculur(b)) b = [360, 380]; var h = w * b[1] / b[0]; HR.vb = [cx - w / 2, cy - h / 2, w, h]; uygula(); }
+  function zum(k, px, py) {
+    var v = HR.vb, b = boyut();
+    var fx = px == null ? 0.5 : px / b[0], fy = py == null ? 0.5 : py / b[1];
+    var mx = v[0] + v[2] * fx, my = v[1] + v[3] * fy;
+    var w = Math.max(3, Math.min(2500, v[2] * k)), h = w * v[3] / v[2];
+    HR.vb = [mx - w * fx, my - h * fy, w, h];
+    uygula();
+  }
+  function haritaOlaylari() {
+    var svg = HR.svg, ptr = {}, son = null, suruk = 0, basHedef = null;
+    svg.addEventListener("wheel", function (e) { e.preventDefault(); var r = svg.getBoundingClientRect(); zum(e.deltaY > 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    svg.addEventListener("pointerdown", function (e) {
+      basHedef = e.target;
+      try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+      ptr[e.pointerId] = [e.clientX, e.clientY]; son = null; suruk = 0;
+    });
+    svg.addEventListener("pointermove", function (e) {
+      if (!ptr[e.pointerId]) return;
+      var ids = Object.keys(ptr), onceki = ptr[e.pointerId];
+      ptr[e.pointerId] = [e.clientX, e.clientY];
+      if (ids.length === 1) {
+        var dx = e.clientX - onceki[0], dy = e.clientY - onceki[1];
+        suruk += Math.abs(dx) + Math.abs(dy);
+        HR.vb[0] -= dx * HR.en; HR.vb[1] -= dy * HR.en; uygula();
+      } else if (ids.length === 2) {
+        var a = ptr[ids[0]], b = ptr[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (son) { var r = svg.getBoundingClientRect(); zum(son / d, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); }
+        son = d; suruk += 10;
+      }
+    });
+    function birak(e) { delete ptr[e.pointerId]; son = null; }
+    svg.addEventListener("pointerup", function (e) {
+      var tik = suruk < 8; birak(e);
+      if (!tik) return;
+      var g = basHedef && basHedef.closest && basHedef.closest(".isar[data-id]");
+      if (g) lokSayfa(+g.dataset.id);
+    });
+    svg.addEventListener("pointercancel", birak);
+    svg.addEventListener("dblclick", function (e) { var r = svg.getBoundingClientRect(); zum(0.5, e.clientX - r.left, e.clientY - r.top); });
+    $$(".h-dugmeler [data-zum]").forEach(function (b) { b.addEventListener("click", function () { zum(b.dataset.zum === "1" ? 0.6 : 1.6); }); });
+    $("#h-ben").addEventListener("click", function () {
+      if (S.konum) noktaya(hx(S.konum.lo), hy(S.konum.la), Math.min(HR.vb[2], 12));
+      else konumAl();
+    });
+    if (window.ResizeObserver) new ResizeObserver(boyutUyar).observe(svg);
+    else window.addEventListener("resize", boyutUyar);
+  }
+  function haritadaGoster(id) {
+    var l = LOKID[id];
+    if (!l) return;
+    altKapat();
+    if (!suzulmus().some(function (x) { return x.id === id; })) { S.lf = "tumu"; S.ilce = ""; if (l.ozel) S.ozel = true; haritaSayfasi(); }
+    S.secili = id;
+    sekmeAc("harita");
+    setTimeout(function () {
+      if (!HR.kur) return;
+      haritaIsaretleri();
+      noktaya(hx(l.boylam), hy(l.enlem), Math.min(HR.vb[2], 10));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 60);
+  }
+
+  // ═════════════ FİRMALAR ═════════════
+  function firmaSira(x, tip) {
+    var l = IL_FIRMALAR.filter(function (y) { return ifFiyat(y, tip) && (tip === "dc" ? y.dc : y.ac) && y.halkaKonum; })
+      .sort(function (a, b) { return ifFiyat(a, tip)[1] - ifFiyat(b, tip)[1]; });
+    var i = l.indexOf(x);
+    return i < 0 ? null : [i + 1, l.length, l];
+  }
+  function degisim(fid, tip) {
+    var d = (V.degisiklikler || []).filter(function (x) { return x.id === fid && x.tip === tip.toUpperCase(); })[0];
+    if (!d) return "";
+    var ind = d.yeni[1] < d.eski[1];
+    return ' <span class="etiket ' + (ind ? "yesil" : "kirmizi") + '" title="' + esc(tarih(d.t) + ": " + aralik(d.eski) + " → " + aralik(d.yeni)) + '">' + (ind ? "▼" : "▲") + " " + para(Math.abs(d.yeni[1] - d.eski[1])) + "</span>";
+  }
+  function kaynakEtiketi(f) {
+    switch (f.durum) {
+      case "site": return f.kaynak === "bilgisayar" ? '<span class="etiket yesil" title="GitHub sunucusundan açılmayan site; bilgisayardan okundu">✓ Sitesinden · ' + esc(once(f.kaynak_tarih)) + "</span>" : '<span class="etiket yesil">✓ Sitesinden</span>';
+      case "araclo": return '<span class="etiket sari" title="Araclo karşılaştırma sitesinden">Araclo · ' + esc(tarih(f.kaynak_tarih)) + "</span>";
+      case "eski": return '<span class="etiket gri">Son bilinen · ' + esc(tarih(f.kaynak_tarih)) + "</span>";
+      case "yok": return '<span class="etiket mavi">Fiyat uygulamada</span>';
+      default: return '<span class="etiket kirmizi">Okunamadı</span>';
+    }
+  }
+  function firmalarSayfasi() {
+    var t = S.tip, kh = kwhHesap();
+    $("#firma-kwh").textContent = kh.yazi;
+    var liste = IL_FIRMALAR.slice().sort(function (a, b) {
+      var x = ifFiyat(a, t), y = ifFiyat(b, t);
+      var xa = x && (t === "dc" ? a.dc : a.ac), ya = y && (t === "dc" ? b.dc : b.ac);
+      if (!xa && !ya) return b.konum - a.konum;
+      if (!xa) return 1; if (!ya) return -1;
+      return x[1] - y[1] || x[0] - y[0];
+    });
+    var sira = 0;
+    $("#firma-liste").innerHTML = '<div class="liste">' + liste.map(function (x) {
+      var a = ifFiyat(x, t), var_mi = t === "dc" ? x.dc : x.ac;
+      var fiyat;
+      if (a && var_mi) { sira++; fiyat = '<span class="fiyat sayi">' + aralik(a) + '</span><span class="alt sayi">' + tl(a[1] * kh.kwh) + "</span>"; }
+      else if (!var_mi) fiyat = '<span class="alt">Batman\'da<br>' + t.toUpperCase() + " yok</span>";
+      else fiyat = '<span class="alt">' + (x.f && x.f.durum === "yok" ? "fiyat<br>uygulamada" : "fiyat<br>bilinmiyor") + "</span>";
+      var alt = x.konum + " konum · " + [x.dc ? x.dc + " DC" : "", x.ac ? x.ac + " AC" : ""].filter(Boolean).join(", ") + " soket" + (x.dcGuc ? " · " + Math.round(x.dcGuc) + " kW'a kadar" : "");
+      return '<button type="button" class="satir" data-firma="' + esc(x.key) + '"><span class="sayi" style="width:18px;color:var(--soluk);font-size:13px;text-align:center">' + (a && var_mi ? sira : "") + "</span>" + avatar(ifAd(x)) +
+        '<span class="orta"><span class="ad">' + esc(ifAd(x)) + (x.f ? degisim(x.f.id, t) : "") + '</span><span class="alt sar">' + esc(alt) + "</span>" +
+        (x.f && x.f.durum !== "site" ? '<span class="alt">' + kaynakEtiketi(x.f) + "</span>" : "") + '</span><span class="sag">' + fiyat + '</span><span class="ok">›</span></button>';
+    }).join("") + "</div>";
+    var notlar = [];
+    FIRMALAR.forEach(function (f) { if (f.durum === "araclo") notlar.push(f.ad); });
+    $("#firma-dipnot").innerHTML = "Fiyatlar firmaların kendi sitelerinden okunur" + (notlar.length ? "; " + esc(notlar.join(", ")) + " için ikinci kaynak " + dis(V.araclo.url, "Araclo") + (V.araclo.tarih ? " (" + esc(tarih(V.araclo.tarih)) + ")" : "") : "") +
+      ". Fiyat aralığı varsa istasyona göre değişir; ödemeden önce uygulamadaki soket fiyatına bakmak en doğrusu.";
+  }
+
+  // ═════════════ KAMPANYALAR ═════════════
+  function kampanyaSayfasi() {
+    $$("[data-kmp]").forEach(function (b) { if (b.closest(".secici")) b.setAttribute("aria-pressed", b.dataset.kmp === S.kmp); });
+    var h = "";
+    if (S.kmp === "kartlarim") h = kartlarimHTML();
+    else if (S.kmp === "bankalar") h = bankalarHTML();
+    else if (S.kmp === "firmalar") h = firmaKampanyaHTML();
+    else h = instagramHTML();
+    $("#kmp-icerik").innerHTML = h;
+    if (S.kmp === "instagram") instagramYukle();
+  }
+  function kartSecHTML() {
+    var sec = S.kartlar || [];
+    return '<div class="kart-sec">' + bankaGruplari().map(function (g) {
+      return '<label><input type="checkbox" value="' + esc(g) + '"' + (sec.indexOf(g) >= 0 ? " checked" : "") + "><span>" + esc(g) + (kartAdi(g) ? "<small>" + esc(kartAdi(g)) + "</small>" : "") + "</span></label>";
+    }).join("") + "</div>";
+  }
+  function kartlarimHTML() {
+    if (!S.kartlar || !S.kartlar.length) {
+      return '<div class="blok" style="margin-top:8px"><h3>Hangi kartların var?</h3><div class="alt" style="margin-bottom:10px">Seçtiklerin yalnız bu telefonda saklanır. Kartlarınla geçen şarj kampanyalarını öne çıkarırım.</div>' +
+        kartSecHTML() + '<div class="dugmeler"><button type="button" class="dugme ana tam" data-kart-kaydet>Kaydet</button></div></div>';
+    }
+    var l = benimKampanyalarim();
+    var gecerli = l.filter(function (k) { return gecerSira(k) === 0; }), belirsiz = l.filter(function (k) { return gecerSira(k) === 1; }), diger = l.filter(function (k) { return gecerSira(k) === 2; });
+    var h = '<div class="serit bilgi" style="margin-top:8px"><span>💳</span><div class="ic">Kartların: <b>' + esc(S.kartlar.join(", ")) + '</b> · <a href="#" data-kart-sec>Değiştir</a></div></div>';
+    if (gecerli.length) {
+      var bas = gecerli[0];
+      h += '<div class="oneri-kart ana"><div class="ust-satir">Bu ay önerim</div><h3>' + esc(bas.banka) + "</h3>" + kmpHTML(bas, { uzun: true }) +
+        '<div class="alt" style="font-size:12.5px;color:var(--soluk);margin-top:4px">Çoğu kampanyada önce bankanın uygulamasından “katıl” demek, sonra şarjı o kartla ödemek gerekir.</div></div>';
+      if (gecerli.length > 1) h += '<div class="bolum-bas"><h2>Kartlarınla geçen diğer kampanyalar</h2></div><div class="blok">' + gecerli.slice(1).map(function (k) { return kmpHTML(k, { banka: true }); }).join("") + "</div>";
+    } else {
+      h += '<div class="blok">Seçtiğin kartlarla Batman\'da kesin geçen şarj kampanyası şu an yok.</div>';
+    }
+    if (belirsiz.length) h += '<div class="bolum-bas"><h2>Koşulu kampanya sayfasında</h2><span class="not">Batman\'da geçip geçmediği yazmıyor</span></div><div class="blok">' + belirsiz.map(function (k) { return kmpHTML(k, { banka: true }); }).join("") + "</div>";
+    if (diger.length) h += '<div class="bolum-bas"><h2>Kartlarının Batman\'da geçmeyen kampanyaları</h2></div><div class="blok">' + diger.map(function (k) { return kmpHTML(k, { banka: true }); }).join("") + "</div>";
+    var oth = BANKA.kampanyalar.filter(function (k) { return k.tur === "kart" && k.durum !== "bitti" && !kartimVar(k) && kmpGecerlilik(k).evet; });
+    if (oth.length) h += '<p class="dipnot">Başka bankaların kartlarıyla Batman\'da geçen ' + oth.length + ' kampanya daha var: <a href="#" data-kmp="bankalar">Bankalar</a></p>';
+    return h;
+  }
+  function bankalarHTML() {
+    var G = {}, sira = [];
+    function grup(ad, t) { if (!G[ad]) { G[ad] = { t: t || { grup: ad, kart: "", url: "", diger: true }, kart: [], kredi: [], eski: [] }; sira.push(ad); } return G[ad]; }
+    (BANKA.taranan || []).forEach(function (t) { if (t.grup) grup(t.grup, t); });
+    BANKA.kampanyalar.forEach(function (k) { var x = grup(bankaGrubu(k)); (k.tur === "kredi" ? x.kredi : k.durum === "bitti" ? x.eski : x.kart).push(k); });
+    function puan(x) {
+      var benim = S.kartlar && S.kartlar.indexOf(x.t.grup) >= 0 ? -10 : 0;
+      if (x.kart.some(function (k) { return kmpGecerlilik(k).evet; })) return benim + 0;
+      if (x.kart.length) return benim + 1;
+      if (x.t.okunamaz) return benim + 2;
+      if (x.kredi.length || x.eski.length) return benim + 3;
+      return 9;
+    }
+    var liste = sira.map(function (a, i) { G[a].i = i; return G[a]; }).sort(function (a, b) { return puan(a) - puan(b) || a.i - b.i; });
+    var gor = liste.filter(function (x) { return puan(x) < 9; }), bos = liste.filter(function (x) { return puan(x) === 9; });
+    var h = BANKA.hata ? '<div class="serit uyari"><span>⚠️</span><div class="ic">' + esc(BANKA.hata) + (BANKA.eski_tarih ? " (" + esc(tarih(BANKA.eski_tarih)) + ")" : "") + "</div></div>" : "";
+    h += gor.map(function (x) {
+      var t = x.t;
+      x.kart.sort(function (a, b) { return (kmpGecerlilik(b).evet ? 1 : 0) - (kmpGecerlilik(a).evet ? 1 : 0) || kmpSirala(a, b); });
+      var ic = x.kart.map(function (k) { return kmpHTML(k); }).join("");
+      if (!x.kart.length) {
+        if (t.okunamaz) ic = '<div class="kmp alt">Kampanyalarını sitesine sonradan yüklüyor, otomatik okunamıyor — sitesine ya da Instagram sekmesine bakın.</div>';
+        else {
+          ic = '<div class="kmp alt">Şu an şarj kampanyası yok.';
+          if (x.eski.length) { var s = x.eski.slice().sort(function (a, b) { return (b.bit || "") > (a.bit || "") ? 1 : -1; })[0]; ic += " Son kampanya: " + dis(s.link, esc(kisalt(s.baslik, 80))) + " (" + esc(kisaBitis(s)) + ")."; }
+          ic += "</div>";
+        }
+      }
+      var alt = [];
+      if (x.kredi.length) alt.push("Araç kredisi: " + x.kredi.map(function (k) { return dis(k.link, esc(kisalt(k.baslik, 40)) + " ↗"); }).join(", "));
+      if (t.url) alt.push(dis(t.url, "Tüm kampanyaları ↗"));
+      var benim = S.kartlar && S.kartlar.indexOf(t.grup) >= 0;
+      return '<div class="blok bk"><div class="bk-bas">' + avatar(t.grup) + '<span class="orta"><b>' + esc(t.grup) + "</b><small>" + esc(t.kart || (t.diger ? "ödeme yolu" : "")) + "</small></span>" +
+        (benim ? '<span class="etiket yesil">Kartın var</span>' : x.kart.length ? '<span class="etiket gri">' + x.kart.length + " güncel</span>" : "") + "</div>" + ic +
+        (alt.length ? '<div class="bk-alt">' + alt.map(function (a) { return "<span>" + a + "</span>"; }).join("") + "</div>" : "") + "</div>";
+    }).join("");
+    if (bos.length) h += '<p class="dipnot">Şu an şarj kampanyası bulunmayan: ' + bos.map(function (x) { return x.t.url ? dis(x.t.url, esc(x.t.grup)) : esc(x.t.grup); }).join(", ") + ".</p>";
+    return h || '<div class="kart bos">Banka kampanyası bulunamadı.</div>';
+  }
+  function firmaKampanyaHTML() {
+    var l = IL_FIRMALAR.filter(function (x) { return x.f; }).map(function (x) {
+      return { x: x, k: x.f.kampanyalar.filter(function (k) { return k.durum !== "bitti"; }).sort(kmpSirala) };
+    }).sort(function (a, b) { return b.k.length - a.k.length || b.x.konum - a.x.konum; });
+    var h = l.filter(function (y) { return y.k.length; }).map(function (y) {
+      return '<div class="blok"><div class="bk-bas">' + avatar(ifAd(y.x)) + '<span class="orta"><b>' + esc(ifAd(y.x)) + "</b><small>Batman'da " + y.x.konum + ' konum</small></span><button type="button" class="dugme kucuk" data-firma="' + esc(y.x.key) + '">Firma</button></div>' +
+        y.k.map(function (k) { return kmpHTML(k, { gec: false }); }).join("") + "</div>";
+    }).join("");
+    var bos = l.filter(function (y) { return !y.k.length; }).map(function (y) { return ifAd(y.x) + (y.x.f.kmp_not ? "" : ""); });
+    if (bos.length) h += '<p class="dipnot">Şu an duyurulmuş kampanyası olmayan ya da kampanyalarını yalnız uygulamasında duyuran: ' + esc(bos.join(", ")) + ".</p>";
+    return h || '<div class="kart bos">Batman\'daki firmaların şu an duyurulmuş kampanyası yok.</div>';
+  }
+  function instagramHTML() {
+    return '<div class="kart ig" style="margin-top:8px"><div class="bk-bas" style="padding:12px 14px;border-bottom:1px solid var(--cizgi)"><span class="avatar" style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 62%,#285aeb 92%)">IG</span>' +
+      '<span class="orta"><b>@sarj.kampanyasi</b><small>şarj ve kart kampanyaları paylaşan hesap</small></span>' + dis("https://www.instagram.com/sarj.kampanyasi/", "Aç ↗", "dugme kucuk") + "</div>" +
+      '<div id="ig-ic"><div class="bos">Paylaşımlar yükleniyor…</div></div></div>' +
+      '<p class="dipnot">Instagram\'ın kendi gömme görünümüdür; internet gerekir. Otomatik okunamayan World, Paraf ve DenizBank kampanyaları için de buraya bakabilirsin.</p>';
+  }
+  function instagramYukle() {
+    var kap = $("#ig-ic");
+    if (!kap) return;
+    if (navigator.onLine === false) { kap.innerHTML = '<div class="bos">İnternet yok — paylaşımlar görünmüyor.</div>'; return; }
+    kap.innerHTML = '<iframe src="https://www.instagram.com/sarj.kampanyasi/embed/" title="Instagram @sarj.kampanyasi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+  function kampanyaRozeti() {
+    var gorulen = okuJ("gorulen", []), say = 0;
+    FIRMALAR.forEach(function (f) { f.kampanyalar.forEach(function (k) { if (k.yeni && k.durum !== "bitti" && gorulen.indexOf(k.link) < 0) say++; }); });
+    BANKA.kampanyalar.forEach(function (k) { if (k.yeni && k.durum !== "bitti" && gorulen.indexOf(k.link) < 0) say++; });
+    var r = $("#rozet-kmp"); r.textContent = say; r.classList.toggle("gizli", !say);
+  }
+  function kampanyalariGorduk() {
+    var l = [];
+    FIRMALAR.forEach(function (f) { f.kampanyalar.forEach(function (k) { if (k.yeni) l.push(k.link); }); });
+    BANKA.kampanyalar.forEach(function (k) { if (k.yeni) l.push(k.link); });
+    yazJ("gorulen", l); kampanyaRozeti();
+  }
+
+  // ═════════════ ARACIM ═════════════
+  function aracSayfasi() {
+    var a = S.arac, kh = kwhHesap(), y = V.akaryakit || {};
+    var dcF = enUcuzFirma("dc"), acF = enUcuzFirma("ac");
+    var model = a.model || (a.batarya ? "diger" : "");
+    var h = '<div class="bolum-bas" style="margin-top:8px"><h2>Aracım</h2><span class="not">bu telefonda saklanır</span></div><div class="blok">' +
+      '<div class="form-satir dik"><label for="a-model">Model</label><select id="a-model"><option value="">— seç —</option>' + ARAC_MODELLERI.map(function (m) { return '<option value="' + m.id + '"' + (model === m.id ? " selected" : "") + ">" + esc(m.ad) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="form-satir"><label for="a-batarya">Batarya<small>kullanılabilir kapasite, kWh</small></label><input id="a-batarya" type="number" inputmode="decimal" step="0.1" min="10" max="200" value="' + (a.batarya || "") + '" placeholder="ör. 60"></div>' +
+      '<div class="form-satir"><label for="a-tuketim">Tüketim<small>kWh / 100 km</small></label><input id="a-tuketim" type="number" inputmode="decimal" step="0.5" min="8" max="40" value="' + (a.tuketim || 17) + '"></div>' +
+      '<div class="form-satir"><label for="a-bas">Şarj başında<small>batarya yüzdesi</small></label><input id="a-bas" type="number" inputmode="numeric" step="5" min="0" max="95" value="' + a.bas + '"></div>' +
+      '<div class="form-satir"><label for="a-son">Şarj sonunda<small>hızlı şarjda %80 önerilir</small></label><input id="a-son" type="number" inputmode="numeric" step="5" min="5" max="100" value="' + a.son + '"></div></div>';
+    // şarj maliyeti
+    h += '<div class="bolum-bas"><h2>Bir şarj kaç TL?</h2><span class="not sayi">' + esc(kh.yazi) + "</span></div><div class=\"blok\">";
+    if (!a.batarya) h += '<div class="alt" style="margin-bottom:6px">Batarya girilmediği için 40 kWh varsayıldı.</div>';
+    h += [["DC", dcF, "dc"], ["AC", acF, "ac"]].map(function (t) {
+      if (!t[1]) return "";
+      var p = ifFiyat(t[1], t[2]);
+      return '<div class="form-satir"><label>En ucuz ' + t[0] + "<small>" + esc(ifAd(t[1])) + " · " + para(p[1]) + ' ₺/kWh</small></label><b class="sayi" style="font-size:18px">' + tl(p[1] * kh.kwh) + "</b></div>";
+    }).join("") +
+      (a.tuketim ? '<div class="alt" style="margin-top:6px">Bu enerjiyle yaklaşık <b>' + Math.round(kh.kwh / a.tuketim * 100) + " km</b> gidilir.</div>" : "") + "</div>";
+    // 100 km karşılaştırması
+    var yakitAd = { benzin: "Benzinli", motorin: "Dizel", lpg: "LPG'li" }[a.yakit] || "Benzinli";
+    var satir = [];
+    if (dcF) satir.push(["Elektrik · DC", ifFiyat(dcF, "dc")[1] * a.tuketim, ""]);
+    if (acF) satir.push(["Elektrik · AC", ifFiyat(acF, "ac")[1] * a.tuketim, ""]);
+    if (a.evTl > 0) satir.push(["Evde şarj", a.evTl * a.tuketim, ""]);
+    if (y[a.yakit]) satir.push([yakitAd + " araç", y[a.yakit] * a.yakitTuk, "yakit"]);
+    var enb = Math.max.apply(null, satir.map(function (s) { return s[1]; }).concat([1]));
+    h += '<div class="bolum-bas"><h2>100 km kaç TL?</h2><span class="not">Batman fiyatlarıyla</span></div><div class="blok">' +
+      satir.map(function (s) { return '<div class="cubuk-satir"><span>' + s[0] + '</span><span class="cubuk ' + s[2] + '" style="width:' + (s[1] / enb * 100).toFixed(1) + '%"></span><b>' + tl(s[1]) + "</b></div>"; }).join("") +
+      (y[a.yakit] && acF ? '<div class="alt" style="margin-top:6px">En ucuz AC ile 100 km, ' + yakitAd.toLocaleLowerCase("tr") + " araca göre <b>%" + Math.round((1 - ifFiyat(acF, "ac")[1] * a.tuketim / (y[a.yakit] * a.yakitTuk)) * 100) + "</b> daha ucuz.</div>" : "") +
+      '<div class="form-satir" style="margin-top:6px"><label for="a-yakit">Karşılaştırılan araç</label><select id="a-yakit"><option value="benzin"' + (a.yakit === "benzin" ? " selected" : "") + '>Benzinli</option><option value="motorin"' + (a.yakit === "motorin" ? " selected" : "") + '>Dizel</option><option value="lpg"' + (a.yakit === "lpg" ? " selected" : "") + ">LPG'li</option></select></div>" +
+      '<div class="form-satir"><label for="a-yakittuk">Yakıt tüketimi<small>litre / 100 km</small></label><input id="a-yakittuk" type="number" inputmode="decimal" step="0.1" min="2" max="25" value="' + a.yakitTuk + '"></div>' +
+      '<div class="form-satir"><label for="a-ev">Ev elektriği<small>isteğe bağlı, ₺/kWh</small></label><input id="a-ev" type="number" inputmode="decimal" step="0.01" min="0" max="20" value="' + (a.evTl || "") + '" placeholder="—"></div>' +
+      '<div class="alt" style="margin-top:6px">Akaryakıt: ' + (y.benzin ? "benzin " + para(y.benzin) : "") + (y.motorin ? " · motorin " + para(y.motorin) : "") + (y.lpg ? " · LPG " + para(y.lpg) : "") + " ₺/L · " + esc(y.kaynak || "") + (y.eski_tarih ? " · son okunan " + esc(tarih(y.eski_tarih)) : "") + "</div></div>";
+    // kartlar, ayarlar
+    h += '<div class="bolum-bas"><h2>Kartlarım</h2></div><div class="blok"><div style="font-size:14.5px">' + (S.kartlar && S.kartlar.length ? esc(S.kartlar.join(", ")) : "Henüz seçmedin.") + '</div><div class="dugmeler"><button type="button" class="dugme kucuk" data-kart-sec>' + (S.kartlar ? "Değiştir" : "Kartlarımı seç") + "</button></div></div>";
+    h += '<div class="bolum-bas"><h2>Ayarlar</h2></div><div class="blok">' +
+      '<div class="form-satir"><label for="ay-harita">Yol tarifi<small>hangi uygulamada açılsın</small></label><select id="ay-harita"><option value="apple"' + (S.harApp === "apple" ? " selected" : "") + '>Apple Haritalar</option><option value="google"' + (S.harApp === "google" ? " selected" : "") + ">Google Haritalar</option></select></div>" +
+      '<div class="form-satir"><label for="ay-tema">Görünüm</label><select id="ay-tema"><option value="oto"' + (S.tema === "oto" ? " selected" : "") + '>Telefona göre</option><option value="acik"' + (S.tema === "acik" ? " selected" : "") + '>Açık</option><option value="koyu"' + (S.tema === "koyu" ? " selected" : "") + ">Koyu</option></select></div></div>";
+    // güncelleme ve durum
+    h += '<div class="bolum-bas"><h2>Güncelleme</h2></div><div class="blok"><div style="font-size:14px">' +
+      (D ? "Son güncelleme <b>" + esc(tarih(D.calisma, true)) + " " + esc(saat(D.calisma)) + "</b> (" + esc(once(D.calisma)) + ", " + D.sure_sn + " sn sürdü).<br>" : "") +
+      "Otomatik: her gün 07:00, 13:00, 19:00 · sonraki " + esc(sonrakiOtomatik()) + ".</div>" +
+      '<div class="dugmeler"><button type="button" class="dugme ana" data-guncelle>Şimdi güncelle</button><button type="button" class="dugme" data-kestirme>Kestirme kurulumu</button></div></div>';
+    if (D) {
+      var ikon = { ok: "✅", kismen: "🟡", eski: "🟡", hata: "❌" };
+      h += '<div class="bolum-bas"><h2>Kaynakların durumu</h2></div><div class="blok" style="font-size:13.5px">' +
+        D.kaynaklar.map(function (k) { return '<div style="padding:5px 0">' + (ikon[k.durum] || "•") + " <b>" + esc(k.ad) + "</b> — " + esc(k.ayrinti) + "</div>"; }).join("") +
+        FIRMALAR.map(function (f) { return '<div style="padding:5px 0">' + (f.durum === "site" ? "✅" : f.durum === "hata" ? "❌" : "🟡") + " <b>" + esc(f.ad) + "</b> — " + kaynakEtiketi(f) + (f.uyari ? " " + esc(f.uyari) : "") + "</div>"; }).join("") +
+        (D.sorunlar && D.sorunlar.length ? '<div class="serit uyari" style="margin-top:8px"><div class="ic">' + D.sorunlar.map(esc).join("<br>") + "</div></div>" : "") + "</div>";
+    }
+    h += '<p class="dipnot">İstasyonlar: ' + dis("https://apigateway.epdk.gov.tr/sarjIstasyonlari?swagger", "EPDK şarj istasyonu kayıtları") + " · fiyatlar firmaların siteleri · kampanyalar firma ve banka siteleri · akaryakıt Opet ve Petrol Ofisi · harita TKGM ve © OpenStreetMap katkıcıları. Uzaklıklar kuş uçuşu ×1,3 tahmindir. Sürüm " + SURUM + " · " + dis("https://github.com/" + DEPO, "kaynak kodu") + "</p>";
+    $("#arac-icerik").innerHTML = h;
+  }
+  function aracKaydet() {
+    var a = S.arac;
+    function n(id) { var v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) ? v : null; }
+    a.model = $("#a-model").value;
+    var m = ARAC_MODELLERI.filter(function (x) { return x.id === a.model; })[0];
+    if (m && m.batarya && document.activeElement && document.activeElement.id === "a-model") $("#a-batarya").value = m.batarya;
+    a.batarya = n("#a-batarya"); a.tuketim = n("#a-tuketim") || 17;
+    a.bas = Math.max(0, Math.min(95, n("#a-bas") == null ? 20 : n("#a-bas")));
+    a.son = Math.max(a.bas + 5, Math.min(100, n("#a-son") || 80));
+    a.yakit = $("#a-yakit").value; a.yakitTuk = n("#a-yakittuk") || 7; a.evTl = n("#a-ev");
+    yazJ("arac", a);
+  }
+
+  // ═════════════ ALT SAYFA (ayrıntılar) ═════════════
+  var ALT = $("#sayfa-alt");
+  function altAc(baslik, ic, kayit) {
+    if (kayit) {
+      if (!ALT.open) S.yigin = [];
+      S.yigin.push(kayit);
+    }
+    var geri = S.yigin.length > 1 ? '<button type="button" class="as-kapat" data-geri aria-label="Geri">‹</button>' : "";
+    $("#as-baslik").innerHTML = geri + baslik + '<button type="button" class="as-kapat" data-kapat aria-label="Kapat">×</button>';
+    $("#as-ic").innerHTML = ic;
+    if (!ALT.open) { try { ALT.showModal(); } catch (e) { ALT.setAttribute("open", ""); } }
+    $("#as-ic").scrollTop = 0;
+  }
+  function altKapat() { if (ALT.open) ALT.close(); S.yigin = []; }
+  function geriGit() {
+    S.yigin.pop();
+    var k = S.yigin.pop();
+    if (!k) return altKapat();
+    if (k.tur === "lok") lokSayfa(k.id); else if (k.tur === "firma") firmaSayfa(k.id);
+  }
+  ALT.addEventListener("click", function (e) {
+    if (e.target === ALT || e.target.closest("[data-kapat]")) { altKapat(); return; }
+    if (e.target.closest("[data-geri]")) { geriGit(); }
+  });
+  ALT.addEventListener("close", function () { S.yigin = []; });
+  (function () {                                         // başlıktan aşağı kaydırınca kapanır
+    var y0 = null, bas = $("#as-bas");
+    bas.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+    bas.addEventListener("touchmove", function (e) { if (y0 == null) return; var dy = e.touches[0].clientY - y0; if (dy > 0) ALT.style.transform = "translateY(" + dy + "px)"; }, { passive: true });
+    bas.addEventListener("touchend", function (e) { var dy = (e.changedTouches[0].clientY - (y0 || 0)); ALT.style.transform = ""; y0 = null; if (dy > 80) altKapat(); });
+  })();
+
+  function lokSayfa(id) {
+    var l = LOKID[id];
+    if (!l) return;
+    var m = lokMesafe(l), fav = S.fav.indexOf(l.anahtar) >= 0, kh = kwhHesap();
+    var baslik = '<span class="nokta ' + lokTur(l) + '" style="width:14px;height:14px"></span><div class="orta"><h2>' + esc(l.ad) + '</h2><div class="alt">' + esc(l.ilce + (l.adres ? " · " + l.adres : "")) + "</div></div>" +
+      '<button type="button" class="yildiz" data-fav="' + esc(l.anahtar) + '" aria-pressed="' + fav + '" aria-label="Favori" style="margin:0">' + yildizSvg(fav) + "</button>";
+    var h = "";
+    if (l.enlem != null) h += '<div class="dugmeler" style="margin:0 0 10px">' + dis(yolTarifi(l.enlem, l.boylam), "Yol tarifi ↗", "dugme ana") + '<button type="button" class="dugme" data-haritada="' + l.id + '">Haritada göster</button>' +
+      (m != null ? '<span class="alt" style="align-self:center;color:var(--soluk);font-size:13px">' + esc(buyukBas(refYonelme())) + " " + km(m * YOL_KATSAYI) + " (yaklaşık)</span>" : "") + "</div>";
+    if (l.ozel) h += '<div class="serit uyari"><span>🔒</span><div class="ic">Site/otopark içi <b>özel</b> istasyon — herkese açık olmayabilir.</div></div>';
+    if (l.yeni) h += '<div class="serit bilgi"><span>🆕</span><div class="ic">Bu konum EPDK listesine ' + esc(tarih(l.ilk, true)) + " tarihinde eklendi.</div></div>";
+    var enDC = lokEnUcuz(l, "dc"), enAC = lokEnUcuz(l, "ac");
+    h += '<div class="blok"><h3>Firmalar ve fiyatlar</h3>' + l.firmalar.map(function (lf) {
+      var f = lf.firma && FID[lf.firma], fy = [];
+      ["dc", "ac"].forEach(function (t) {
+        if (!(t === "dc" ? lf.dc_sayi : lf.ac_sayi)) return;
+        var a = lfFiyat(lf, t);
+        fy.push("<span>" + t.toUpperCase() + " " + (a ? aralik(a) + " ₺" : f && f.durum === "yok" ? "uygulamada" : "?") + "</span>");
+      });
+      var ucuz = (enDC && enDC.lf === lf) || (enAC && enAC.lf === lf);
+      var tutar = lfFiyat(lf, S.tip) && (S.tip === "dc" ? lf.dc_sayi : lf.ac_sayi) ? '<span class="alt">' + sayiTr(kh.kwh, 0) + " kWh ≈ " + tl(lfFiyat(lf, S.tip)[1] * kh.kwh) + "</span>" : "";
+      return '<div class="lf' + (ucuz ? " en-ucuz" : "") + '">' + avatar(lfAd(lf)) + '<div class="orta"><a href="#" class="ad" data-firma="' + esc(lfKey(lf)) + '">' + esc(lfAd(lf)) + " ›</a>" +
+        '<div class="alt">' + esc(soketYazi(lf)) + (lf.ozel && !l.ozel ? " · özel" : "") + "</div>" + tutar + "</div>" + '<div class="fy sayi">' + fy.join("") + "</div></div>";
+    }).join("") + "</div>";
+    // burada geçen kampanyalar
+    var ids = l.firmalar.map(function (lf) { return lf.firma; }).filter(Boolean);
+    var fk = [];
+    ids.forEach(function (fid) { (FID[fid] ? FID[fid].kampanyalar : []).forEach(function (k) { if (k.durum !== "bitti") fk.push(k); }); });
+    var bk = BANKA.kampanyalar.filter(function (k) { if (k.durum === "bitti" || k.tur !== "kart") return false; var g = kmpGecerlilik(k); return g.tur === "genel" || g.hepsi.some(function (i) { return ids.indexOf(i) >= 0; }); });
+    bk.sort(function (a, b) { return (kartimVar(b) ? 1 : 0) - (kartimVar(a) ? 1 : 0) || kmpSirala(a, b); });
+    if (fk.length || bk.length) {
+      h += '<div class="blok"><h3>Burada geçen kampanyalar</h3>' + (fk.length ? "<h4>Firma kampanyaları</h4>" + fk.sort(kmpSirala).map(function (k) { return kmpHTML(k, { gec: false }); }).join("") : "") +
+        (bk.length ? "<h4>Kartla ödeyince</h4>" + bk.map(function (k) { return kmpHTML(k, { banka: true, ozet: false }); }).join("") : "") + "</div>";
+    }
+    var adlar = [];
+    l.firmalar.forEach(function (lf) { (lf.adlar || []).forEach(function (a) { if (a !== l.ad && adlar.indexOf(a) < 0) adlar.push(a); }); });
+    var nolar = []; l.firmalar.forEach(function (lf) { nolar = nolar.concat(lf.nolar || []); });
+    h += '<div class="blok" style="font-size:13px;color:var(--soluk)">' + (adlar.length ? "EPDK'daki diğer adları: " + esc(adlar.join(", ")) + "<br>" : "") + "EPDK istasyon no: " + esc(nolar.join(", ")) +
+      (l.konum_not ? "<br>" + esc(l.konum_not) : "") + "<br>Fiyatlar firmanın genel tarifesidir; bu istasyonda farklı olabilir.</div>";
+    altAc(baslik, h, { tur: "lok", id: id });
+  }
+
+  function firmaSayfa(key) {
+    var x = IL_FIRMA[key] || null, f = x ? x.f : FID[key];
+    if (!x && !f) return;
+    var ad = x ? ifAd(x) : f.ad, kh = kwhHesap();
+    var baslik = avatar(ad) + '<div class="orta"><h2>' + esc(ad) + '</h2><div class="alt">' + (x ? x.konum + " konum · " + [x.dc ? x.dc + " DC" : "", x.ac ? x.ac + " AC" : ""].filter(Boolean).join(", ") + " soket" : "") + "</div></div>";
+    var h = f ? '<div style="margin:-2px 0 10px">' + kaynakEtiketi(f) + "</div>" : "";
+    h += '<div class="fiyat-ikili">' + [["dc", "Hızlı · DC"], ["ac", "Yavaş · AC"]].map(function (t) {
+      var a = f ? f[t[0]] : null, sahip = x ? (t[0] === "dc" ? x.dc : x.ac) : true, s = x ? firmaSira(x, t[0]) : null;
+      var ic = '<div class="e">' + t[1] + (f ? degisim(f.id, t[0]) : "") + "</div>";
+      if (a) {
+        ic += '<div class="d sayi">' + aralik(a) + "<small> ₺</small></div>" + '<div class="a">' + sayiTr(kh.kwh, 0) + " kWh ≈ <b>" + tl(a[1] * kh.kwh) + "</b></div>";
+        if (x && !sahip) ic += '<div class="a">Batman\'da ' + t[0].toUpperCase() + " soketi yok</div>";
+        else if (s) ic += '<div class="a">' + (s[0] === 1 ? "<b>Batman'da en ucuz</b>" : "Batman'da " + s[0] + ". / " + s[1]) + "</div>";
+      } else {
+        ic += '<div class="d">—</div><div class="a">' + (f && f.durum === "yok" ? "Fiyat yalnız uygulamada" : f && f.ac_yok && t[0] === "ac" ? "AC tarifesi yok" : "Fiyat okunamadı") + "</div>";
+      }
+      return '<div class="fiyat-kutu' + (t[0] === S.tip ? " ana" : "") + '">' + ic + "</div>";
+    }).join("") + "</div>";
+    if (f && f.uyari) h += '<div class="serit uyari"><span>⚠️</span><div class="ic">' + esc(f.uyari) + "</div></div>";
+    // fiyat geçmişi
+    if (f && f.gecmis && f.gecmis.length) {
+      var gt = S.grafikTip || S.tip;
+      h += '<div class="blok"><h3>Fiyat geçmişi <span class="secici" style="margin-left:auto"><button type="button" data-gtip="dc" aria-pressed="' + (gt === "dc") + '">DC</button><button type="button" data-gtip="ac" aria-pressed="' + (gt === "ac") + '">AC</button></span></h3>' +
+        '<div class="grafik" id="grafik" data-firma="' + esc(f.id) + '" data-tip="' + gt + '"></div><div id="grafik-alt"></div></div>';
+    }
+    // kampanyalar
+    var fk = f ? f.kampanyalar.filter(function (k) { return k.durum !== "bitti"; }).sort(kmpSirala) : [];
+    var bk = BANKA.kampanyalar.filter(function (k) { return k.durum !== "bitti" && k.tur === "kart"; }).map(function (k) { return { k: k, g: kmpGecerlilik(k) }; })
+      .filter(function (y) { return (f && y.g.hepsi.indexOf(f.id) >= 0) || y.g.tur === "genel" || y.g.tur === "secili"; });
+    function ks(y) { return (kartimVar(y.k) ? -10 : 0) + (y.g.tur === "firma" ? 0 : y.g.tur === "genel" ? 1 : 2); }
+    bk.sort(function (a, b) { return ks(a) - ks(b) || kmpSirala(a.k, b.k); });
+    h += '<div class="blok"><h3>Kampanyalar <span class="etiket ' + (fk.length + bk.length ? "yesil" : "gri") + '">' + (fk.length + bk.length) + " güncel</span></h3><h4>Firmanın kendi kampanyaları</h4>" +
+      (fk.length ? fk.map(function (k) { return kmpHTML(k, { gec: false, uzun: true }); }).join("") : '<div class="kmp alt">Şu an duyurulmuş kampanyası yok' + (f && f.kmp_not ? " (" + esc(f.kmp_not) + ")" : "") + "." + (f && f.kmp_url ? " " + dis(f.kmp_url, "Kampanya sayfası ↗") : "") + "</div>") +
+      "<h4>Kartla ödeyince</h4>" + (bk.length ? bk.map(function (y) {
+        var k = y.k;
+        return '<div class="kmp"><b>' + esc(k.banka) + "</b> · " + dis(k.link, esc(k.baslik), "bslk") + (kartimVar(k) ? ' <span class="etiket yesil">Kartın var</span>' : "") +
+          '<div class="alt">' + esc(kisaBitis(k)) + " · " + (y.g.tur === "firma" ? "<b>bu firmaya özel</b>" : y.g.tur === "genel" ? "tüm şarj istasyonlarında geçer" : "seçili istasyonlarda — listesi kampanya sayfasında") + "</div></div>";
+      }).join("") : '<div class="kmp alt">Bu firmada geçen kart kampanyası bulunamadı.</div>') + "</div>";
+    // konumlar
+    if (x) {
+      var lok = x.lokler.slice().sort(function (a, b) { return (a.ozel - b.ozel) || ((lokMesafe(a) || 9e9) - (lokMesafe(b) || 9e9)) || a.ad.localeCompare(b.ad, "tr"); });
+      h += '<div class="blok"><h3>Batman\'daki konumları <span class="etiket mavi">' + lok.length + "</span></h3>" + lok.map(function (l) {
+        var lf = l.firmalar.filter(function (z) { return lfKey(z) === key; })[0], m = lokMesafe(l);
+        return '<div class="lf tik" data-lok="' + l.id + '" role="button"><span class="nokta ' + lokTur(l) + '"></span><div class="orta"><div class="ad">' + esc(l.ad) + (l.yeni ? ' <span class="etiket yeni">Yeni</span>' : "") + '</div><div class="alt">' + esc(l.ilce + (lf ? " · " + soketYazi(lf) : "") + (lf && lf.ozel ? " · özel" : "")) + "</div></div>" +
+          '<div class="fy alt">' + (m != null ? km(m * YOL_KATSAYI) : "") + " ›</div></div>";
+      }).join("") + "</div>";
+    }
+    // kaynak
+    if (f) {
+      var d = "";
+      if (f.not) d += '<div style="font-size:13.5px">' + esc(f.not) + "</div>";
+      if (f.kanit) d += '<div class="alinti">«' + esc(f.kanit) + "»</div>";
+      if (f.araclo && f.durum === "site") {
+        var farkli = aralik(f.araclo.ac) !== aralik(f.ac) || aralik(f.araclo.dc) !== aralik(f.dc);
+        d += '<div class="alt" style="margin-top:6px">Araclo karşılaştırması: ' + (farkli ? "farklı — AC " + (aralik(f.araclo.ac) || "—") + " · DC " + (aralik(f.araclo.dc) || "—") + (f.araclo.tarih ? " (" + esc(tarih(f.araclo.tarih)) + ")" : "") : "aynı fiyat") + "</div>";
+      }
+      d += '<div class="dugmeler">' + dis(f.fiyat_url, "Fiyat sayfası ↗", "dugme kucuk") + (f.kmp_url && f.kmp_url !== f.fiyat_url ? dis(f.kmp_url, "Kampanyalar ↗", "dugme kucuk") : "") + (f.araclo ? dis(f.araclo.link, "Araclo ↗", "dugme kucuk") : "") + "</div>";
+      h += '<div class="blok"><h3>Fiyatın kaynağı</h3>' + d + "</div>";
+    }
+    altAc(baslik, h, { tur: "firma", id: key });
+    grafikCiz();
+  }
+
+  // ----- fiyat geçmişi grafiği (tek seri: seçili türün fiyatı, basamaklı çizgi) -----
+  function grafikCiz() {
+    var kap = $("#grafik");
+    if (!kap) return;
+    var f = FID[kap.dataset.firma], tip = kap.dataset.tip, j = tip === "dc" ? 2 : 1;
+    var g = (f.gecmis || []).filter(function (x) { return x[j]; }).map(function (x) { return { t: tarihNesne(x[0]).getTime(), iso: x[0], a: x[j] }; });
+    var alt = $("#grafik-alt");
+    var tablo = '<details style="margin-top:6px"><summary style="font-size:13px;color:var(--soluk);cursor:pointer">Tablo olarak göster</summary><table class="tablo-g"><thead><tr><th>Tarihten itibaren</th><th class="s">AC</th><th class="s">DC</th></tr></thead><tbody>' +
+      (f.gecmis || []).slice().reverse().map(function (x) { return "<tr><td>" + esc(tarih(x[0], true)) + '</td><td class="s">' + (aralik(x[1]) || "—") + '</td><td class="s">' + (aralik(x[2]) || "—") + "</td></tr>"; }).join("") + "</tbody></table></details>";
+    if (!g.length) { kap.innerHTML = '<div class="alt">Bu firmanın ' + tip.toUpperCase() + " fiyat geçmişi yok.</div>"; alt.innerHTML = ""; return; }
+    if (g.length === 1) {       // tek kayıt: boş bir grafik yerine yalın bilgi
+      kap.innerHTML = '<div class="tek-fiyat"><b>' + aralik(g[0].a) + " ₺</b><span>" + esc(tarih(g[0].iso, true)) + "'dan beri izleniyor, değişmedi.</span></div>";
+      alt.innerHTML = '<div class="alt" style="font-size:12.5px;color:var(--soluk)">Fiyat değiştiğinde burada grafik oluşur.</div>' + tablo;
+      return;
+    }
+    var W = Math.max(kap.clientWidth, 260), Hh = 170, pl = 40, pr = 12, pt = 24, pb = 24;
+    var simdi = Date.now(), t0 = g[0].t, t1 = Math.max(simdi, t0 + 864e5);
+    if (t1 - t0 < 7 * 864e5) t0 = t1 - 7 * 864e5;
+    var lo = Math.min.apply(null, g.map(function (x) { return x.a[0]; })), hi = Math.max.apply(null, g.map(function (x) { return x.a[1]; }));
+    var ara = Math.max(hi - lo, 1), y0 = lo - ara * 0.25, y1 = hi + ara * 0.25;
+    function X(t) { return pl + (t - t0) / (t1 - t0) * (W - pl - pr); }
+    function Y(v) { return pt + (1 - (v - y0) / (y1 - y0)) * (Hh - pt - pb); }
+    var ust = "", altc = "", bant = false;
+    g.forEach(function (p, i) {
+      var xa = X(Math.max(p.t, t0)), xb = X(i + 1 < g.length ? g[i + 1].t : t1);
+      ust += (i ? "L" + xa.toFixed(1) + "," + Y(p.a[1]).toFixed(1) : "M" + xa.toFixed(1) + "," + Y(p.a[1]).toFixed(1)) + "L" + xb.toFixed(1) + "," + Y(p.a[1]).toFixed(1);
+      if (p.a[0] < p.a[1]) bant = true;
+    });
+    var bantD = "";
+    if (bant) {
+      var ustN = [], altN = [];
+      g.forEach(function (p, i) { var xa = X(Math.max(p.t, t0)), xb = X(i + 1 < g.length ? g[i + 1].t : t1); ustN.push([xa, Y(p.a[1])], [xb, Y(p.a[1])]); altN.push([xa, Y(p.a[0])], [xb, Y(p.a[0])]); });
+      bantD = "M" + ustN.concat(altN.reverse()).map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join("L") + "Z";
+    }
+    var tik = [lo, (lo + hi) / 2, hi].filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var svg = '<svg viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="' + esc(f.ad + " " + tip.toUpperCase() + " fiyat geçmişi") + '">' +
+      tik.map(function (v) { return '<line class="izgara" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="eksen" x="' + (pl - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + para(v) + "</text>"; }).join("") +
+      '<text class="eksen" x="' + pl + '" y="' + (Hh - 6) + '">' + esc(tarih(new Date(t0).toISOString())) + '</text><text class="eksen" x="' + (W - pr) + '" y="' + (Hh - 6) + '" text-anchor="end">bugün</text>' +
+      (bantD ? '<path class="bant" d="' + bantD + '"/>' : "") + '<path class="cizgi" d="' + ust + '"/>' +
+      g.map(function (p) { return p.t >= t0 ? '<circle class="nokta-g" r="4" cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p.a[1]).toFixed(1) + '"/>' : ""; }).join("") +
+      '<line class="imlec" id="g-imlec" y1="' + pt + '" y2="' + (Hh - pb) + '" style="display:none"/></svg><div class="ipucu" id="g-ipucu" style="display:none"></div>';
+    kap.innerHTML = '<div class="alt" style="font-size:12.5px;color:var(--soluk);margin-bottom:2px">' + tip.toUpperCase() + " fiyatı, ₺/kWh" + (bant ? " · açık alan: seçili istasyonlardaki düşük fiyat" : "") + "</div>" + svg;
+    alt.innerHTML = tablo;
+    var s = kap.querySelector("svg"), im = $("#g-imlec"), ip = $("#g-ipucu");
+    function goster(e) {
+      var r = s.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
+      if (x < pl || x > W - pr) return;
+      var t = t0 + (x - pl) / (W - pl - pr) * (t1 - t0), p = g[0];
+      g.forEach(function (q) { if (q.t <= t) p = q; });
+      im.setAttribute("x1", x); im.setAttribute("x2", x); im.style.display = "";
+      ip.style.display = ""; ip.style.left = (x / W * 100) + "%";
+      ip.textContent = tarih(new Date(t).toISOString()) + " · " + aralik(p.a) + " ₺";
+    }
+    s.addEventListener("pointermove", goster);
+    s.addEventListener("pointerdown", goster);
+    s.addEventListener("pointerleave", function () { im.style.display = "none"; ip.style.display = "none"; });
+  }
+
+  // ----- kart seçimi, kestirme kurulumu -----
+  function kartSecSayfa() {
+    altAc('<div class="orta"><h2>Kartlarım</h2><div class="alt">yalnız bu telefonda saklanır</div></div>',
+      kartSecHTML() + '<div class="dugmeler"><button type="button" class="dugme ana tam" data-kart-kaydet>Kaydet</button></div>', { tur: "kart" });
+  }
+  function kartKaydet(kap) {
+    S.kartlar = $$(kap + " .kart-sec input:checked").map(function (i) { return i.value; });
+    yazJ("kartlar", S.kartlar);
+    bildirim(S.kartlar.length ? S.kartlar.length + " kart kaydedildi" : "Kart seçilmedi");
+  }
+  function kestirmeSayfa() {
+    var url = "https://api.github.com/repos/" + DEPO + "/actions/workflows/guncelle.yml/dispatches";
+    var h = '<div class="blok"><div style="font-size:14.5px">Sağ üstteki <b>↻</b> düğmesi, iPhone\'daki küçük bir <b>Kestirme</b> ile sunucuya “şimdi güncelle” der. Bir kez kurulur; anahtar yalnız telefonundaki Kestirme\'de durur.</div></div>' +
+      '<div class="blok"><h3>1. GitHub\'da anahtar oluştur</h3><ol class="adimlar">' +
+      "<li>" + dis("https://github.com/settings/personal-access-tokens/new", "Bu bağlantıyı aç ↗") + " (GitHub hesabınla giriş yap).</li>" +
+      "<li><b>Token name</b>: <kbd>Batman Şarj Kestirme</kbd> · <b>Expiration</b>: 1 yıl.</li>" +
+      "<li><b>Repository access</b>: <i>Only select repositories</i> → <kbd>batman-sarj</kbd>.</li>" +
+      "<li><b>Permissions › Repository permissions › Actions</b>: <i>Read and write</i>.</li>" +
+      "<li>En altta <b>Generate token</b> → çıkan anahtarı <b>kopyala</b> (bir daha gösterilmez).</li></ol></div>" +
+      '<div class="blok"><h3>2. Kestirmeyi kur</h3><ol class="adimlar">' +
+      "<li><b>Kestirmeler</b> uygulaması → sağ üstte <b>+</b>.</li>" +
+      "<li>Adını tam olarak <kbd>" + esc(KESTIRME) + "</kbd> yap.</li>" +
+      "<li><b>Eylem ekle</b> → <i>URL'nin İçeriğini Al</i> (Get Contents of URL).</li>" +
+      "<li>URL: <code>" + esc(url) + '</code> <button type="button" class="dugme kucuk" data-kopyala="' + esc(url) + '">Kopyala</button></li>' +
+      "<li>Oka dokun → <b>Yöntem</b>: <i>POST</i>.</li>" +
+      "<li><b>Başlıklar</b> → <i>Authorization</i> = <kbd>Bearer </kbd> + kopyaladığın anahtar; <i>Accept</i> = <kbd>application/vnd.github+json</kbd></li>" +
+      "<li><b>İstek Gövdesi</b>: <i>JSON</i> → yeni alan: anahtar <kbd>ref</kbd>, değer <kbd>main</kbd>.</li>" +
+      "<li>Bitti. İstersen paylaş menüsünden <b>Ana Ekrana Ekle</b>.</li></ol></div>" +
+      '<div class="blok"><h3>3. Dene</h3><div style="font-size:14px">Aşağıdaki düğme Kestirme\'yi çalıştırır. 2–3 dakika içinde üstte “Güncellendi az önce” görünmeli.</div>' +
+      '<div class="dugmeler"><button type="button" class="dugme ana tam" data-kestirme-tamam>Kurdum, şimdi güncelle</button></div></div>' +
+      '<p class="dipnot">Anahtarın süresi dolunca (1 yıl) aynı adımlarla yenisini oluşturup Kestirme\'deki Authorization değerini değiştirmen yeter. Telefon kaybolursa GitHub › Settings › Personal access tokens\'tan silebilirsin.</p>';
+    altAc('<div class="orta"><h2>Şimdi güncelle</h2><div class="alt">bir kerelik kurulum</div></div>', h, { tur: "kestirme" });
+  }
+  function guncelleIste() {
+    if (!IOS) {
+      altAc('<div class="orta"><h2>Şimdi güncelle</h2></div>', '<div class="blok" style="font-size:14.5px">Elle güncelleme iPhone\'daki Kestirme ile yapılır. Bilgisayardan: ' +
+        dis("https://github.com/" + DEPO + "/actions/workflows/guncelle.yml", "GitHub › Actions › Güncelle ↗") + " sayfasında <b>Run workflow</b>.<br><br>Otomatik güncelleme her gün 07:00, 13:00 ve 19:00'da.</div>", { tur: "bilgi" });
+      return;
+    }
+    if (oku("kestirme", "0") !== "1") { kestirmeSayfa(); return; }
+    S.istek = Date.now(); yazT("istek", S.istek);
+    location.href = "shortcuts://run-shortcut?name=" + encodeURIComponent(KESTIRME);
+    beklemeyiBaslat();
+  }
+
+  // ----- güncelleme bekleme -----
+  var bekleZaman = null;
+  function bekleniyor() { return S.istek && Date.now() - S.istek < 8 * 60000 && !(D && tarihNesne(D.calisma).getTime() > S.istek - 120000); }
+  function beklemeyiBaslat() {
+    seritler();
+    $("#guncelle-dugme").classList.add("donuyor");
+    clearTimeout(bekleZaman);
+    (function dongu() {
+      if (!S.istek) return;
+      if (Date.now() - S.istek > 8 * 60000) {
+        S.istek = 0; yazT("istek", "0");
+        $("#guncelle-dugme").classList.remove("donuyor");
+        seritler();
+        $("#seritler").insertAdjacentHTML("beforeend", '<div class="serit uyari"><span>⚠️</span><div class="ic"><b>Güncelleme gelmedi.</b> Kestirme çalıştı mı? İnternet var mı? <a href="#" data-kestirme>Kurulumu kontrol et</a></div></div>');
+        return;
+      }
+      getir("veri/durum.json", true).then(function (d) {
+        if (tarihNesne(d.calisma).getTime() > S.istek - 120000) {
+          S.istek = 0; yazT("istek", "0");
+          $("#guncelle-dugme").classList.remove("donuyor");
+          yukle().then(function () { bildirim("Güncellendi ✓"); });
+          return;
+        }
+        calisiyorMu();
+        bekleZaman = setTimeout(dongu, 12000);
+      }).catch(function () { bekleZaman = setTimeout(dongu, 15000); });
+    })();
+  }
+  function calisiyorMu() {
+    fetch("https://api.github.com/repos/" + DEPO + "/actions/runs?per_page=1", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var el = $("#guncelle-durum"), r = j && j.workflow_runs && j.workflow_runs[0];
+      if (!el || !r) return;
+      var y = { queued: "Sırada bekliyor…", in_progress: "Sunucu siteleri okuyor…", completed: "Bitti, sayfa yayınlanıyor…" }[r.status] || "";
+      if (tarihNesne(r.created_at).getTime() > S.istek - 120000) el.textContent = y;
+      else el.textContent = "Kestirme'den istek bekleniyor…";
+    }).catch(function () {});
+  }
+
+  // ═════════════ SEKMELER, OLAYLAR ═════════════
+  function sekmeAc(ad) {
+    if (!$('.sayfa[data-sayfa="' + ad + '"]')) ad = "ana";
+    S.sekme = ad; yazT("sekme", ad);
+    $$(".sayfa").forEach(function (s) { s.hidden = s.dataset.sayfa !== ad; });
+    $$("nav.alt-nav [data-sekme]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.sekme === ad); });
+    if (ad === "harita") requestAnimationFrame(function () {
+      if (!HR.kur) { if (H) haritaKur(); }
+      else boyutUyar();
+    });
+    if (ad === "kampanya") { kampanyaSayfasi(); kampanyalariGorduk(); }
+    if (ad === "arac") aracSayfasi();
+  }
+  function tipGuncelle() { $$("[data-tip]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.tip === S.tip); }); }
+  function ciz() {
+    BUGUN = bugunISO();
+    ustBilgi(); seritler(); tipGuncelle();
+    anaSayfa(); haritaSayfasi(); firmalarSayfasi(); kampanyaRozeti();
+    if (S.sekme === "kampanya") kampanyaSayfasi();
+    if (S.sekme === "arac") aracSayfasi();
+  }
+  function konumAl() {
+    if (!navigator.geolocation) { bildirim("Bu cihaz konum vermiyor; ilçe seçebilirsin"); return; }
+    bildirim("Konum alınıyor…", 8);
+    navigator.geolocation.getCurrentPosition(function (p) {
+      S.konum = { la: p.coords.latitude, lo: p.coords.longitude, t: Date.now() };
+      yazJ("konum", S.konum); S.ref = "konum"; yazT("ref", "konum");
+      ciz(); if (HR.kur) haritaIsaretleri();
+      bildirim("Konumuna göre hesaplandı");
+    }, function (e) {
+      bildirim(e.code === 1 ? "Konum izni yok. Ayarlar › Gizlilik › Konum Servisleri › Safari Web Siteleri › İzin Ver" : "Konum alınamadı; ilçe seçebilirsin", 5);
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 120000 });
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var el;
+    if ((el = t.closest("[data-fav]"))) {
+      e.preventDefault(); e.stopPropagation();
+      var a = el.dataset.fav, i = S.fav.indexOf(a);
+      if (i >= 0) S.fav.splice(i, 1); else S.fav.push(a);
+      yazJ("fav", S.fav);
+      $$('[data-fav="' + CSS.escape(a) + '"]').forEach(function (b) { b.setAttribute("aria-pressed", i < 0); b.innerHTML = yildizSvg(i < 0); });
+      favoriler(); bildirim(i < 0 ? "Favorilere eklendi" : "Favorilerden çıkarıldı");
+      return;
+    }
+    if ((el = t.closest("[data-haritada]"))) { haritadaGoster(+el.dataset.haritada); return; }
+    if ((el = t.closest("[data-lok]")) && !t.closest("a[target]")) { e.preventDefault(); lokSayfa(+el.dataset.lok); return; }
+    if ((el = t.closest("[data-firma]")) && !t.closest("a[target]")) { e.preventDefault(); firmaSayfa(el.dataset.firma); return; }
+    if ((el = t.closest("[data-gtip]"))) { S.grafikTip = el.dataset.gtip; $$("[data-gtip]").forEach(function (b) { b.setAttribute("aria-pressed", b === el); }); $("#grafik").dataset.tip = S.grafikTip; grafikCiz(); return; }
+    if ((el = t.closest("[data-git]"))) { e.preventDefault(); if (el.dataset.kmp) { S.kmp = el.dataset.kmp; yazT("kmp", S.kmp); } altKapat(); sekmeAc(el.dataset.git); window.scrollTo({ top: 0 }); return; }
+    if ((el = t.closest("[data-kmp]")) && el.closest("#kmp-icerik, .secici")) { e.preventDefault(); S.kmp = el.dataset.kmp; yazT("kmp", S.kmp); kampanyaSayfasi(); if (S.kmp !== "instagram") window.scrollTo({ top: 0 }); return; }
+    if ((el = t.closest("[data-tip]"))) { S.tip = el.dataset.tip; yazT("tip", S.tip); tipGuncelle(); oneriler(); favoriler(); istasyonListe(); firmalarSayfasi(); return; }
+    if ((el = t.closest("[data-lf]"))) { S.lf = el.dataset.lf; yazT("lf", S.lf); istasyonListe(); haritaIsaretleri(); return; }
+    if ((el = t.closest("[data-ilce]")) && el.classList.contains("cip")) { S.ilce = el.dataset.ilce; yazT("ilce", S.ilce); ilceCipler(); ilceBilgi(); istasyonListe(); if (HR.kur) { haritaIsaretleri(); ilceGorunum(S.ilce); } return; }
+    if (t.closest("#ozel-dugme")) { S.ozel = !S.ozel; yazT("ozel", S.ozel ? "1" : "0"); istasyonListe(); haritaIsaretleri(); return; }
+    if (t.closest("[data-konum-al]") || t.closest("#konum-al")) { e.preventDefault(); konumAl(); return; }
+    if (t.closest("[data-kart-sec]")) { e.preventDefault(); kartSecSayfa(); return; }
+    if (t.closest("[data-kart-kaydet]")) {
+      kartKaydet(ALT.open && ALT.contains(t) ? "#as-ic" : "#kmp-icerik");
+      altKapat(); kartOzet(); if (S.sekme === "kampanya") kampanyaSayfasi(); if (S.sekme === "arac") aracSayfasi();
+      return;
+    }
+    if (t.closest("[data-kestirme]")) { e.preventDefault(); kestirmeSayfa(); return; }
+    if (t.closest("[data-kestirme-tamam]")) { yazT("kestirme", "1"); altKapat(); guncelleIste(); return; }
+    if (t.closest("[data-guncelle]") || t.closest("#guncelle-dugme")) { guncelleIste(); return; }
+    if ((el = t.closest("[data-kopyala]"))) {
+      var deger = el.dataset.kopyala;
+      (navigator.clipboard ? navigator.clipboard.writeText(deger) : Promise.reject()).then(function () { bildirim("Kopyalandı"); }, function () { bildirim("Kopyalanamadı; elle seçip kopyala"); });
+      return;
+    }
+    if ((el = t.closest("nav.alt-nav [data-sekme]"))) { sekmeAc(el.dataset.sekme); window.scrollTo({ top: 0 }); return; }
+  });
+  document.addEventListener("keydown", function (e) {
+    var el = e.target.closest && e.target.closest('[role="button"][data-lok]');
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); lokSayfa(+el.dataset.lok); }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.id === "ref") { S.ref = t.value; yazT("ref", S.ref); oneriler(); istasyonListe(); if (HR.kur) haritaIsaretleri(); return; }
+    if (/^a-/.test(t.id)) { aracKaydet(); aracSayfasi(); oneriler(); firmalarSayfasi(); return; }
+    if (t.id === "ay-harita") { S.harApp = t.value; yazT("harApp", S.harApp); ciz(); return; }
+    if (t.id === "ay-tema") { S.tema = t.value; yazT("tema", S.tema); temaUygula(); return; }
+  });
+  function temaUygula() {
+    var k = S.tema === "koyu" || (S.tema === "oto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.tema = k ? "koyu" : "acik";
+  }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { if (S.tema === "oto") temaUygula(); });
+  window.addEventListener("scroll", function () { $("#ust").classList.toggle("golgeli", window.scrollY > 4); }, { passive: true });
+  window.addEventListener("online", function () { seritler(); yukle(); });
+  window.addEventListener("offline", seritler);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || !V) return;
+    if (S.istek) { beklemeyiBaslat(); return; }
+    getir("veri/durum.json", true).then(function (d) {
+      if (!D || d.calisma !== D.calisma) { yukle().then(function () { bildirim("Yeni veriler geldi"); }); }
+      else { ustBilgi(); seritler(); }
+    }).catch(function () {});
+  });
+
+  // ═════════════ BAŞLAT ═════════════
+  function yukle() {
+    return Promise.all([getir("veri/veri.json", true), getir("veri/durum.json", true).catch(function () { return null; })]).then(function (r) {
+      V = r[0]; D = r[1];
+      hazirla();
+      $("#yukleniyor").hidden = true;
+      ciz();
+      if (!$('.sayfa:not([hidden])')) sekmeAc(S.sekme);
+    }).catch(function (e) {
+      if (V) { seritler(); return; }
+      $("#yukleniyor").innerHTML = "Veriler alınamadı (" + esc(e.message) + ").<br>İnternet bağlantını kontrol edip tekrar dene.<div class=\"dugmeler\" style=\"justify-content:center\"><button type=\"button\" class=\"dugme ana\" onclick=\"location.reload()\">Tekrar dene</button></div>";
+    });
+  }
+  yukle().then(function () {
+    getir("veri/harita.json?v=1", false).then(function (h) { H = h; if (S.sekme === "harita") haritaKur(); }).catch(function () { if (S.sekme === "harita") haritaKur(); });
+    if (S.istek && bekleniyor()) beklemeyiBaslat();
+  });
+  window.addEventListener("load", function () {
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+  // sekme geçişinde harita çizimi henüz yoksa (veri geç geldiyse) çiz
+  document.querySelector('nav.alt-nav [data-sekme="harita"]').addEventListener("click", function () { if (!HR.kur && H) requestAnimationFrame(haritaKur); });
+})();

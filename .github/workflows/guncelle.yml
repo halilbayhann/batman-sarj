@@ -1,0 +1,80 @@
+# Günde 3 kez (07:00, 13:00, 19:00 Türkiye) ve iPhone Kestirmesi / "Run workflow" ile elle:
+# test → siteleri oku → veriyi depoya kaydet → sayfayı yayınla → yeni sorun varsa kırmızı bit (GitHub e-posta atar)
+name: Güncelle
+
+on:
+  schedule:
+    - cron: "0 4,10,16 * * *"        # UTC; Türkiye = UTC+3
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: guncelle
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    env:
+      TZ: Europe/Istanbul
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Testler
+        working-directory: toplayici
+        run: python -X utf8 -m unittest discover -s test -p "test_*.py"
+
+      - name: Siteleri oku
+        working-directory: toplayici
+        run: python -X utf8 topla.py
+
+      - name: Veriyi kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/veri toplayici/durum
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+            exit 0
+          fi
+          git commit -q -m "Veri $(date '+%d.%m.%Y %H:%M')"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "Depoya yazılamadı" && exit 1
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - id: yayin
+        uses: actions/deploy-pages@v5
+
+      - name: Sağlık denetimi
+        run: |
+          python - <<'PY'
+          import json, sys
+          d = json.load(open("docs/veri/durum.json", encoding="utf-8"))
+          for s in d.get("sorunlar", []):
+              print(("YENİ  " if s in d.get("yeni_sorunlar", []) else "      ") + s)
+          if d.get("yeni_sorun"):
+              print("::error::Yeni sorun var — ayrıntı yukarıda ve uygulamanın Aracım › Kaynakların durumu bölümünde")
+              sys.exit(1)
+          print("Yeni sorun yok")
+          PY

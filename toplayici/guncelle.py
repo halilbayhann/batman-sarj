@@ -276,7 +276,8 @@ def gecmis_yukle(yol):
 def gecmise_ekle(gecmis, fid, ac, dc, kaynak, simdi):
     liste = gecmis.setdefault(fid, [])
     if liste and liste[-1].get("ac") == ac and liste[-1].get("dc") == dc:
-        liste[-1]["son"] = simdi
+        if simdi > (liste[-1].get("son") or ""):          # eski tarihli bir okuma "son görülme"yi geri almasın
+            liste[-1]["son"] = simdi
         return
     liste.append({"t": simdi, "son": simdi, "ac": ac, "dc": dc, "k": kaynak})
     del liste[:-GECMIS_SINIRI]

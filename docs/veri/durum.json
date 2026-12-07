@@ -1,0 +1,177 @@
+{
+ "calisma": "2026-12-07T06:50:21",
+ "sure_sn": 32.3,
+ "ortam": "pc",
+ "kaynaklar": [
+  {
+   "ad": "EPDK istasyon listesi",
+   "tur": "istasyon",
+   "durum": "ok",
+   "ayrinti": "73 istasyon (bugün indirilen liste)",
+   "tarih": "2026-12-06T19:52:18"
+  },
+  {
+   "ad": "Araclo (ikinci kaynak)",
+   "tur": "yedek",
+   "durum": "ok",
+   "ayrinti": "26 firma",
+   "tarih": "2026-12-02"
+  },
+  {
+   "ad": "Akaryakıt fiyatı",
+   "tur": "yakit",
+   "durum": "ok",
+   "ayrinti": "Opet + Petrol Ofisi",
+   "tarih": "2026-12-07T06:50:21"
+  },
+  {
+   "ad": "Banka kampanyaları",
+   "tur": "banka",
+   "durum": "ok",
+   "ayrinti": "12 banka tarandı, 22 kampanya",
+   "tarih": "2026-12-07T06:50:21"
+  }
+ ],
+ "firmalar": [
+  {
+   "id": "asplus",
+   "ad": "AS Plus Şarj",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "astor",
+   "ad": "Astor Şarj",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "checkpoint",
+   "ad": "Checkpoint",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "esarj",
+   "ad": "Eşarj",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "fastgo",
+   "ad": "Fast-Go",
+   "gosterilen": "yok",
+   "hata": null,
+   "uyari": null,
+   "pc": "atlandi",
+   "github": null
+  },
+  {
+   "id": "otojet",
+   "ad": "Otojet",
+   "gosterilen": "araclo",
+   "hata": null,
+   "uyari": null,
+   "pc": "atlandi",
+   "github": null
+  },
+  {
+   "id": "otopriz",
+   "ad": "Otopriz",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "promaster",
+   "ad": "Promaster Şarj",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "sarjmatik",
+   "ad": "Şarjmatik",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "trugo",
+   "ad": "Trugo",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "turuncu",
+   "ad": "Turuncu Şarj",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "tuvturk",
+   "ad": "TÜVTÜRK",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "voltrun",
+   "ad": "Voltrun",
+   "gosterilen": "araclo",
+   "hata": null,
+   "uyari": null,
+   "pc": "atlandi",
+   "github": null
+  },
+  {
+   "id": "wat",
+   "ad": "WAT Mobilite",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  },
+  {
+   "id": "zes",
+   "ad": "ZES",
+   "gosterilen": "site",
+   "hata": null,
+   "uyari": null,
+   "pc": "ok",
+   "github": null
+  }
+ ],
+ "sorunlar": [],
+ "yeni_sorunlar": [],
+ "yeni_sorun": false,
+ "veri_degisti": true,
+ "veri_tarihi": "2026-12-07T06:50:21"
+}

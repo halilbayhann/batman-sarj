@@ -4,6 +4,7 @@
   var SURUM = "1.0";
   var DEPO = "halilbayhann/batman-sarj";
   var KESTIRME = "Batman Şarj Güncelle";
+  var GUNCELLE_URL = "https://oacwdyndmxbxpfqaqfqq.supabase.co/functions/v1/batman-guncelle";   // sunucu/batman-guncelle
   var OTOMATIK_SAATLER = [7, 13, 19];
   var ESKI_SAAT = 9;                        // bundan eski veri sarı uyarıyla gösterilir
   var ILCE_MERKEZ = { "Merkez": [37.883574, 41.127756], "Beşiri": [37.916246, 41.292768], "Gercüş": [37.568309, 41.385236],
@@ -1022,7 +1023,8 @@
     h += '<div class="bolum-bas"><h2>Güncelleme</h2></div><div class="blok"><div style="font-size:14px">' +
       (D ? "Son güncelleme <b>" + esc(tarih(D.calisma, true)) + " " + esc(saat(D.calisma)) + "</b> (" + esc(once(D.calisma)) + ", " + D.sure_sn + " sn sürdü).<br>" : "") +
       "Otomatik: her gün sabah 7, öğlen 1 ve akşam 7 civarı · sonraki " + esc(sonrakiOtomatik()) + ".</div>" +
-      '<div class="dugmeler"><button type="button" class="dugme ana" data-guncelle>Şimdi güncelle</button><button type="button" class="dugme" data-kestirme>Kestirme kurulumu</button></div></div>';
+      '<div class="dugmeler"><button type="button" class="dugme ana" data-guncelle>Şimdi güncelle</button></div>' +
+      '<div class="alt" style="margin-top:6px;font-size:12.5px;color:var(--soluk)">Herkes güncelleyebilir; veri 10 dakikadan yeniyse yeniden okunmaz, olduğu gibi gösterilir.</div></div>';
     if (D) {
       var ikon = { ok: "✅", kismen: "🟡", eski: "🟡", hata: "❌" };
       h += '<div class="bolum-bas"><h2>Kaynakların durumu</h2></div><div class="blok" style="font-size:13.5px">' +
@@ -1282,7 +1284,39 @@
       '<p class="dipnot">Anahtarın süresi dolunca (1 yıl) aynı adımlarla yenisini oluşturup Kestirme\'deki Authorization değerini değiştirmen yeter. Telefon kaybolursa GitHub › Settings › Personal access tokens\'tan silebilirsin.</p>';
     altAc('<div class="orta"><h2>Şimdi güncelle</h2><div class="alt">bir kerelik kurulum</div></div>', h, { tur: "kestirme" });
   }
+  // ↻: herkes için Supabase'deki köprü fonksiyonu (sunucu/batman-guncelle) GitHub'daki güncellemeyi başlatır.
+  // Köprüye ulaşılamazsa eski yol: iPhone'da Kestirme, bilgisayarda GitHub sayfası.
+  var guncelleGidiyor = false;
   function guncelleIste() {
+    if (bekleniyor()) { bildirim("Güncelleme sürüyor; yeni veri birkaç dakikada kendiliğinden gelir.", 3.5); return; }
+    if (guncelleGidiyor) return;
+    if (navigator.onLine === false) { bildirim("İnternet yok; güncelleme istenemedi."); return; }
+    guncelleGidiyor = true;
+    var dugme = $("#guncelle-dugme"); dugme.classList.add("donuyor");
+    var iptal = window.AbortController ? new AbortController() : null, sure = setTimeout(function () { if (iptal) iptal.abort(); }, 15000);
+    fetch(GUNCELLE_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: "{}", cache: "no-store", signal: iptal ? iptal.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return { durum: "hata", mesaj: "HTTP " + r.status }; }); })
+      .then(function (j) {
+        guncelleGidiyor = false; clearTimeout(sure);
+        if (j.durum === "basladi" || j.durum === "suruyor") {
+          S.istek = j.durum === "suruyor" && j.baslangic ? Math.min(Date.now(), tarihNesne(j.baslangic).getTime()) : Date.now();
+          yazT("istek", S.istek);
+          beklemeyiBaslat();
+          return;
+        }
+        dugme.classList.remove("donuyor");
+        if (j.durum === "yeni") { yukle().then(function () { bildirim("Veriler " + (j.dk ? j.dk + " dk önce" : "az önce") + " güncellendi, zaten güncel. " + j.bekle + " dk sonra yeniden istenebilir.", 4.5); }); return; }
+        if (j.durum === "bekle") { bildirim("Az önce bir güncelleme denendi; " + j.bekle + " dk sonra yeniden dene.", 4); return; }
+        eskiGuncelle("Güncelleme sunucusu cevap vermedi" + (j.mesaj ? " (" + j.mesaj + ")" : "") + ".");
+      })
+      .catch(function () { guncelleGidiyor = false; clearTimeout(sure); dugme.classList.remove("donuyor"); eskiGuncelle("Güncelleme sunucusuna ulaşılamadı."); });
+  }
+  function eskiGuncelle(neden) {
+    if (IOS && oku("kestirme", "0") === "1") { bildirim(neden + " Kestirme ile deneniyor…", 3); kestirmeIle(); return; }
+    altAc('<div class="orta"><h2>Şimdi güncelle</h2></div>', '<div class="blok" style="font-size:14.5px">' + esc(neden) + " Biraz sonra ↻ ile yeniden dene.<br><br>Otomatik güncelleme her gün sabah 7, öğlen 1 ve akşam 7 civarı." +
+      '<div class="dugmeler">' + dis("https://github.com/" + DEPO + "/actions/workflows/guncelle.yml", "GitHub'da elle başlat ↗", "dugme kucuk") + (IOS ? '<button type="button" class="dugme kucuk" data-kestirme>Kestirme kurulumu</button>' : "") + "</div></div>", { tur: "bilgi" });
+  }
+  function kestirmeIle() {
     if (!IOS) {
       altAc('<div class="orta"><h2>Şimdi güncelle</h2></div>', '<div class="blok" style="font-size:14.5px">Elle güncelleme iPhone\'daki Kestirme ile yapılır. Bilgisayardan: ' +
         dis("https://github.com/" + DEPO + "/actions/workflows/guncelle.yml", "GitHub › Actions › Güncelle ↗") + " sayfasında <b>Run workflow</b>.<br><br>Otomatik güncelleme her gün sabah 7, öğlen 1 ve akşam 7 civarı.</div>", { tur: "bilgi" });
@@ -1307,7 +1341,8 @@
         S.istek = 0; yazT("istek", "0");
         $("#guncelle-dugme").classList.remove("donuyor");
         seritler();
-        $("#seritler").insertAdjacentHTML("beforeend", '<div class="serit uyari"><span>⚠️</span><div class="ic"><b>Güncelleme gelmedi.</b> Kestirme çalıştı mı? İnternet var mı? <a href="#" data-kestirme>Kurulumu kontrol et</a></div></div>');
+        $("#seritler").insertAdjacentHTML("beforeend", '<div class="serit uyari"><span>⚠️</span><div class="ic"><b>Güncelleme 8 dakikada gelmedi.</b> Sunucu yoğun olabilir; biraz sonra ↻ ile yeniden dene. ' +
+          dis("https://github.com/" + DEPO + "/actions", "Çalışmalara bak ↗") + "</div></div>");
         return;
       }
       getir("veri/durum.json", true).then(function (d) {
@@ -1328,7 +1363,7 @@
       if (!el || !r) return;
       var y = { queued: "Sırada bekliyor…", in_progress: "Sunucu siteleri okuyor…", completed: "Bitti, sayfa yayınlanıyor…" }[r.status] || "";
       if (tarihNesne(r.created_at).getTime() > S.istek - 120000) el.textContent = y;
-      else el.textContent = "Kestirme'den istek bekleniyor…";
+      else el.textContent = "İstek gönderildi, sunucu başlatıyor…";
     }).catch(function () {});
   }
 
@@ -1396,7 +1431,7 @@
       return;
     }
     if (t.closest("[data-kestirme]")) { e.preventDefault(); kestirmeSayfa(); return; }
-    if (t.closest("[data-kestirme-tamam]")) { yazT("kestirme", "1"); altKapat(); guncelleIste(); return; }
+    if (t.closest("[data-kestirme-tamam]")) { yazT("kestirme", "1"); altKapat(); kestirmeIle(); return; }
     if (t.closest("[data-guncelle]") || t.closest("#guncelle-dugme")) { guncelleIste(); return; }
     if ((el = t.closest("[data-kopyala]"))) {
       var deger = el.dataset.kopyala;

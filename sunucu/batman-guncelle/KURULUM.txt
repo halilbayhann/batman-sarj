@@ -1,0 +1,51 @@
+BATMAN ŞARJ — "↻ herkes güncelleyebilsin" köprüsünün kurulumu (bir kez yapılır, ~10 dakika)
+==========================================================================================
+
+Ne işe yarar?
+- Uygulamadaki ↻ düğmesine kim basarsa bassın, bu fonksiyon GitHub'daki "Güncelle" iş akışını başlatır.
+- GitHub anahtarı yalnız Supabase'in gizli kasasında (Secrets) durur; sayfada ya da telefonda hiç görünmez.
+- Kötüye kullanılmaz: iş akışı zaten çalışıyorsa ya da veri 10 dakikadan yeniyse yeniden başlatmaz.
+- Ayrıca zamanlayici.sql ile günde 3 kez (07:00, 13:00, 19:00) tam saatinde kendisi çağrılır.
+  GitHub'ın kendi zamanlayıcısı (:07 ve :37) yedek olarak kalır; çift çalışma olmaz.
+- Kurulmazsa ya da Supabase kapalıysa uygulama eskisi gibi çalışır: ↻ GitHub'a yönlendirir
+  (iPhone'da Kestirme kuruluysa onu çalıştırır).
+
+Proje: Saklama Kutusu'nun Supabase projesi (https://oacwdyndmxbxpfqaqfqq.supabase.co).
+Adres uygulamaya yazılı: https://oacwdyndmxbxpfqaqfqq.supabase.co/functions/v1/batman-guncelle
+
+1) GITHUB ANAHTARI (yalnız bu depo, yalnız "Actions")
+   https://github.com/settings/personal-access-tokens/new
+   - Token name: batman-sarj-guncelle
+   - Expiration: en uzun seçenek (dolunca aynı adımla yenisini 3. adımdaki yere koy)
+   - Repository access: Only select repositories → halilbayhann/batman-sarj
+   - Permissions › Repository permissions › Actions: Read and write   (başka bir şey açma)
+   - Generate token → çıkan "github_pat_..." metnini kopyala. Hiçbir yere yapıştırma, sohbete de yazma;
+     yalnız 3. adımdaki Supabase alanına.
+
+2) FONKSİYON
+   Supabase → projeyi aç → Edge Functions → "Deploy a new function" → "Via Editor"
+   - Adı tam olarak:  batman-guncelle
+   - Editördeki örnek kodu sil, bu klasördeki index.ts'nin tamamını yapıştır → Deploy.
+   - Fonksiyonun ayarlarında (Details / Settings) "Verify JWT" ("Enforce JWT verification") anahtarını
+     KAPAT → Save. Açık kalırsa uygulama 401 alır ve ↻ GitHub'a yönlendirir.
+
+3) GİZLİ ANAHTAR
+   Edge Functions → Secrets → Add new secret
+   - Name:  GH_TOKEN
+   - Value: 1. adımda kopyaladığın anahtar → Save
+
+4) ZAMANLAYICI (günde 3 kez tam saatinde)
+   SQL Editor → New query → zamanlayici.sql'in tamamını yapıştır → Run.
+   Yeniden çalıştırmak güvenli (aynı adlı eski zamanlama önce silinir).
+
+5) DENEME
+   Uygulamada ↻'ye bas. Beklenen: "Güncelleme istendi." şeridi, 2–3 dakika sonra "Güncellendi ✓".
+   Veri 10 dakikadan yeniyse "zaten güncel" der; bu da kurulumun çalıştığını gösterir.
+   Bilgisayardan (PowerShell):
+     Invoke-RestMethod -Method Post -Uri https://oacwdyndmxbxpfqaqfqq.supabase.co/functions/v1/batman-guncelle -Body '{}'
+   Cevap: durum = basladi / suruyor / yeni / bekle  → tamam.
+          durum = hata, "GH_TOKEN tanımlı değil"  → 3. adım.
+          durum = hata, "GitHub ... 401/403/404"   → anahtar yanlış, süresi dolmuş ya da yetkisi eksik (1. adım).
+
+Denetim / kaldırma: zamanlayici.sql'in altındaki yorum satırları.
+Anahtarı iptal etmek: github.com/settings/personal-access-tokens → batman-sarj-guncelle → Delete.

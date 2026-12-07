@@ -16,8 +16,12 @@ NASIL ÇALIŞIR
   EPDK istasyon listesi, 15 firmanın fiyat ve kampanya sayfası, 12 banka, Araclo, Opet/Petrol Ofisi.
   Sonuç docs/veri/veri.json (yalnız veri değişince değişir) ve docs/veri/durum.json (her çalıştırmada).
 - Sayfa (docs/) GitHub Pages'te yayınlanır; telefonda internetsiz de açılır (son kaydedilen veriyle).
-- Elle güncelleme: uygulamadaki ↻ düğmesi iPhone'daki "Batman Şarj Güncelle" Kestirmesini çalıştırır.
-  Kurulum adımları uygulamanın içinde (Aracım › Kestirme kurulumu). Anahtar yalnız telefondaki Kestirmede durur.
+- Elle güncelleme: uygulamadaki ↻ düğmesine herkes basabilir. Düğme Supabase'deki "batman-guncelle"
+  fonksiyonunu çağırır (sunucu/batman-guncelle/), o da GitHub iş akışını başlatır. GitHub anahtarı yalnız
+  Supabase Secrets'ta (GH_TOKEN). İş akışı sürüyorsa ya da veri 10 dakikadan yeniyse yeniden başlatmaz.
+  Aynı fonksiyonu pg_cron günde 3 kez tam saatinde (07:00, 13:00, 19:00) çağırır → asıl zamanlayıcı bu;
+  GitHub'ınki yedek. Kurulum: sunucu/batman-guncelle/KURULUM.txt.
+  Fonksiyon çalışmazsa ↻ eski yola döner: iPhone'da Kestirme kuruluysa onu çalıştırır, yoksa GitHub'a götürür.
   Bilgisayardan: Actions › Güncelle › Run workflow.
 - Hiçbir aşamada yapay zekâ/token kullanılmaz; GitHub'ın ücretsiz kotası içinde kalır.
 
@@ -61,6 +65,7 @@ DOSYALAR
 - toplayici/durum/ — fiyat geçmişi, ilk görülme tarihleri ("Yeni" rozeti), istasyon önbelleği, sorunlar
 - toplayici/test/ — internetsiz testler:  cd toplayici  &  python -X utf8 -m unittest discover -s test
 - .github/workflows/guncelle.yml — günde 3 + elle güncelleme;  erisim-testi.yml — sunucudan hangi site açılıyor
+- sunucu/batman-guncelle/ — ↻ köprüsü: index.ts (Supabase Edge Function), zamanlayici.sql (pg_cron), KURULUM.txt
 
 TERCİHLER (favoriler, kartlar, araç, konum) yalnız telefonda (localStorage) saklanır; sunucuya gitmez.
 

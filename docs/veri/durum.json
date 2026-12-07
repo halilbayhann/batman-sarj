@@ -1,7 +1,7 @@
 {
- "calisma": "2026-12-07T06:50:21",
- "sure_sn": 32.3,
- "ortam": "pc",
+ "calisma": "2026-12-07T07:06:57",
+ "sure_sn": 46.7,
+ "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
@@ -22,14 +22,14 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-07T06:50:21"
+   "tarih": "2026-12-07T07:06:57"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-07T06:50:21"
+   "tarih": "2026-12-07T07:06:57"
   }
  ],
  "firmalar": [
@@ -39,8 +39,7 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   },
   {
    "id": "astor",
@@ -48,8 +47,7 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   },
   {
    "id": "checkpoint",
@@ -57,17 +55,15 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   },
   {
    "id": "esarj",
    "ad": "Eşarj",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "araclo",
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "hata"
   },
   {
    "id": "fastgo",
@@ -75,8 +71,7 @@
    "gosterilen": "yok",
    "hata": null,
    "uyari": null,
-   "pc": "atlandi",
-   "github": null
+   "github": "atlandi"
   },
   {
    "id": "otojet",
@@ -84,8 +79,7 @@
    "gosterilen": "araclo",
    "hata": null,
    "uyari": null,
-   "pc": "atlandi",
-   "github": null
+   "github": "atlandi"
   },
   {
    "id": "otopriz",
@@ -93,17 +87,15 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   },
   {
    "id": "promaster",
    "ad": "Promaster Şarj",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "eski",
+   "hata": "Site 403 hatası verdi",
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "hata"
   },
   {
    "id": "sarjmatik",
@@ -111,8 +103,7 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   },
   {
    "id": "trugo",
@@ -120,8 +111,7 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   },
   {
    "id": "turuncu",
@@ -129,17 +119,15 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   },
   {
    "id": "tuvturk",
    "ad": "TÜVTÜRK",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "eski",
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "hata"
   },
   {
    "id": "voltrun",
@@ -147,8 +135,7 @@
    "gosterilen": "araclo",
    "hata": null,
    "uyari": null,
-   "pc": "atlandi",
-   "github": null
+   "github": "atlandi"
   },
   {
    "id": "wat",
@@ -156,8 +143,7 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   },
   {
    "id": "zes",
@@ -165,13 +151,12 @@
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
-   "pc": "ok",
-   "github": null
+   "github": "ok"
   }
  ],
  "sorunlar": [],
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-07T06:50:21"
+ "veri_tarihi": "2026-12-07T07:06:57"
 }

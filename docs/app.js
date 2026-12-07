@@ -61,7 +61,14 @@
   function gunFarki(iso) { return Math.round((new Date(iso + "T12:00:00") - new Date(bugunISO() + "T12:00:00")) / 864e5); }
   function renk(ad) { var h = 0; for (var i = 0; i < ad.length; i++) h = (h * 31 + ad.charCodeAt(i)) % 360; return "hsl(" + h + ",48%,42%)"; }
   function harf(ad) { var p = ad.replace(/\(.*\)/, "").replace(/[·×].*$/, "").trim().split(/\s+/); return (p.length > 1 && p[1].length > 1 && !/^Şarj$|^Mobilite$|^Bankası$|^BBVA$/.test(p[1]) ? p[0][0] + p[1][0] : p[0].slice(0, 2)).toLocaleUpperCase("tr"); }
-  function avatar(ad, kucukMu) { return '<span class="avatar' + (kucukMu ? " kucuk" : "") + '" style="background:' + renk(ad) + '" aria-hidden="true">' + esc(harf(ad)) + "</span>"; }
+  // firma logoları tek görselde (ikon/firmalar.jpg, toplayici/logolar.py üretir); logosu olmayan harfle gösterilir
+  var LOGO_SIRA = ["asplus", "astor", "checkpoint", "esarj", "fastgo", "otojet", "otopriz", "promaster", "sarjmatik", "trugo", "turuncu", "tuvturk", "voltrun", "wat", "zes"];
+  function avatar(ad, kucukMu, fid) {          // kucukMu: true → küçük, "mini" → yazı içinde (logosuzsa hiç gösterilmez)
+    var i = fid ? LOGO_SIRA.indexOf(fid) : -1, n = LOGO_SIRA.length;
+    if (kucukMu === "mini" && i < 0) return "";
+    if (i >= 0) return '<span class="avatar logo' + (kucukMu === "mini" ? " mini" : kucukMu ? " kucuk" : "") + '" style="background-size:' + n * 100 + "% 100%;background-position:" + (i / (n - 1) * 100).toFixed(3) + '% 0" aria-hidden="true"></span>';
+    return '<span class="avatar' + (kucukMu ? " kucuk" : "") + '" style="background:' + renk(ad) + '" aria-hidden="true">' + esc(harf(ad)) + "</span>";
+  }
   function kucuk(s) { return String(s || "").toLocaleLowerCase("tr"); }
   function kisalt(s, n) { s = String(s || ""); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "") + "…"; }
   function ilBas(s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLocaleLowerCase("tr"); }
@@ -413,10 +420,12 @@
     a.textContent = "Güncellendi " + once(D.calisma) + " · " + saat(D.calisma);
     a.classList.toggle("eski", s > ESKI_SAAT);
   }
+  // iş akışı :07'de (yedeği :37'de) tetiklenir, GitHub birkaç dakika geciktirebilir → "13:05–13:50 arası"
   function sonrakiOtomatik() {
     var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
-    for (var i = 0; i < OTOMATIK_SAATLER.length; i++) if (OTOMATIK_SAATLER[i] > h) return "bugün " + OTOMATIK_SAATLER[i] + ":00";
-    return "yarın " + OTOMATIK_SAATLER[0] + ":00";
+    function ara(s) { s = String(s).padStart(2, "0"); return s + ":05–" + s + ":50 arası"; }
+    for (var i = 0; i < OTOMATIK_SAATLER.length; i++) if (OTOMATIK_SAATLER[i] + 0.84 > h) return "bugün " + ara(OTOMATIK_SAATLER[i]);
+    return "yarın " + ara(OTOMATIK_SAATLER[0]);
   }
   function seritler() {
     var h = "";
@@ -438,7 +447,7 @@
   function adaylar(tip) { return LOK.filter(function (l) { return l.halka && l.enlem != null && (tip === "dc" ? l.dc_sayi : l.ac_sayi); }); }
   function oneriKart(l, tip, baslik, ana, neden, kwh) {
     var en = lokEnUcuz(l, tip), m = lokMesafe(l);
-    var fiyat = en ? '<div class="rakam"><b class="sayi' + (en.ind ? " ind-renk" : "") + '">' + para(en.p) + "<small> ₺/kWh</small></b><span>" + esc(lfAd(en.lf)) +
+    var fiyat = en ? '<div class="rakam"><b class="sayi' + (en.ind ? " ind-renk" : "") + '">' + para(en.p) + "<small> ₺/kWh</small></b><span>" + avatar(lfAd(en.lf), "mini", en.lf.firma) + esc(lfAd(en.lf)) +
       (en.ind ? " · kampanyalı, normalde " + para(en.taban) : en.a[0] < en.a[1] ? " · seçili yerlerde " + para(en.a[0]) : "") + "</span></div>" +
       '<div class="rakam"><b class="sayi">' + tl(en.p * kwh) + "</b><span>" + sayiTr(kwh, 0) + " kWh şarj</span></div>"
       : '<div class="rakam"><b>—</b><span>fiyat uygulamada</span></div>';
@@ -840,7 +849,7 @@
       else if (!var_mi) fiyat = '<span class="alt">Batman\'da<br>' + t.toUpperCase() + " yok</span>";
       else fiyat = '<span class="alt">' + (x.f && x.f.durum === "yok" ? "fiyat<br>uygulamada" : "fiyat<br>bilinmiyor") + "</span>";
       var alt = x.konum + " konum · " + [x.dc ? x.dc + " DC" : "", x.ac ? x.ac + " AC" : ""].filter(Boolean).join(", ") + " soket" + (x.dcGuc ? " · " + Math.round(x.dcGuc) + " kW'a kadar" : "");
-      return '<button type="button" class="satir" data-firma="' + esc(x.key) + '"><span class="sayi" style="width:18px;color:var(--soluk);font-size:13px;text-align:center">' + (a && var_mi ? sira : "") + "</span>" + avatar(ifAd(x)) +
+      return '<button type="button" class="satir" data-firma="' + esc(x.key) + '"><span class="sayi" style="width:18px;color:var(--soluk);font-size:13px;text-align:center">' + (a && var_mi ? sira : "") + "</span>" + avatar(ifAd(x), false, x.f && x.f.id) +
         '<span class="orta"><span class="ad">' + esc(ifAd(x)) + (x.f ? degisim(x.f.id, t) : "") + '</span><span class="alt sar">' + esc(alt) + "</span>" +
         (x.f && x.f.durum !== "site" ? '<span class="alt">' + kaynakEtiketi(x.f) + "</span>" : "") + '</span><span class="sag">' + fiyat + '</span><span class="ok">›</span></button>';
     }).join("") + "</div>";
@@ -935,7 +944,7 @@
       return { x: x, k: x.f.kampanyalar.filter(function (k) { return k.durum !== "bitti"; }).sort(kmpSirala) };
     }).sort(function (a, b) { return b.k.length - a.k.length || b.x.konum - a.x.konum; });
     var h = l.filter(function (y) { return y.k.length; }).map(function (y) {
-      return '<div class="blok"><div class="bk-bas">' + avatar(ifAd(y.x)) + '<span class="orta"><b>' + esc(ifAd(y.x)) + "</b><small>Batman'da " + y.x.konum + ' konum</small></span><button type="button" class="dugme kucuk" data-firma="' + esc(y.x.key) + '">Firma</button></div>' +
+      return '<div class="blok"><div class="bk-bas">' + avatar(ifAd(y.x), false, y.x.f.id) + '<span class="orta"><b>' + esc(ifAd(y.x)) + "</b><small>Batman'da " + y.x.konum + ' konum</small></span><button type="button" class="dugme kucuk" data-firma="' + esc(y.x.key) + '">Firma</button></div>' +
         y.k.map(function (k) { return kmpHTML(k, { gec: false }); }).join("") + "</div>";
     }).join("");
     var bos = l.filter(function (y) { return !y.k.length; }).map(function (y) { return ifAd(y.x) + (y.x.f.kmp_not ? "" : ""); });
@@ -1012,7 +1021,7 @@
     // güncelleme ve durum
     h += '<div class="bolum-bas"><h2>Güncelleme</h2></div><div class="blok"><div style="font-size:14px">' +
       (D ? "Son güncelleme <b>" + esc(tarih(D.calisma, true)) + " " + esc(saat(D.calisma)) + "</b> (" + esc(once(D.calisma)) + ", " + D.sure_sn + " sn sürdü).<br>" : "") +
-      "Otomatik: her gün 07:00, 13:00, 19:00 · sonraki " + esc(sonrakiOtomatik()) + ".</div>" +
+      "Otomatik: her gün sabah 7, öğlen 1 ve akşam 7 civarı · sonraki " + esc(sonrakiOtomatik()) + ".</div>" +
       '<div class="dugmeler"><button type="button" class="dugme ana" data-guncelle>Şimdi güncelle</button><button type="button" class="dugme" data-kestirme>Kestirme kurulumu</button></div></div>';
     if (D) {
       var ikon = { ok: "✅", kismen: "🟡", eski: "🟡", hata: "❌" };
@@ -1092,7 +1101,7 @@
       });
       var ucuz = (enDC && enDC.lf === lf) || (enAC && enAC.lf === lf);
       var tutar = p[S.tip] ? '<span class="alt">' + sayiTr(kh.kwh, 0) + " kWh ≈ " + tl(p[S.tip] * kh.kwh) + "</span>" : "";
-      return '<div class="lf' + (ucuz ? " en-ucuz" : "") + '">' + avatar(lfAd(lf)) + '<div class="orta"><a href="#" class="ad" data-firma="' + esc(lfKey(lf)) + '">' + esc(lfAd(lf)) + " ›</a>" +
+      return '<div class="lf' + (ucuz ? " en-ucuz" : "") + '">' + avatar(lfAd(lf), false, lf.firma) + '<div class="orta"><a href="#" class="ad" data-firma="' + esc(lfKey(lf)) + '">' + esc(lfAd(lf)) + " ›</a>" +
         '<div class="alt">' + esc(soketYazi(lf)) + (lf.ozel && !l.ozel ? " · özel" : "") + "</div>" + tutar + "</div>" + '<div class="fy sayi">' + fy.join("") + "</div></div>";
     }).join("") + "</div>";
     var enS = S.tip === "dc" ? enDC || enAC : enAC || enDC;
@@ -1119,7 +1128,7 @@
     var x = IL_FIRMA[key] || null, f = x ? x.f : FID[key];
     if (!x && !f) return;
     var ad = x ? ifAd(x) : f.ad, kh = kwhHesap();
-    var baslik = avatar(ad) + '<div class="orta"><h2>' + esc(ad) + '</h2><div class="alt">' + (x ? x.konum + " konum · " + [x.dc ? x.dc + " DC" : "", x.ac ? x.ac + " AC" : ""].filter(Boolean).join(", ") + " soket" : "") + "</div></div>";
+    var baslik = avatar(ad, false, f && f.id) + '<div class="orta"><h2>' + esc(ad) + '</h2><div class="alt">' + (x ? x.konum + " konum · " + [x.dc ? x.dc + " DC" : "", x.ac ? x.ac + " AC" : ""].filter(Boolean).join(", ") + " soket" : "") + "</div></div>";
     var h = f ? '<div style="margin:-2px 0 10px">' + kaynakEtiketi(f) + "</div>" : "";
     h += '<div class="fiyat-ikili">' + [["dc", "Hızlı · DC"], ["ac", "Yavaş · AC"]].map(function (t) {
       var a = f ? f[t[0]] : null, sahip = x ? (t[0] === "dc" ? x.dc : x.ac) : true, s = x ? firmaSira(x, t[0]) : null;
@@ -1276,7 +1285,7 @@
   function guncelleIste() {
     if (!IOS) {
       altAc('<div class="orta"><h2>Şimdi güncelle</h2></div>', '<div class="blok" style="font-size:14.5px">Elle güncelleme iPhone\'daki Kestirme ile yapılır. Bilgisayardan: ' +
-        dis("https://github.com/" + DEPO + "/actions/workflows/guncelle.yml", "GitHub › Actions › Güncelle ↗") + " sayfasında <b>Run workflow</b>.<br><br>Otomatik güncelleme her gün 07:00, 13:00 ve 19:00'da.</div>", { tur: "bilgi" });
+        dis("https://github.com/" + DEPO + "/actions/workflows/guncelle.yml", "GitHub › Actions › Güncelle ↗") + " sayfasında <b>Run workflow</b>.<br><br>Otomatik güncelleme her gün sabah 7, öğlen 1 ve akşam 7 civarı.</div>", { tur: "bilgi" });
       return;
     }
     if (oku("kestirme", "0") !== "1") { kestirmeSayfa(); return; }

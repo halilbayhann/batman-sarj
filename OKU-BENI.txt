@@ -10,7 +10,9 @@ Kaynak kodu ve çalıştırmalar:
 
 NASIL ÇALIŞIR
 -------------
-- GitHub sunucusu her gün 07:00, 13:00, 19:00'da (Türkiye) toplayici/topla.py'yi çalıştırır:
+- GitHub sunucusu her gün 07:07, 13:07, 19:07'de (Türkiye; yedeği :37'de) toplayici/topla.py'yi çalıştırır.
+  GitHub saat başlarında zamanlanmış işi geciktirip atlayabiliyor (7 Ara 13:00 hiç başlamadı); yedek çalışma,
+  son güncelleme 45 dakikadan yeniyse kendini atlar. Okunanlar:
   EPDK istasyon listesi, 15 firmanın fiyat ve kampanya sayfası, 12 banka, Araclo, Opet/Petrol Ofisi.
   Sonuç docs/veri/veri.json (yalnız veri değişince değişir) ve docs/veri/durum.json (her çalıştırmada).
 - Sayfa (docs/) GitHub Pages'te yayınlanır; telefonda internetsiz de açılır (son kaydedilen veriyle).
@@ -50,6 +52,9 @@ DOSYALAR
 - docs/index.html, app.css, app.js, sw.js, manifest.webmanifest, ikon/ — uygulama
   app.js ya da app.css değişince index.html'deki ?v= ve sw.js'deki sürümü birlikte artır (telefon önbelleği yenilensin).
 - docs/veri/harita.json — internetsiz harita (TKGM ilçe sınırları, OpenStreetMap yolları)
+- docs/ikon/firmalar.jpg — firma logoları tek görselde; toplayici/logolar.py üretir (App Store uygulama simgesi,
+  uygulaması olmayan Checkpoint ve Promaster için sitelerinin simgesi). Yeni firma: logolar.py'ye ekle, çalıştır,
+  çıktıdaki LOGO_SIRA'yı app.js'e kopyala, app.css'te firmalar.jpg?v= ve sw.js sürümünü artır.
 - toplayici/topla.py — ana toplayıcı (python topla.py | --pc | --istasyon-yenile)
 - toplayici/okuyucu.py, firmalar.py, istasyonlar.py, bankalar.py, guncelle.py, cdp.py — sarj-fiyatlari projesinden
   (cdp.py Linux'ta Chrome'u da bulur), akaryakit.py — Opet/PO, indirim.py — kampanya koşulları

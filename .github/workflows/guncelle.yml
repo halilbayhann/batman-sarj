@@ -1,10 +1,13 @@
-# Günde 3 kez (07:00, 13:00, 19:00 Türkiye) ve iPhone Kestirmesi / "Run workflow" ile elle:
+# Günde 3 kez (07, 13, 19 civarı Türkiye) ve iPhone Kestirmesi / "Run workflow" ile elle:
 # test → siteleri oku → veriyi depoya kaydet → sayfayı yayınla → yeni sorun varsa kırmızı bit (GitHub e-posta atar)
 name: Güncelle
 
 on:
   schedule:
-    - cron: "0 4,10,16 * * *"        # UTC; Türkiye = UTC+3
+    # UTC; Türkiye = UTC+3. GitHub saat başlarında yoğun olduğundan zamanlanmış işi geciktirip atlayabiliyor
+    # (7 Ara 2026 13:00 hiç başlamadı). Bu yüzden :07'de, yedeği :37'de; yedek, son güncelleme yeniyse kendini atlar.
+    - cron: "7 4,10,16 * * *"
+    - cron: "37 4,10,16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,23 +32,49 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v7
+      # zamanlanmış çalışmada son güncelleme 45 dakikadan yeniyse (asıl ya da yedek çalışma yapmış) gerisi atlanır
+      - name: Zaman denetimi
+        id: zaman
+        env:
+          OLAY: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os
+          atla = False
+          if os.environ["OLAY"] == "schedule":
+              try:
+                  c = dt.datetime.fromisoformat(json.load(open("docs/veri/durum.json", encoding="utf-8"))["calisma"])
+                  dk = (dt.datetime.now(c.tzinfo) - c).total_seconds() / 60
+                  atla = 0 <= dk < 45
+                  print(f"Son güncelleme {dk:.0f} dk önce" + (" → bu çalışma atlanıyor" if atla else ""))
+              except Exception as e:
+                  print("durum.json okunamadı, çalışılıyor:", e)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"atla={'true' if atla else 'false'}\n")
+          PY
+
+      - if: steps.zaman.outputs.atla != 'true'
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
       # bankaların PDF'teki "kampanyaya dahil firmalar" listesi için; kurulamazsa toplayıcı PDF'siz çalışır
       - name: PDF okuyucu
+        if: steps.zaman.outputs.atla != 'true'
         run: python -m pip install -q --disable-pip-version-check pypdf==5.4.0 || echo "::warning::pypdf kurulamadı; PDF firma listeleri okunmayacak"
 
       - name: Testler
+        if: steps.zaman.outputs.atla != 'true'
         working-directory: toplayici
         run: python -X utf8 -m unittest discover -s test -p "test_*.py"
 
       - name: Siteleri oku
+        if: steps.zaman.outputs.atla != 'true'
         working-directory: toplayici
         run: python -X utf8 topla.py
 
       - name: Veriyi kaydet
+        if: steps.zaman.outputs.atla != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -61,16 +90,20 @@ jobs:
           done
           echo "Depoya yazılamadı" && exit 1
 
-      - uses: actions/configure-pages@v6
+      - if: steps.zaman.outputs.atla != 'true'
+        uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v5
+      - if: steps.zaman.outputs.atla != 'true'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
       - id: yayin
+        if: steps.zaman.outputs.atla != 'true'
         uses: actions/deploy-pages@v5
 
       - name: Sağlık denetimi
+        if: steps.zaman.outputs.atla != 'true'
         run: |
           python - <<'PY'
           import json, sys

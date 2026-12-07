@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-07T19:00:16",
- "sure_sn": 47.9,
+ "calisma": "2026-12-07T20:00:59",
+ "sure_sn": 28.3,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -21,22 +21,22 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-07T19:00:16"
+   "ayrinti": "Petrol Ofisi",
+   "tarih": "2026-12-07T20:00:59"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
    "ayrinti": "12 banka tarandı, 19 kampanya; açılamayan: VakıfBank",
-   "tarih": "2026-12-07T19:00:16"
+   "tarih": "2026-12-07T20:00:59"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "11 firma kampanyası, 7/9 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-07T19:00:16"
+   "tarih": "2026-12-07T20:00:59"
   }
  ],
  "firmalar": [
@@ -68,9 +68,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "fastgo",
@@ -164,5 +164,6 @@
  "sorunlar": [],
  "yeni_sorunlar": [],
  "yeni_sorun": false,
- "veri_tarihi": "2026-12-07T17:50:51"
+ "veri_degisti": true,
+ "veri_tarihi": "2026-12-07T20:00:59"
 }

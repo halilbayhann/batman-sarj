@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-08T20:53:25",
- "sure_sn": 43.2,
+ "calisma": "2026-12-09T00:54:27",
+ "sure_sn": 37.8,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -21,29 +21,22 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-08T20:53:25"
+   "ayrinti": "Petrol Ofisi",
+   "tarih": "2026-12-09T00:54:27"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-08T20:53:25"
+   "tarih": "2026-12-09T00:54:27"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "15 firma kampanyası, 7/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-08T20:53:25"
-  },
-  {
-   "ad": "WAT Mobilite kampanyaları",
-   "tur": "kampanya",
-   "durum": "eski",
-   "ayrinti": "Site 522 hatası verdi (önceki liste gösteriliyor)",
-   "tarih": null
+   "ayrinti": "15 firma kampanyası, 9/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-09T00:54:27"
   }
  ],
  "firmalar": [
@@ -75,9 +68,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "fastgo",
@@ -154,10 +147,10 @@
   {
    "id": "wat",
    "ad": "WAT Mobilite",
-   "gosterilen": "araclo",
-   "hata": "Site 522 hatası verdi",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "zes",
@@ -171,5 +164,6 @@
  "sorunlar": [],
  "yeni_sorunlar": [],
  "yeni_sorun": false,
- "veri_tarihi": "2026-12-08T20:00:52"
+ "veri_degisti": true,
+ "veri_tarihi": "2026-12-09T00:54:27"
 }

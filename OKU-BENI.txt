@@ -38,6 +38,15 @@ NASIL ÇALIŞIR
 - Togg indirimi Aracım'da model Togg seçiliyse doğrudan uygulanır.
 - Eşleşmeyen indirimli istasyon "Kaynakların durumu › İndirim koşulları"nda 🟡 ile yazılır.
 
+YOL TARİFİ, MÜSAİTLİK, İLETİŞİM (app.js)
+- Yol tarifi her seferinde hangi haritayla açılacağını sorar: Google Haritalar, Yandex Navigasyon, Yandex Haritalar,
+  Waze, (iPhone/Mac'te) Apple Haritalar. "Seçimimi hatırla" ya da Aracım › Yol tarifi ile sabitlenir (HARITALAR).
+  iPhone'da uygulama kendi bağlantısıyla (comgooglemaps://, yandexnavi://, waze://) açılır; açılmazsa "Tarayıcıda aç".
+- Anlık müsaitlik EPDK'nın açık verisinde yok (8 Ara 2026'da denetlendi: alanlar ad, firma, adres, konum, soket).
+  "Müsaitliğe bak" firmanın uygulamasına, EPDK'nın Şarj@TR'sine ve e-Devlet'e yönlendirir.
+- Firma çağrı merkezleri ve App Store numaraları: FIRMA_EK (firmaların resmî sitelerinden, 8 Ara 2026).
+  Voltrun ve Fast-Go'nun resmî numarası bulunamadığı için yazılmadı. Yeni firma eklenirse buraya da ekle.
+
 DOĞRULAMA KAPISI (yanlış veri gösterilmesin diye)
 - Fiyat 3–40 TL/kWh dışındaysa kullanılmaz.
 - Son bilinen fiyattan %40'tan fazla fark: Araclo da aynısını söylemiyorsa bekletilir, eski fiyat + uyarı.

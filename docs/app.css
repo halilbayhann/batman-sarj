@@ -98,6 +98,8 @@ button.satir:active, .satir.tik:active { background: var(--kart2); }
 .dugme.tam { width: 100%; }
 .dugme:active { transform: scale(.98); }
 .dugmeler { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.dugmeler.uclu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dugmeler.uclu .dugme { min-height: 46px; padding: 0 6px; font-size: 14.5px; line-height: 1.15; text-align: center; }
 .secici { display: inline-flex; background: var(--gri-acik); border-radius: 11px; padding: 3px; gap: 2px; }
 .secici button { border: 0; background: none; padding: 6px 13px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--soluk); min-height: 34px; }
 .secici button[aria-pressed="true"] { background: var(--kart); color: var(--yazi); box-shadow: var(--golge); }
@@ -236,6 +238,11 @@ h4 + .ind-kosul { border-top: 0; }
 .lf .fy { text-align: right; font-size: 14px; font-weight: 650; white-space: nowrap; }
 .lf .fy span { display: block; }
 .lf.en-ucuz .fy { color: var(--vurgu-yazi); }
+.lf a.tel { color: var(--vurgu-yazi); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.yol-app { width: 100%; background: none; border: 0; border-top: 1px dashed var(--cizgi); font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 52px; }
+.yol-liste .yol-app:first-child { border-top: 0; }
+.hatirla { display: flex; align-items: center; gap: 9px; margin: 12px 0 2px; font-size: 14.5px; }
+.hatirla input { width: 20px; height: 20px; margin: 0; accent-color: var(--vurgu); flex: none; }
 .alinti { font-size: 13px; color: var(--soluk); border-left: 3px solid var(--cizgi); padding: 2px 0 2px 10px; margin-top: 6px; }
 
 /* ---------- banka kutuları ---------- */

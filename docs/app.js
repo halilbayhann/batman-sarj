@@ -30,7 +30,7 @@
     sekme: oku("sekme", "ana"), tip: oku("tip", "dc"), kmp: oku("kmp", "kartlarim"), ref: oku("ref", ""),
     konum: okuJ("konum", null), fav: okuJ("fav", []), kartlar: okuJ("kartlar", null),
     arac: okuJ("arac", { model: "", batarya: null, tuketim: 17, bas: 20, son: 80, yakit: "benzin", yakitTuk: 7, evTl: null }),
-    harApp: oku("harApp", IOS ? "apple" : "google"), tema: oku("tema", "oto"),
+    harApp: oku("harApp", "sor"), tema: oku("tema", "oto"),
     lf: oku("lf", "tumu"), ozel: oku("ozel", "0") === "1", ilce: oku("ilce", ""), grafikTip: null,
     istek: +oku("istek", "0"), yigin: []
   };
@@ -78,10 +78,43 @@
     var h = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
     return 2 * r * Math.asin(Math.sqrt(h));
   }
-  function yolTarifi(la, lo) {
-    return S.harApp === "apple" ? "https://maps.apple.com/?daddr=" + la + "," + lo + "&dirflg=d"
-      : "https://www.google.com/maps/dir/?api=1&destination=" + la + "," + lo + "&travelmode=driving";
+  // ---------- yol tarifi: hangi haritayla açılacağı sorulur (Aracım'dan ya da "hatırla" ile sabitlenebilir) ----------
+  var ANDROID = /Android/i.test(navigator.userAgent), MOBIL = IOS || ANDROID, APPLE = IOS || /Macintosh/.test(navigator.userAgent);
+  // ios: uygulamayı yalnız iPhone'da doğrudan açan bağlantı · uyg: iPhone ve Android'de · web: bilgisayarda ve "Tarayıcıda aç"
+  var HARITALAR = [
+    { id: "google", ad: "Google Haritalar", ios: "comgooglemaps://?daddr={la},{lo}&directionsmode=driving", web: "https://www.google.com/maps/dir/?api=1&destination={la},{lo}&travelmode=driving" },
+    { id: "yandexnavi", ad: "Yandex Navigasyon", uyg: "yandexnavi://build_route_on_map?lat_to={la}&lon_to={lo}", web: "https://yandex.com.tr/harita/?rtext=~{la},{lo}&rtt=auto" },
+    { id: "yandexmaps", ad: "Yandex Haritalar", uyg: "yandexmaps://maps.yandex.ru/?rtext=~{la},{lo}&rtt=auto", web: "https://yandex.com.tr/harita/?rtext=~{la},{lo}&rtt=auto" },
+    { id: "waze", ad: "Waze", ios: "waze://?ll={la},{lo}&navigate=yes", web: "https://waze.com/ul?ll={la},{lo}&navigate=yes" },
+    { id: "apple", ad: "Apple Haritalar", web: "https://maps.apple.com/?daddr={la},{lo}&dirflg=d", yalnizApple: true }
+  ];
+  function haritalar() { return HARITALAR.filter(function (h) { return !h.yalnizApple || APPLE; }); }
+  function haritaBul(id) { return haritalar().filter(function (h) { return h.id === id; })[0]; }
+  function haritaUrl(s, l) { return s.replace(/\{la\}/g, l.enlem).replace(/\{lo\}/g, l.boylam); }
+  function yolDugme(l, sinif) { return '<button type="button" class="' + sinif + '" data-yol="' + l.id + '">Yol tarifi</button>'; }
+  // gerçek bağlantı tıklaması (ana ekran uygulamasında window.open dönüşte boş sayfa bırakabiliyor)
+  function disAc(url, yeni) {
+    var a = document.createElement("a"); a.href = url; a.style.display = "none";
+    if (yeni) { a.target = "_blank"; a.rel = "noopener"; }
+    document.body.appendChild(a); a.click(); a.remove();
   }
+
+  // ---------- firma iletişim ve uygulama (çağrı merkezleri firmaların resmî sitelerinden, 8 Ara 2026) ----------
+  var FIRMA_EK = {
+    asplus: { tel: "0850 308 00 21", ios: "6502053778" }, astor: { tel: "0850 400 00 00", ios: "1658407530" },
+    checkpoint: { tel: "444 4 869" }, esarj: { tel: "444 83 03", ios: "982709995" }, fastgo: { ios: "6743792892" },
+    otojet: { tel: "444 5 496", ios: "6444728320" }, otopriz: { tel: "0850 242 42 47", ios: "6447184127" },
+    promaster: { tel: "444 4 869" }, sarjmatik: { tel: "0850 244 07 24", ios: "6472033660" },
+    trugo: { tel: "0850 808 78 46", ios: "6443913003" }, turuncu: { tel: "0850 885 20 23", ios: "6444674568" },
+    tuvturk: { tel: "0850 222 88 88", ios: "6450995339" }, voltrun: { ios: "1242236792" },
+    wat: { tel: "0850 755 98 98", ios: "6754679342" }, zes: { tel: "0850 339 99 37", ios: "1401503272" }
+  };
+  var SARJTR_IOS = "1619940330";                       // EPDK Şarj@TR
+  function magazaLink(ios, aranan) {
+    if (!ios) return "";
+    return ANDROID ? "https://play.google.com/store/search?q=" + encodeURIComponent(aranan) + "&c=apps" : "https://apps.apple.com/tr/app/id" + ios;
+  }
+  function telLink(tel, sinif) { return '<a class="' + (sinif || "tel") + '" href="tel:' + tel.replace(/\D/g, "") + '">📞 ' + esc(tel) + "</a>"; }
   function dis(href, yazi, sinif) { return '<a class="' + (sinif || "") + '" target="_blank" rel="noopener" href="' + esc(href) + '">' + yazi + "</a>"; }
   var bildirimZaman;
   function bildirim(m, sn) {
@@ -459,7 +492,7 @@
       '<div class="rakamlar">' + fiyat + "</div>" +
       (en && en.lf.firma ? bankaSatiri(en.lf.firma, en.p, kwh) : "") +
       (neden ? '<div class="neden">' + neden + "</div>" : "") +
-      '<div class="dugmeler">' + dis(yolTarifi(l.enlem, l.boylam), "Yol tarifi ↗", "dugme" + (ana ? " ana" : "")) +
+      '<div class="dugmeler">' + yolDugme(l, "dugme" + (ana ? " ana" : "")) +
       '<button type="button" class="dugme" data-lok="' + l.id + '">Ayrıntı</button></div></div>';
   }
   function oneriler() {
@@ -618,7 +651,7 @@
       var en = merkez && enYakinLok(merkez);
       h = '<div class="serit uyari"><span>⚠️</span><div class="ic"><b>' + esc(ad) + " halka açık şarj istasyonu yok.</b>" +
         (en ? " İlçe merkezine en yakını <a href=\"#\" data-lok=\"" + en.l.id + "\">" + esc(en.l.ad) + "</a> (" + esc(en.l.ilce) + ", " + km(en.m * YOL_KATSAYI) + " yaklaşık yol). Gitmeden önce menzilini hesapla." +
-          '<div class="dugmeler" style="margin-top:8px">' + dis(yolTarifi(en.l.enlem, en.l.boylam), "Yol tarifi ↗", "dugme kucuk ana") + "</div>" : "") + "</div></div>";
+          '<div class="dugmeler" style="margin-top:8px">' + yolDugme(en.l, "dugme kucuk ana") + "</div>" : "") + "</div></div>";
     } else if (!halka.some(function (l) { return l.dc_sayi; })) {
       var ed = merkez && enYakinLok(merkez, "dc");
       h = '<div class="serit bilgi"><span>ℹ️</span><div class="ic">' + esc(ad) + " yalnız yavaş (AC) şarj var." +
@@ -1030,7 +1063,8 @@
     // kartlar, ayarlar
     h += '<div class="bolum-bas"><h2>Kartlarım</h2></div><div class="blok"><div style="font-size:14.5px">' + (S.kartlar && S.kartlar.length ? esc(S.kartlar.join(", ")) : "Henüz seçmedin.") + '</div><div class="dugmeler"><button type="button" class="dugme kucuk" data-kart-sec>' + (S.kartlar ? "Değiştir" : "Kartlarımı seç") + "</button></div></div>";
     h += '<div class="bolum-bas"><h2>Ayarlar</h2></div><div class="blok">' +
-      '<div class="form-satir"><label for="ay-harita">Yol tarifi<small>hangi uygulamada açılsın</small></label><select id="ay-harita"><option value="apple"' + (S.harApp === "apple" ? " selected" : "") + '>Apple Haritalar</option><option value="google"' + (S.harApp === "google" ? " selected" : "") + ">Google Haritalar</option></select></div>" +
+      '<div class="form-satir"><label for="ay-harita">Yol tarifi<small>hangi haritada açılsın</small></label><select id="ay-harita">' +
+        [{ id: "sor", ad: "Her seferinde sor" }].concat(haritalar()).map(function (x) { return '<option value="' + x.id + '"' + ((haritaBul(S.harApp) ? S.harApp : "sor") === x.id ? " selected" : "") + ">" + esc(x.ad) + "</option>"; }).join("") + "</select></div>" +
       '<div class="form-satir"><label for="ay-tema">Görünüm</label><select id="ay-tema"><option value="oto"' + (S.tema === "oto" ? " selected" : "") + '>Telefona göre</option><option value="acik"' + (S.tema === "acik" ? " selected" : "") + '>Açık</option><option value="koyu"' + (S.tema === "koyu" ? " selected" : "") + ">Koyu</option></select></div></div>";
     // güncelleme ve durum
     h += '<div class="bolum-bas"><h2>Güncelleme</h2></div><div class="blok"><div style="font-size:14px">' +
@@ -1080,6 +1114,75 @@
     var k = S.yigin.pop();
     if (!k) return altKapat();
     if (k.tur === "lok") lokSayfa(k.id); else if (k.tur === "firma") firmaSayfa(k.id);
+    else if (k.tur === "yol") yolSecici(k.id); else if (k.tur === "musait") musaitSayfa(k.id);
+  }
+  function sonKayit(tur) { return ALT.open && S.yigin.length > 0 && S.yigin[S.yigin.length - 1].tur === tur; }
+  // yeni bir pencere yığına eklenir; aynı türdeki pencerenin içeriği değişiyorsa yerinde güncellenir
+  function altAcYigin(baslik, ic, kayit) { altAc(baslik, ic, sonKayit(kayit.tur) ? null : kayit); }
+
+  // ----- yol tarifi -----
+  var yolBekle = false;
+  function yolSor(id) {
+    var l = LOKID[id];
+    if (!l || l.enlem == null) return;
+    var h = haritaBul(S.harApp);
+    if (h) yolAc(h, l); else yolSecici(id);
+  }
+  function yolSecici(id) {
+    var l = LOKID[id];
+    if (!l) return;
+    var ic = '<div class="yol-liste">' + haritalar().map(function (x) {
+      return '<button type="button" class="lf tik yol-app" data-yol-app="' + x.id + '" data-yol-id="' + l.id + '">' + avatar(x.ad, true) +
+        '<span class="orta"><span class="ad">' + esc(x.ad) + '</span></span><span class="fy alt">›</span></button>';
+    }).join("") + "</div>" +
+      '<label class="hatirla"><input type="checkbox" id="yol-hatirla"> Seçimimi hatırla, bir daha sorma</label>' +
+      '<p class="dipnot">Sonra Aracım › Yol tarifi\'nden değiştirebilirsin. Telefonda yüklü olmayan bir harita seçersen tarayıcıda açmayı önerir.</p>';
+    altAcYigin('<div class="orta"><h2>Yol tarifi</h2><div class="alt">' + esc(l.ad) + " · hangi haritayla açılsın?</div></div>", ic, { tur: "yol", id: id });
+  }
+  function yolAc(h, l) {
+    var uyg = (IOS && h.ios) || (MOBIL && h.uyg) || "", web = haritaUrl(h.web, l);
+    if (!uyg) {                                      // bilgisayar, Apple Haritalar ya da Android'de Google/Waze: doğrudan bağlantı
+      disAc(web, true);
+      if (sonKayit("yol")) geriGit();
+      return;
+    }
+    disAc(haritaUrl(uyg, l), false);
+    var ic = '<div id="yol-acilis"><p style="margin:0 0 6px"><b>' + esc(h.ad) + "</b> açılıyor…</p>" +
+      '<p class="alt" style="margin:0;color:var(--soluk)">Açılmadıysa telefonda yüklü olmayabilir.</p>' +
+      '<div class="dugmeler">' + dis(web, "Tarayıcıda aç ↗", "dugme ana") + '<button type="button" class="dugme" data-yol-baska="' + l.id + '">Başka harita seç</button></div></div>';
+    altAcYigin('<div class="orta"><h2>Yol tarifi</h2><div class="alt">' + esc(l.ad) + "</div></div>", ic, { tur: "yol", id: l.id });
+    yolBekle = true;
+  }
+  // harita uygulaması açılıp geri dönülünce "açılıyor" penceresi kapanır, altındaki sayfa (istasyon) kalır
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || !yolBekle) return;
+    yolBekle = false;
+    if (sonKayit("yol") && $("#yol-acilis")) geriGit();
+  });
+
+  // ----- anlık müsaitlik: bu uygulamada yok; firmanın uygulamasına, Şarj@TR'ye ve e-Devlet'e yönlendirir -----
+  function musaitSayfa(id) {
+    var fids, alt;
+    if (id.charAt(0) === "L") {
+      var l = LOKID[+id.slice(1)];
+      if (!l) return;
+      alt = l.ad; fids = l.firmalar.map(function (lf) { return lf.firma; });
+    } else { fids = [id.slice(1)]; alt = FID[fids[0]] ? FID[fids[0]].ad : ""; }
+    fids = fids.filter(function (x, i) { return x && fids.indexOf(x) === i; });
+    var satirlar = fids.map(function (fid) {
+      var ek = FIRMA_EK[fid] || {}, ad = FID[fid] ? FID[fid].ad : fid, mg = magazaLink(ek.ios, ad + " şarj");
+      return '<div class="lf">' + avatar(ad, true, fid) + '<div class="orta"><div class="ad">' + esc(ad) + '</div><div class="alt">' +
+        (mg ? "Kendi istasyonlarının anlık durumu" : "Mobil uygulaması yok; çağrı merkezine sor") + "</div>" + (ek.tel ? '<div class="alt">' + telLink(ek.tel) + "</div>" : "") + "</div>" +
+        (mg ? dis(mg, "Uygulama ↗", "dugme kucuk") : "") + "</div>";
+    }).join("");
+    var h = '<p style="margin:0 0 10px">Soketin boş, dolu ya da arızalı olduğu bu uygulamada görünmez; EPDK bu bilgiyi açık veri olarak paylaşmıyor. Şuralarda anlık görünür:</p>' +
+      (satirlar ? '<div class="blok"><h3>' + (fids.length > 1 ? "Bu konumdaki firmalar" : "Firmanın kendisi") + "</h3>" + satirlar + "</div>" : "") +
+      '<div class="blok"><h3>Tüm firmalar tek yerde</h3>' +
+      '<div class="lf"><span class="avatar kucuk" style="background:#0b5cad" aria-hidden="true">EP</span><div class="orta"><div class="ad">Şarj@TR</div><div class="alt">EPDK\'nın uygulaması · soket soket müsaitlik</div></div>' +
+      dis(magazaLink(SARJTR_IOS, "Şarj@TR EPDK"), "Uygulama ↗", "dugme kucuk") + "</div>" +
+      '<div class="lf"><span class="avatar kucuk" style="background:#c8102e" aria-hidden="true">e</span><div class="orta"><div class="ad">e-Devlet</div><div class="alt">e-Devlet uygulamasında giriş yapıp «Şarj İstasyonları» hizmetini ara</div></div></div></div>' +
+      '<p class="dipnot">Uygulama yüklüyse mağaza sayfasındaki «Aç» düğmesiyle açılır; istasyonu uygulamanın içinde adından bulman gerekir.</p>';
+    altAcYigin('<div class="orta"><h2>Anlık müsaitlik</h2><div class="alt">' + esc(alt) + "</div></div>", h, { tur: "musait", id: id });
   }
   ALT.addEventListener("click", function (e) {
     if (e.target === ALT || e.target.closest("[data-kapat]")) { altKapat(); return; }
@@ -1100,8 +1203,9 @@
     var baslik = '<span class="nokta ' + lokTur(l) + '" style="width:14px;height:14px"></span><div class="orta"><h2>' + esc(l.ad) + '</h2><div class="alt">' + esc(l.ilce + (l.adres ? " · " + l.adres : "")) + "</div></div>" +
       '<button type="button" class="yildiz" data-fav="' + esc(l.anahtar) + '" aria-pressed="' + fav + '" aria-label="Favori" style="margin:0">' + yildizSvg(fav) + "</button>";
     var h = "";
-    if (l.enlem != null) h += '<div class="dugmeler" style="margin:0 0 10px">' + dis(yolTarifi(l.enlem, l.boylam), "Yol tarifi ↗", "dugme ana") + '<button type="button" class="dugme" data-haritada="' + l.id + '">Haritada göster</button>' +
-      (m != null ? '<span class="alt" style="align-self:center;color:var(--soluk);font-size:13px">' + esc(buyukBas(refYonelme())) + " " + km(m * YOL_KATSAYI) + " (yaklaşık)</span>" : "") + "</div>";
+    h += '<div class="dugmeler' + (l.enlem != null ? " uclu" : "") + '" style="margin:0 0 4px">' + (l.enlem != null ? yolDugme(l, "dugme ana") + '<button type="button" class="dugme" data-haritada="' + l.id + '">Haritada göster</button>' : "") +
+      '<button type="button" class="dugme" data-musait="L' + l.id + '">Müsaitliğe bak</button></div>' +
+      (m != null ? '<div class="alt" style="color:var(--soluk);font-size:13px;margin:0 0 10px">' + esc(buyukBas(refYonelme())) + " " + km(m * YOL_KATSAYI) + " (yaklaşık)</div>" : '<div style="height:6px"></div>');
     if (l.ozel) h += '<div class="serit uyari"><span>🔒</span><div class="ic">Site/otopark içi <b>özel</b> istasyon — herkese açık olmayabilir.</div></div>';
     if (l.yeni) h += '<div class="serit bilgi"><span>🆕</span><div class="ic">Bu konum EPDK listesine ' + esc(tarih(l.ilk, true)) + " tarihinde eklendi.</div></div>";
     var enDC = lokEnUcuz(l, "dc"), enAC = lokEnUcuz(l, "ac");
@@ -1117,7 +1221,8 @@
       var ucuz = (enDC && enDC.lf === lf) || (enAC && enAC.lf === lf);
       var tutar = p[S.tip] ? '<span class="alt">' + sayiTr(kh.kwh, 0) + " kWh ≈ " + tl(p[S.tip] * kh.kwh) + "</span>" : "";
       return '<div class="lf' + (ucuz ? " en-ucuz" : "") + '">' + avatar(lfAd(lf), false, lf.firma) + '<div class="orta"><a href="#" class="ad" data-firma="' + esc(lfKey(lf)) + '">' + esc(lfAd(lf)) + " ›</a>" +
-        '<div class="alt">' + esc(soketYazi(lf)) + (lf.ozel && !l.ozel ? " · özel" : "") + "</div>" + tutar + "</div>" + '<div class="fy sayi">' + fy.join("") + "</div></div>";
+        '<div class="alt">' + esc(soketYazi(lf)) + (lf.ozel && !l.ozel ? " · özel" : "") + "</div>" + tutar +
+        (lf.firma && FIRMA_EK[lf.firma] && FIRMA_EK[lf.firma].tel ? '<div class="alt">' + telLink(FIRMA_EK[lf.firma].tel) + "</div>" : "") + "</div>" + '<div class="fy sayi">' + fy.join("") + "</div></div>";
     }).join("") + "</div>";
     var enS = S.tip === "dc" ? enDC || enAC : enAC || enDC;
     if (enS && enS.lf.firma) h += indirimBlok(enS.lf.firma, l, enS.tip, kh.kwh);
@@ -1161,6 +1266,11 @@
     if (f) {
       var itip = x && !(S.tip === "dc" ? x.dc : x.ac) ? (S.tip === "dc" ? "ac" : "dc") : S.tip;
       h += indirimBlok(f.id, null, itip, kh.kwh);
+      var ek = FIRMA_EK[f.id] || {}, mg = magazaLink(ek.ios, f.ad + " şarj");
+      h += '<div class="blok"><h3>İletişim ve müsaitlik</h3><div class="dugmeler" style="margin-top:2px">' +
+        (ek.tel ? telLink(ek.tel, "dugme kucuk") : "") + (mg ? dis(mg, "Uygulaması ↗", "dugme kucuk") : "") +
+        '<button type="button" class="dugme kucuk" data-musait="F' + esc(f.id) + '">Müsaitliğe bak</button></div>' +
+        '<div class="alt" style="margin-top:6px;font-size:12.5px;color:var(--soluk)">' + (ek.tel ? "Çağrı merkezi numarası firmanın resmî sitesinden." : "Resmî çağrı merkezi numarası bulunamadı; uygulamadaki destek bölümünü kullan.") + "</div></div>";
     }
     // fiyat geçmişi
     if (f && f.gecmis && f.gecmis.length) {
@@ -1427,6 +1537,16 @@
       return;
     }
     if ((el = t.closest("[data-haritada]"))) { haritadaGoster(+el.dataset.haritada); return; }
+    if ((el = t.closest("[data-yol]"))) { e.preventDefault(); yolSor(+el.dataset.yol); return; }
+    if ((el = t.closest("[data-yol-app]"))) {
+      var hs = haritaBul(el.dataset.yolApp), hk = $("#yol-hatirla");
+      if (!hs) return;
+      if (hk && hk.checked) { S.harApp = hs.id; yazT("harApp", hs.id); bildirim(hs.ad + " hatırlandı; Aracım'dan değiştirebilirsin", 3.2); }
+      yolAc(hs, LOKID[+el.dataset.yolId]);
+      return;
+    }
+    if ((el = t.closest("[data-yol-baska]"))) { yolBekle = false; yolSecici(+el.dataset.yolBaska); return; }
+    if ((el = t.closest("[data-musait]"))) { musaitSayfa(el.dataset.musait); return; }
     if ((el = t.closest("[data-lok]")) && !t.closest("a[target]")) { e.preventDefault(); lokSayfa(+el.dataset.lok); return; }
     if ((el = t.closest("[data-firma]")) && !t.closest("a[target]")) { e.preventDefault(); firmaSayfa(el.dataset.firma); return; }
     if ((el = t.closest("[data-gtip]"))) { S.grafikTip = el.dataset.gtip; $$("[data-gtip]").forEach(function (b) { b.setAttribute("aria-pressed", b === el); }); $("#grafik").dataset.tip = S.grafikTip; grafikCiz(); return; }

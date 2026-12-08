@@ -2,8 +2,8 @@
    veri/durum: önce ağ (güncel olsun), ağ yoksa son kaydedilen.
    diğer her şey: önbellekten hemen, arkada tazele. */
 // app.js / app.css değişince: index.html'deki ?v= ile buradaki sürümü birlikte artır
-var AD = "bs-v6";
-var KABUK = ["./", "index.html", "app.css?v=4", "app.js?v=6", "manifest.webmanifest", "ikon/ikon-192.png", "ikon/apple-touch-icon.png", "ikon/firmalar.jpg?v=1", "veri/harita.json?v=1", "veri/veri.json", "veri/durum.json"];
+var AD = "bs-v7";
+var KABUK = ["./", "index.html", "app.css?v=5", "app.js?v=7", "manifest.webmanifest", "ikon/ikon-192.png", "ikon/apple-touch-icon.png", "ikon/firmalar.jpg?v=1", "veri/harita.json?v=1", "veri/veri.json", "veri/durum.json"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(AD).then(function (c) { return c.addAll(KABUK); }).then(function () { return self.skipWaiting(); }));

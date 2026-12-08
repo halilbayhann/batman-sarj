@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-08T19:00:16",
- "sure_sn": 39.3,
+ "calisma": "2026-12-08T20:00:52",
+ "sure_sn": 45.7,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,28 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-08T19:00:16"
+   "tarih": "2026-12-08T20:00:52"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-08T19:00:16"
+   "tarih": "2026-12-08T20:00:52"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "15 firma kampanyası, 9/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-08T19:00:16"
+   "ayrinti": "15 firma kampanyası, 7/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-08T20:00:52"
+  },
+  {
+   "ad": "WAT Mobilite kampanyaları",
+   "tur": "kampanya",
+   "durum": "eski",
+   "ayrinti": "Site 522 hatası verdi (önceki liste gösteriliyor)",
+   "tarih": null
   }
  ],
  "firmalar": [
@@ -147,10 +154,10 @@
   {
    "id": "wat",
    "ad": "WAT Mobilite",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "araclo",
+   "hata": "Site 522 hatası verdi",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "zes",
@@ -164,5 +171,6 @@
  "sorunlar": [],
  "yeni_sorunlar": [],
  "yeni_sorun": false,
- "veri_tarihi": "2026-12-08T17:12:46"
+ "veri_degisti": true,
+ "veri_tarihi": "2026-12-08T20:00:52"
 }

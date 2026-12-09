@@ -1,14 +1,14 @@
 {
- "calisma": "2026-12-09T13:00:26",
- "sure_sn": 33.7,
+ "calisma": "2026-12-09T19:00:18",
+ "sure_sn": 47.0,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon (bugün indirilen liste)",
-   "tarih": "2026-12-08T17:12:46"
+   "ayrinti": "73 istasyon, 48 konum",
+   "tarih": "2026-12-09T19:00:18"
   },
   {
    "ad": "Araclo (ikinci kaynak)",
@@ -21,36 +21,28 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-09T13:00:26"
+   "ayrinti": "Opet + Petrol Ofisi",
+   "tarih": "2026-12-09T19:00:18"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-09T13:00:26"
+   "tarih": "2026-12-09T19:00:18"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "15 firma kampanyası, 9/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-09T13:00:26"
+   "tarih": "2026-12-09T19:00:18"
   }
  ],
  "firmalar": [
   {
    "id": "asplus",
    "ad": "AS Plus Şarj",
-   "gosterilen": "site",
-   "hata": null,
-   "uyari": null,
-   "github": "ok"
-  },
-  {
-   "id": "astor",
-   "ad": "Astor Şarj",
    "gosterilen": "site",
    "hata": null,
    "uyari": null,
@@ -68,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "fastgo",
@@ -165,5 +157,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-09T13:00:26"
+ "veri_tarihi": "2026-12-09T19:00:18"
 }

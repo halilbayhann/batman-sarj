@@ -1,6 +1,6 @@
 {
  "il": "BATMAN",
- "toplam_epdk": 17339,
+ "toplam_epdk": 17353,
  "istasyon_sayisi": 73,
  "halka_sayisi": 61,
  "lokasyonlar": [
@@ -1078,9 +1078,9 @@
    "boylam": 41.12998,
    "firmalar": [
     {
-     "marka": "ASTOR",
-     "firma": "astor",
-     "unvan": "ASTOR ENERJİ ANONİM ŞİRKETİ",
+     "marka": "ASTORŞARJ",
+     "firma": null,
+     "unvan": "ASTOR ŞARJ ANONİM ŞİRKETİ",
      "istasyon": 1,
      "adlar": [
       "Worldmar AVM"
@@ -1114,9 +1114,9 @@
    "boylam": 41.12885,
    "firmalar": [
     {
-     "marka": "ASTOR",
-     "firma": "astor",
-     "unvan": "ASTOR ENERJİ ANONİM ŞİRKETİ",
+     "marka": "ASTORŞARJ",
+     "firma": null,
+     "unvan": "ASTOR ŞARJ ANONİM ŞİRKETİ",
      "istasyon": 1,
      "adlar": [
       "Yaşam Hastanesi"
@@ -1945,15 +1945,6 @@
    "unvan": "YENİ MODEL YAPAY ZEKA VE ROBOTİK TEKNOLOJİ HİZMETLERİ ANONİM ŞİRKETİ"
   },
   {
-   "marka": "ASTOR",
-   "firma": "astor",
-   "istasyon": 2,
-   "halka": 2,
-   "ac": 2,
-   "dc": 2,
-   "unvan": "ASTOR ENERJİ ANONİM ŞİRKETİ"
-  },
-  {
    "marka": "zes",
    "firma": "zes",
    "istasyon": 2,
@@ -1961,6 +1952,15 @@
    "ac": 4,
    "dc": 0,
    "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "ASTORŞARJ",
+   "firma": null,
+   "istasyon": 2,
+   "halka": 2,
+   "ac": 2,
+   "dc": 2,
+   "unvan": "ASTOR ŞARJ ANONİM ŞİRKETİ"
   },
   {
    "marka": "ŞarjMatik",
@@ -2026,6 +2026,6 @@
    "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ"
   }
  ],
- "tarih": "2026-12-08T17:12:46",
+ "tarih": "2026-12-09T19:00:18",
  "eski": false
 }

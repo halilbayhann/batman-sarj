@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-09T21:22:47",
- "sure_sn": 52.2,
+ "calisma": "2026-12-09T22:11:38",
+ "sure_sn": 38.0,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-09T21:22:47"
+   "tarih": "2026-12-09T22:11:38"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-09T21:22:47"
+   "tarih": "2026-12-09T22:11:38"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "15 firma kampanyası, 9/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-09T21:22:47"
+   "tarih": "2026-12-09T22:11:38"
   }
  ],
  "firmalar": [
@@ -156,10 +156,8 @@
  "sorunlar": [
   "Araclo (ikinci kaynak): ValueError: Araclo sayfa yapısı değişmiş"
  ],
- "yeni_sorunlar": [
-  "Araclo (ikinci kaynak): ValueError: Araclo sayfa yapısı değişmiş"
- ],
- "yeni_sorun": true,
+ "yeni_sorunlar": [],
+ "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-09T21:22:47"
+ "veri_tarihi": "2026-12-09T22:11:38"
 }

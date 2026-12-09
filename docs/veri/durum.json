@@ -1,13 +1,13 @@
 {
- "calisma": "2026-12-09T19:00:18",
- "sure_sn": 47.0,
+ "calisma": "2026-12-09T20:21:38",
+ "sure_sn": 49.3,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon, 48 konum",
+   "ayrinti": "73 istasyon (bugün indirilen liste)",
    "tarih": "2026-12-09T19:00:18"
   },
   {
@@ -21,22 +21,22 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-09T19:00:18"
+   "ayrinti": "Petrol Ofisi",
+   "tarih": "2026-12-09T20:21:38"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
-   "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-09T19:00:18"
+   "ayrinti": "12 banka tarandı, 20 kampanya",
+   "tarih": "2026-12-09T20:21:38"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "15 firma kampanyası, 9/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-09T19:00:18"
+   "ayrinti": "14 firma kampanyası, 8/11 kart kampanyasının koşulu okundu (1 firma listesi PDF'ten)",
+   "tarih": "2026-12-09T20:21:38"
   }
  ],
  "firmalar": [
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "fastgo",
@@ -157,5 +157,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-09T19:00:18"
+ "veri_tarihi": "2026-12-09T20:21:38"
 }

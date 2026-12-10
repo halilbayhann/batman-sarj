@@ -1,13 +1,13 @@
 {
- "calisma": "2026-12-10T19:00:21",
- "sure_sn": 37.6,
+ "calisma": "2026-12-10T20:01:04",
+ "sure_sn": 36.9,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon, 48 konum",
+   "ayrinti": "73 istasyon (bugün indirilen liste)",
    "tarih": "2026-12-10T19:00:21"
   },
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-10T19:00:21"
+   "tarih": "2026-12-10T20:01:04"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
    "ayrinti": "12 banka tarandı, 19 kampanya; açılamayan: VakıfBank",
-   "tarih": "2026-12-10T19:00:21"
+   "tarih": "2026-12-10T20:01:04"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "15 firma kampanyası, 7/9 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-10T19:00:21"
+   "tarih": "2026-12-10T20:01:04"
   }
  ],
  "firmalar": [
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-10T19:00:21"
+ "veri_tarihi": "2026-12-10T20:01:04"
 }

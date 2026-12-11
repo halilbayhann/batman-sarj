@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-11T07:00:24",
- "sure_sn": 45.5,
+ "calisma": "2026-12-11T13:00:21",
+ "sure_sn": 28.8,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-11T07:00:24"
+   "tarih": "2026-12-11T13:00:21"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
-   "durum": "ok",
-   "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-11T07:00:24"
+   "durum": "kismen",
+   "ayrinti": "12 banka tarandı, 19 kampanya; açılamayan: VakıfBank",
+   "tarih": "2026-12-11T13:00:21"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "15 firma kampanyası, 9/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-11T07:00:24"
+   "ayrinti": "15 firma kampanyası, 7/9 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-11T13:00:21"
   }
  ],
  "firmalar": [
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-11T07:00:24"
+ "veri_tarihi": "2026-12-11T13:00:21"
 }

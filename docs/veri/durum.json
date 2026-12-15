@@ -1,14 +1,14 @@
 {
- "calisma": "2026-12-15T07:00:23",
- "sure_sn": 60.5,
+ "calisma": "2026-12-15T13:00:18",
+ "sure_sn": 46.0,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon (bugün indirilen liste)",
-   "tarih": "2026-12-14T13:00:24"
+   "ayrinti": "73 istasyon, 48 konum",
+   "tarih": "2026-12-15T13:00:18"
   },
   {
    "ad": "Araclo (ikinci kaynak)",
@@ -21,32 +21,32 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-15T07:00:23"
+   "ayrinti": "Opet + Petrol Ofisi",
+   "tarih": "2026-12-15T13:00:18"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
-   "durum": "kismen",
-   "ayrinti": "12 banka tarandı, 15 kampanya; açılamayan: İş Bankası",
-   "tarih": "2026-12-15T07:00:23"
+   "durum": "ok",
+   "ayrinti": "12 banka tarandı, 22 kampanya",
+   "tarih": "2026-12-15T13:00:18"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "15 firma kampanyası, 7/10 kart kampanyasının koşulu okundu",
-   "tarih": "2026-12-15T07:00:23"
+   "ayrinti": "15 firma kampanyası, 9/12 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-15T13:00:18"
   }
  ],
  "firmalar": [
   {
    "id": "asplus",
    "ad": "AS Plus Şarj",
-   "gosterilen": "eski",
-   "hata": "RuntimeError: {'code': -32000, 'message': 'Inspected target navigated or closed'}",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "checkpoint",
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "fastgo",
@@ -115,10 +115,10 @@
   {
    "id": "turuncu",
    "ad": "Turuncu Şarj",
-   "gosterilen": "eski",
-   "hata": "RuntimeError: {'code': -32000, 'message': 'Inspected target navigated or closed'}",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "tuvturk",
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-15T07:00:23"
+ "veri_tarihi": "2026-12-15T13:00:18"
 }

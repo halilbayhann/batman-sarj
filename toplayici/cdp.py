@@ -87,17 +87,25 @@ class WebSocket:
         self.sock.sendall(self.frame(0x1, text.encode("utf-8")))
 
     def recv_text(self):
-        msg = bytearray()
+        # Bir TCP parçasında birden çok çerçeve gelebilir: çözülenleri kuyrukta tut, hiçbirini atma
+        # (eski sürüm ilk mesajı döndürüp aynı parçadaki sonrakileri kaybediyordu → komut yanıtı gelmiyor sanılıyordu).
+        if not hasattr(self, "_kuyruk"):
+            self._kuyruk, self._parca = [], bytearray()
+            self._kuyruk.extend(self._frames())  # el sıkışmayla birlikte gelmiş olabilecekler
         while True:
-            for fin, op, payload in self._frames():
+            while self._kuyruk:
+                fin, op, payload = self._kuyruk.pop(0)
                 if op == 0x8: raise ConnectionError("kapandı")
                 if op == 0x9: self.sock.sendall(self.frame(0xA, payload)); continue
                 if op == 0xA: continue
-                msg += payload
-                if fin: return msg.decode("utf-8", "replace")
+                self._parca += payload
+                if fin:
+                    msg, self._parca = bytes(self._parca), bytearray()
+                    return msg.decode("utf-8", "replace")
             chunk = self.sock.recv(1 << 20)
             if not chunk: raise ConnectionError("koptu")
             self._buf += chunk
+            self._kuyruk.extend(self._frames())
 
 
 class Sekme:
@@ -120,7 +128,7 @@ class Sekme:
         raise TimeoutError(method)
 
     def js(self, ifade, timeout=60):
-        p = {"expression": ifade, "awaitPromise": True, "returnByValue": True, "timeout": timeout * 1000}
+        p = {"expression": ifade, "awaitPromise": True, "returnByValue": True}  # "timeout" verme: async betikten sonra sekmeyi kilitleyebiliyor
         r = self.call("Runtime.evaluate", p, timeout=timeout + 10)
         if "exceptionDetails" in r:
             raise RuntimeError(r["exceptionDetails"].get("exception", {}).get("description", r["exceptionDetails"]))

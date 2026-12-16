@@ -1,13 +1,13 @@
 {
- "calisma": "2026-12-16T13:00:16",
- "sure_sn": 55.3,
+ "calisma": "2026-12-16T18:17:21",
+ "sure_sn": 28.3,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon, 48 konum",
+   "ayrinti": "73 istasyon (bugün indirilen liste)",
    "tarih": "2026-12-16T13:00:16"
   },
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-16T13:00:16"
+   "tarih": "2026-12-16T18:17:21"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
-   "durum": "ok",
-   "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-16T13:00:16"
+   "durum": "kismen",
+   "ayrinti": "12 banka tarandı, 19 kampanya; açılamayan: VakıfBank",
+   "tarih": "2026-12-16T18:17:21"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "8 firma kampanyası, 8/10 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-16T13:00:16"
+   "ayrinti": "16 firma kampanyası, 7/8 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-16T18:17:21"
   }
  ],
  "firmalar": [
@@ -147,10 +147,10 @@
   {
    "id": "zes",
    "ad": "ZES",
-   "gosterilen": "eski",
-   "hata": "Site 500 hatası verdi",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   }
  ],
  "sorunlar": [
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-16T13:00:16"
+ "veri_tarihi": "2026-12-16T18:17:21"
 }

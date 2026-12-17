@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-17T02:00:14",
- "sure_sn": 42.2,
+ "calisma": "2026-12-17T07:00:22",
+ "sure_sn": 39.2,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -21,32 +21,32 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-17T02:00:14"
+   "ayrinti": "Opet + Petrol Ofisi",
+   "tarih": "2026-12-17T07:00:22"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-17T02:00:14"
+   "tarih": "2026-12-17T07:00:22"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-17T02:00:14"
+   "tarih": "2026-12-17T07:00:22"
   }
  ],
  "firmalar": [
   {
    "id": "asplus",
    "ad": "AS Plus Şarj",
-   "gosterilen": "eski",
-   "hata": "RuntimeError: {'code': -32000, 'message': 'Inspected target navigated or closed'}",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "checkpoint",
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "fastgo",
@@ -115,10 +115,10 @@
   {
    "id": "turuncu",
    "ad": "Turuncu Şarj",
-   "gosterilen": "eski",
-   "hata": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "tuvturk",
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-17T02:00:14"
+ "veri_tarihi": "2026-12-17T07:00:22"
 }

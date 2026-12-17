@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-17T13:53:47",
- "sure_sn": 40.9,
+ "calisma": "2026-12-17T19:01:16",
+ "sure_sn": 48.5,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -21,22 +21,22 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-17T13:53:47"
+   "ayrinti": "Opet + Petrol Ofisi",
+   "tarih": "2026-12-17T19:01:16"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-17T13:53:47"
+   "tarih": "2026-12-17T19:01:16"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-17T13:53:47"
+   "tarih": "2026-12-17T19:01:16"
   }
  ],
  "firmalar": [
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "fastgo",
@@ -115,10 +115,10 @@
   {
    "id": "turuncu",
    "ad": "Turuncu Şarj",
-   "gosterilen": "eski",
-   "hata": "Zaman aşımı (site yanıt vermedi)",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "tuvturk",
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-17T13:53:47"
+ "veri_tarihi": "2026-12-17T19:01:16"
 }

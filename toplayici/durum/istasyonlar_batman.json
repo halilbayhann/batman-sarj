@@ -1,6 +1,6 @@
 {
  "il": "BATMAN",
- "toplam_epdk": 17400,
+ "toplam_epdk": 17410,
  "istasyon_sayisi": 73,
  "halka_sayisi": 61,
  "lokasyonlar": [
@@ -723,8 +723,8 @@
    ],
    "ilce": "Merkez",
    "adres": "Gültepe Mag. Mahallesi No:60",
-   "enlem": 37.920154,
-   "boylam": 41.136155,
+   "enlem": 37.920115,
+   "boylam": 41.136236,
    "firmalar": [
     {
      "marka": "Otopriz",
@@ -735,8 +735,8 @@
       "Petrolcity"
      ],
      "nolar": [
-      "ŞRJ/17110",
       "ŞRJ/6406",
+      "ŞRJ/17110",
       "ŞRJ/21467"
      ],
      "halka": true,
@@ -755,8 +755,8 @@
       "Petrolcity AVM"
      ],
      "nolar": [
-      "ŞRJ/5719",
-      "ŞRJ/19697"
+      "ŞRJ/19697",
+      "ŞRJ/5719"
      ],
      "halka": true,
      "ozel": false,
@@ -1900,15 +1900,6 @@
    "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ."
   },
   {
-   "marka": "PROMASTER",
-   "firma": "promaster",
-   "istasyon": 11,
-   "halka": 6,
-   "ac": 34,
-   "dc": 2,
-   "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ"
-  },
-  {
    "marka": "CheckPoint",
    "firma": "checkpoint",
    "istasyon": 11,
@@ -1916,6 +1907,15 @@
    "ac": 2,
    "dc": 26,
    "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "PROMASTER",
+   "firma": "promaster",
+   "istasyon": 11,
+   "halka": 6,
+   "ac": 34,
+   "dc": 2,
+   "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ"
   },
   {
    "marka": "Otopriz",
@@ -1945,15 +1945,6 @@
    "unvan": "YENİ MODEL YAPAY ZEKA VE ROBOTİK TEKNOLOJİ HİZMETLERİ ANONİM ŞİRKETİ"
   },
   {
-   "marka": "zes",
-   "firma": "zes",
-   "istasyon": 2,
-   "halka": 2,
-   "ac": 4,
-   "dc": 0,
-   "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ"
-  },
-  {
    "marka": "ASTORŞARJ",
    "firma": null,
    "istasyon": 2,
@@ -1963,31 +1954,13 @@
    "unvan": "ASTOR ŞARJ ANONİM ŞİRKETİ"
   },
   {
-   "marka": "ŞarjMatik",
-   "firma": "sarjmatik",
-   "istasyon": 1,
-   "halka": 1,
-   "ac": 1,
+   "marka": "zes",
+   "firma": "zes",
+   "istasyon": 2,
+   "halka": 2,
+   "ac": 4,
    "dc": 0,
-   "unvan": "ŞARJMATİK ENERJİ BİLİŞİM LİMİTED ŞİRKETİ"
-  },
-  {
-   "marka": "TÜVTURK",
-   "firma": "tuvturk",
-   "istasyon": 1,
-   "halka": 1,
-   "ac": 1,
-   "dc": 0,
-   "unvan": "TÜVTURK KUZEY TAŞIT MUAYENE İSTASYONLARI YAPIM VE İŞLETİM ANONİM ŞİRKETİ"
-  },
-  {
-   "marka": "Otojet",
-   "firma": "otojet",
-   "istasyon": 1,
-   "halka": 1,
-   "ac": 0,
-   "dc": 2,
-   "unvan": "OTOJET ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ"
+   "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ"
   },
   {
    "marka": "eşarj",
@@ -2008,13 +1981,31 @@
    "unvan": "ASPLUS ŞARJ İSTASYONLARI İŞLETMELERİ ANONİM ŞİRKETİ"
   },
   {
-   "marka": "VOLTRUN",
-   "firma": "voltrun",
+   "marka": "Otojet",
+   "firma": "otojet",
    "istasyon": 1,
-   "halka": 0,
+   "halka": 1,
+   "ac": 0,
+   "dc": 2,
+   "unvan": "OTOJET ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "TÜVTURK",
+   "firma": "tuvturk",
+   "istasyon": 1,
+   "halka": 1,
    "ac": 1,
    "dc": 0,
-   "unvan": "VOLTRUN ENERJİ ANONİM ŞİRKETİ"
+   "unvan": "TÜVTURK KUZEY TAŞIT MUAYENE İSTASYONLARI YAPIM VE İŞLETİM ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "ŞarjMatik",
+   "firma": "sarjmatik",
+   "istasyon": 1,
+   "halka": 1,
+   "ac": 1,
+   "dc": 0,
+   "unvan": "ŞARJMATİK ENERJİ BİLİŞİM LİMİTED ŞİRKETİ"
   },
   {
    "marka": "wat mobilite",
@@ -2024,8 +2015,17 @@
    "ac": 1,
    "dc": 0,
    "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "VOLTRUN",
+   "firma": "voltrun",
+   "istasyon": 1,
+   "halka": 0,
+   "ac": 1,
+   "dc": 0,
+   "unvan": "VOLTRUN ENERJİ ANONİM ŞİRKETİ"
   }
  ],
- "tarih": "2026-12-16T13:00:16",
+ "tarih": "2026-12-17T13:00:33",
  "eski": false
 }

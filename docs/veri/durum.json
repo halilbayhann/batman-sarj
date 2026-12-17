@@ -1,14 +1,14 @@
 {
- "calisma": "2026-12-17T07:00:22",
- "sure_sn": 39.2,
+ "calisma": "2026-12-17T13:00:33",
+ "sure_sn": 70.1,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon (bugün indirilen liste)",
-   "tarih": "2026-12-16T13:00:16"
+   "ayrinti": "73 istasyon, 48 konum",
+   "tarih": "2026-12-17T13:00:33"
   },
   {
    "ad": "Araclo (ikinci kaynak)",
@@ -20,33 +20,33 @@
   {
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
-   "durum": "ok",
-   "ayrinti": "Opet + Petrol Ofisi",
+   "durum": "eski",
+   "ayrinti": "okunamadı (Zaman aşımı (site yanıt vermedi)); son bilinen gösteriliyor",
    "tarih": "2026-12-17T07:00:22"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
-   "durum": "ok",
-   "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-17T07:00:22"
+   "durum": "kismen",
+   "ayrinti": "12 banka tarandı, 15 kampanya; açılamayan: İş Bankası",
+   "tarih": "2026-12-17T13:00:33"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-17T07:00:22"
+   "ayrinti": "16 firma kampanyası, 7/9 kart kampanyasının koşulu okundu",
+   "tarih": "2026-12-17T13:00:33"
   }
  ],
  "firmalar": [
   {
    "id": "asplus",
    "ad": "AS Plus Şarj",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "eski",
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "checkpoint",
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "fastgo",
@@ -115,10 +115,10 @@
   {
    "id": "turuncu",
    "ad": "Turuncu Şarj",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "eski",
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "tuvturk",
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-17T07:00:22"
+ "veri_tarihi": "2026-12-17T13:00:33"
 }

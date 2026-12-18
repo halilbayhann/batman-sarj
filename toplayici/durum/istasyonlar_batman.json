@@ -1,6 +1,6 @@
 {
  "il": "BATMAN",
- "toplam_epdk": 17410,
+ "toplam_epdk": 17406,
  "istasyon_sayisi": 73,
  "halka_sayisi": 61,
  "lokasyonlar": [
@@ -43,9 +43,9 @@
      ],
      "nolar": [
       "ŞRJ/3149",
+      "ŞRJ/3152",
       "ŞRJ/3150",
-      "ŞRJ/3151",
-      "ŞRJ/3152"
+      "ŞRJ/3151"
      ],
      "halka": true,
      "ozel": false,
@@ -587,9 +587,9 @@
       "Mim Ada"
      ],
      "nolar": [
+      "ŞRJ/2071",
       "ŞRJ/2069",
-      "ŞRJ/2070",
-      "ŞRJ/2071"
+      "ŞRJ/2070"
      ],
      "halka": true,
      "ozel": false,
@@ -649,42 +649,6 @@
    "diger_adlar": [],
    "ilce": "Merkez",
    "adres": "Gırbereşık Mahallesi 4127 Sokağı",
-   "enlem": 37.9067,
-   "boylam": 41.108136,
-   "firmalar": [
-    {
-     "marka": "PROMASTER",
-     "firma": "promaster",
-     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
-     "istasyon": 1,
-     "adlar": [
-      "Otoyurt"
-     ],
-     "nolar": [
-      "ŞRJ/4756"
-     ],
-     "halka": true,
-     "ozel": false,
-     "ac_sayi": 3,
-     "ac_guc": 22.0,
-     "dc_sayi": 0,
-     "dc_guc": 0
-    }
-   ],
-   "halka": true,
-   "ozel": false,
-   "ac_sayi": 3,
-   "dc_sayi": 0,
-   "max_guc": 22.0,
-   "istasyon": 1,
-   "konum_not": null
-  },
-  {
-   "id": 18,
-   "ad": "Otoyurt 2",
-   "diger_adlar": [],
-   "ilce": "Merkez",
-   "adres": "Gırbereşık Mahallesi 4127 Sokağı",
    "enlem": 37.908567,
    "boylam": 41.103586,
    "firmalar": [
@@ -716,6 +680,42 @@
    "konum_not": null
   },
   {
+   "id": 18,
+   "ad": "Otoyurt 2",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Gırbereşık Mahallesi 4127 Sokağı",
+   "enlem": 37.9067,
+   "boylam": 41.108136,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Otoyurt"
+     ],
+     "nolar": [
+      "ŞRJ/4756"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 3,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 3,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
    "id": 19,
    "ad": "Petrolcity AVM",
    "diger_adlar": [
@@ -723,8 +723,8 @@
    ],
    "ilce": "Merkez",
    "adres": "Gültepe Mag. Mahallesi No:60",
-   "enlem": 37.920115,
-   "boylam": 41.136236,
+   "enlem": 37.920061,
+   "boylam": 41.136445,
    "firmalar": [
     {
      "marka": "Otopriz",
@@ -735,9 +735,9 @@
       "Petrolcity"
      ],
      "nolar": [
-      "ŞRJ/6406",
+      "ŞRJ/21467",
       "ŞRJ/17110",
-      "ŞRJ/21467"
+      "ŞRJ/6406"
      ],
      "halka": true,
      "ozel": false,
@@ -1519,8 +1519,8 @@
       "Hasankeyf Asmalı Konak"
      ],
      "nolar": [
-      "ŞRJ/1978",
-      "ŞRJ/1980"
+      "ŞRJ/1980",
+      "ŞRJ/1978"
      ],
      "halka": true,
      "ozel": false,
@@ -1666,9 +1666,9 @@
      ],
      "nolar": [
       "ŞRJ/2326",
+      "ŞRJ/2330",
       "ŞRJ/2327",
-      "ŞRJ/2329",
-      "ŞRJ/2330"
+      "ŞRJ/2329"
      ],
      "halka": false,
      "ozel": true,
@@ -1704,8 +1704,8 @@
       "Derya Park"
      ],
      "nolar": [
-      "ŞRJ/5019",
-      "ŞRJ/5020"
+      "ŞRJ/5020",
+      "ŞRJ/5019"
      ],
      "halka": false,
      "ozel": true,
@@ -1833,8 +1833,8 @@
       "Nova Park"
      ],
      "nolar": [
-      "ŞRJ/5163",
-      "ŞRJ/5165"
+      "ŞRJ/5165",
+      "ŞRJ/5163"
      ],
      "halka": false,
      "ozel": true,
@@ -1945,15 +1945,6 @@
    "unvan": "YENİ MODEL YAPAY ZEKA VE ROBOTİK TEKNOLOJİ HİZMETLERİ ANONİM ŞİRKETİ"
   },
   {
-   "marka": "ASTORŞARJ",
-   "firma": null,
-   "istasyon": 2,
-   "halka": 2,
-   "ac": 2,
-   "dc": 2,
-   "unvan": "ASTOR ŞARJ ANONİM ŞİRKETİ"
-  },
-  {
    "marka": "zes",
    "firma": "zes",
    "istasyon": 2,
@@ -1963,22 +1954,13 @@
    "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ"
   },
   {
-   "marka": "eşarj",
-   "firma": "esarj",
-   "istasyon": 1,
-   "halka": 1,
-   "ac": 0,
-   "dc": 1,
-   "unvan": "EŞARJ ELEKTRİKLİ ARAÇLAR ŞARJ SİSTEMLERİ ANONİM ŞİRKETİ"
-  },
-  {
-   "marka": "ASPLUS",
-   "firma": "asplus",
-   "istasyon": 1,
-   "halka": 1,
-   "ac": 0,
+   "marka": "ASTORŞARJ",
+   "firma": null,
+   "istasyon": 2,
+   "halka": 2,
+   "ac": 2,
    "dc": 2,
-   "unvan": "ASPLUS ŞARJ İSTASYONLARI İŞLETMELERİ ANONİM ŞİRKETİ"
+   "unvan": "ASTOR ŞARJ ANONİM ŞİRKETİ"
   },
   {
    "marka": "Otojet",
@@ -2008,6 +1990,15 @@
    "unvan": "ŞARJMATİK ENERJİ BİLİŞİM LİMİTED ŞİRKETİ"
   },
   {
+   "marka": "eşarj",
+   "firma": "esarj",
+   "istasyon": 1,
+   "halka": 1,
+   "ac": 0,
+   "dc": 1,
+   "unvan": "EŞARJ ELEKTRİKLİ ARAÇLAR ŞARJ SİSTEMLERİ ANONİM ŞİRKETİ"
+  },
+  {
    "marka": "wat mobilite",
    "firma": "wat",
    "istasyon": 1,
@@ -2024,8 +2015,17 @@
    "ac": 1,
    "dc": 0,
    "unvan": "VOLTRUN ENERJİ ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "ASPLUS",
+   "firma": "asplus",
+   "istasyon": 1,
+   "halka": 1,
+   "ac": 0,
+   "dc": 2,
+   "unvan": "ASPLUS ŞARJ İSTASYONLARI İŞLETMELERİ ANONİM ŞİRKETİ"
   }
  ],
- "tarih": "2026-12-17T13:00:33",
+ "tarih": "2026-12-18T13:00:25",
  "eski": false
 }

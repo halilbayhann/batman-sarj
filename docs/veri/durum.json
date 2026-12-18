@@ -1,14 +1,14 @@
 {
- "calisma": "2026-12-18T07:00:39",
- "sure_sn": 43.8,
+ "calisma": "2026-12-18T13:00:25",
+ "sure_sn": 42.9,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon (bugün indirilen liste)",
-   "tarih": "2026-12-17T13:00:33"
+   "ayrinti": "73 istasyon, 48 konum",
+   "tarih": "2026-12-18T13:00:25"
   },
   {
    "ad": "Araclo (ikinci kaynak)",
@@ -21,22 +21,22 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-18T07:00:39"
+   "ayrinti": "Opet + Petrol Ofisi",
+   "tarih": "2026-12-18T13:00:25"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-18T07:00:39"
+   "tarih": "2026-12-18T13:00:25"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-18T07:00:39"
+   "ayrinti": "17 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-18T13:00:25"
   }
  ],
  "firmalar": [
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "fastgo",
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-18T07:00:39"
+ "veri_tarihi": "2026-12-18T13:00:25"
 }

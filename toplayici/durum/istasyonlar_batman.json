@@ -1,6 +1,6 @@
 {
  "il": "BATMAN",
- "toplam_epdk": 17406,
+ "toplam_epdk": 17401,
  "istasyon_sayisi": 73,
  "halka_sayisi": 61,
  "lokasyonlar": [
@@ -43,9 +43,9 @@
      ],
      "nolar": [
       "ŞRJ/3149",
-      "ŞRJ/3152",
       "ŞRJ/3150",
-      "ŞRJ/3151"
+      "ŞRJ/3151",
+      "ŞRJ/3152"
      ],
      "halka": true,
      "ozel": false,
@@ -587,9 +587,9 @@
       "Mim Ada"
      ],
      "nolar": [
-      "ŞRJ/2071",
       "ŞRJ/2069",
-      "ŞRJ/2070"
+      "ŞRJ/2070",
+      "ŞRJ/2071"
      ],
      "halka": true,
      "ozel": false,
@@ -649,42 +649,6 @@
    "diger_adlar": [],
    "ilce": "Merkez",
    "adres": "Gırbereşık Mahallesi 4127 Sokağı",
-   "enlem": 37.908567,
-   "boylam": 41.103586,
-   "firmalar": [
-    {
-     "marka": "PROMASTER",
-     "firma": "promaster",
-     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
-     "istasyon": 1,
-     "adlar": [
-      "Otoyurt"
-     ],
-     "nolar": [
-      "ŞRJ/5018"
-     ],
-     "halka": true,
-     "ozel": false,
-     "ac_sayi": 3,
-     "ac_guc": 22.0,
-     "dc_sayi": 0,
-     "dc_guc": 0
-    }
-   ],
-   "halka": true,
-   "ozel": false,
-   "ac_sayi": 3,
-   "dc_sayi": 0,
-   "max_guc": 22.0,
-   "istasyon": 1,
-   "konum_not": null
-  },
-  {
-   "id": 18,
-   "ad": "Otoyurt 2",
-   "diger_adlar": [],
-   "ilce": "Merkez",
-   "adres": "Gırbereşık Mahallesi 4127 Sokağı",
    "enlem": 37.9067,
    "boylam": 41.108136,
    "firmalar": [
@@ -716,6 +680,42 @@
    "konum_not": null
   },
   {
+   "id": 18,
+   "ad": "Otoyurt 2",
+   "diger_adlar": [],
+   "ilce": "Merkez",
+   "adres": "Gırbereşık Mahallesi 4127 Sokağı",
+   "enlem": 37.908567,
+   "boylam": 41.103586,
+   "firmalar": [
+    {
+     "marka": "PROMASTER",
+     "firma": "promaster",
+     "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ",
+     "istasyon": 1,
+     "adlar": [
+      "Otoyurt"
+     ],
+     "nolar": [
+      "ŞRJ/5018"
+     ],
+     "halka": true,
+     "ozel": false,
+     "ac_sayi": 3,
+     "ac_guc": 22.0,
+     "dc_sayi": 0,
+     "dc_guc": 0
+    }
+   ],
+   "halka": true,
+   "ozel": false,
+   "ac_sayi": 3,
+   "dc_sayi": 0,
+   "max_guc": 22.0,
+   "istasyon": 1,
+   "konum_not": null
+  },
+  {
    "id": 19,
    "ad": "Petrolcity AVM",
    "diger_adlar": [
@@ -723,8 +723,8 @@
    ],
    "ilce": "Merkez",
    "adres": "Gültepe Mag. Mahallesi No:60",
-   "enlem": 37.920061,
-   "boylam": 41.136445,
+   "enlem": 37.9201,
+   "boylam": 41.136365,
    "firmalar": [
     {
      "marka": "Otopriz",
@@ -735,9 +735,9 @@
       "Petrolcity"
      ],
      "nolar": [
-      "ŞRJ/21467",
       "ŞRJ/17110",
-      "ŞRJ/6406"
+      "ŞRJ/6406",
+      "ŞRJ/21467"
      ],
      "halka": true,
      "ozel": false,
@@ -755,8 +755,8 @@
       "Petrolcity AVM"
      ],
      "nolar": [
-      "ŞRJ/19697",
-      "ŞRJ/5719"
+      "ŞRJ/5719",
+      "ŞRJ/19697"
      ],
      "halka": true,
      "ozel": false,
@@ -1519,8 +1519,8 @@
       "Hasankeyf Asmalı Konak"
      ],
      "nolar": [
-      "ŞRJ/1980",
-      "ŞRJ/1978"
+      "ŞRJ/1978",
+      "ŞRJ/1980"
      ],
      "halka": true,
      "ozel": false,
@@ -1666,9 +1666,9 @@
      ],
      "nolar": [
       "ŞRJ/2326",
-      "ŞRJ/2330",
       "ŞRJ/2327",
-      "ŞRJ/2329"
+      "ŞRJ/2329",
+      "ŞRJ/2330"
      ],
      "halka": false,
      "ozel": true,
@@ -1704,8 +1704,8 @@
       "Derya Park"
      ],
      "nolar": [
-      "ŞRJ/5020",
-      "ŞRJ/5019"
+      "ŞRJ/5019",
+      "ŞRJ/5020"
      ],
      "halka": false,
      "ozel": true,
@@ -1833,8 +1833,8 @@
       "Nova Park"
      ],
      "nolar": [
-      "ŞRJ/5165",
-      "ŞRJ/5163"
+      "ŞRJ/5163",
+      "ŞRJ/5165"
      ],
      "halka": false,
      "ozel": true,
@@ -1900,15 +1900,6 @@
    "unvan": "TURUNCU MÜHENDİSLİK ELEKTRİK TAAH.SAN.VE DIŞ TİC. LTD. ŞTİ."
   },
   {
-   "marka": "CheckPoint",
-   "firma": "checkpoint",
-   "istasyon": 11,
-   "halka": 11,
-   "ac": 2,
-   "dc": 26,
-   "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ"
-  },
-  {
    "marka": "PROMASTER",
    "firma": "promaster",
    "istasyon": 11,
@@ -1916,6 +1907,15 @@
    "ac": 34,
    "dc": 2,
    "unvan": "PROMASTER ELEKTRONİK ELEKTRİK ANONİM ŞİRKETİ"
+  },
+  {
+   "marka": "CheckPoint",
+   "firma": "checkpoint",
+   "istasyon": 11,
+   "halka": 11,
+   "ac": 2,
+   "dc": 26,
+   "unvan": "CHECKPOİNT ŞARJ İSTASYONLARI İŞLETMECİLİĞİ ANONİM ŞİRKETİ"
   },
   {
    "marka": "Otopriz",
@@ -1963,13 +1963,13 @@
    "unvan": "ASTOR ŞARJ ANONİM ŞİRKETİ"
   },
   {
-   "marka": "Otojet",
-   "firma": "otojet",
+   "marka": "ŞarjMatik",
+   "firma": "sarjmatik",
    "istasyon": 1,
    "halka": 1,
-   "ac": 0,
-   "dc": 2,
-   "unvan": "OTOJET ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ"
+   "ac": 1,
+   "dc": 0,
+   "unvan": "ŞARJMATİK ENERJİ BİLİŞİM LİMİTED ŞİRKETİ"
   },
   {
    "marka": "TÜVTURK",
@@ -1981,13 +1981,13 @@
    "unvan": "TÜVTURK KUZEY TAŞIT MUAYENE İSTASYONLARI YAPIM VE İŞLETİM ANONİM ŞİRKETİ"
   },
   {
-   "marka": "ŞarjMatik",
-   "firma": "sarjmatik",
+   "marka": "Otojet",
+   "firma": "otojet",
    "istasyon": 1,
    "halka": 1,
-   "ac": 1,
-   "dc": 0,
-   "unvan": "ŞARJMATİK ENERJİ BİLİŞİM LİMİTED ŞİRKETİ"
+   "ac": 0,
+   "dc": 2,
+   "unvan": "OTOJET ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ"
   },
   {
    "marka": "eşarj",
@@ -1999,13 +1999,13 @@
    "unvan": "EŞARJ ELEKTRİKLİ ARAÇLAR ŞARJ SİSTEMLERİ ANONİM ŞİRKETİ"
   },
   {
-   "marka": "wat mobilite",
-   "firma": "wat",
+   "marka": "ASPLUS",
+   "firma": "asplus",
    "istasyon": 1,
-   "halka": 0,
-   "ac": 1,
-   "dc": 0,
-   "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ"
+   "halka": 1,
+   "ac": 0,
+   "dc": 2,
+   "unvan": "ASPLUS ŞARJ İSTASYONLARI İŞLETMELERİ ANONİM ŞİRKETİ"
   },
   {
    "marka": "VOLTRUN",
@@ -2017,15 +2017,15 @@
    "unvan": "VOLTRUN ENERJİ ANONİM ŞİRKETİ"
   },
   {
-   "marka": "ASPLUS",
-   "firma": "asplus",
+   "marka": "wat mobilite",
+   "firma": "wat",
    "istasyon": 1,
-   "halka": 1,
-   "ac": 0,
-   "dc": 2,
-   "unvan": "ASPLUS ŞARJ İSTASYONLARI İŞLETMELERİ ANONİM ŞİRKETİ"
+   "halka": 0,
+   "ac": 1,
+   "dc": 0,
+   "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ"
   }
  ],
- "tarih": "2026-12-18T13:00:25",
+ "tarih": "2026-12-19T12:58:06",
  "eski": false
 }

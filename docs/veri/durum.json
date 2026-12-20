@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-20T18:24:39",
- "sure_sn": 59.5,
+ "calisma": "2026-12-20T19:00:41",
+ "sure_sn": 66.9,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -20,33 +20,33 @@
   {
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
-   "durum": "ok",
-   "ayrinti": "Opet + Petrol Ofisi",
+   "durum": "eski",
+   "ayrinti": "okunamadı (Zaman aşımı (site yanıt vermedi)); son bilinen gösteriliyor",
    "tarih": "2026-12-20T18:24:39"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
-   "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-20T18:24:39"
+   "ayrinti": "12 banka tarandı, 21 kampanya",
+   "tarih": "2026-12-20T19:00:41"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "17 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-20T18:24:39"
+   "ayrinti": "17 firma kampanyası, 8/10 kart kampanyasının koşulu okundu (1 firma listesi PDF'ten)",
+   "tarih": "2026-12-20T19:00:41"
   }
  ],
  "firmalar": [
   {
    "id": "asplus",
    "ad": "AS Plus Şarj",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "eski",
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "checkpoint",
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "fastgo",
@@ -115,10 +115,10 @@
   {
    "id": "turuncu",
    "ad": "Turuncu Şarj",
-   "gosterilen": "site",
-   "hata": null,
+   "gosterilen": "eski",
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "tuvturk",
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-20T18:24:39"
+ "veri_tarihi": "2026-12-20T19:00:41"
 }

@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-20T20:00:49",
- "sure_sn": 51.9,
+ "calisma": "2026-12-20T22:57:13",
+ "sure_sn": 49.4,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-20T20:00:49"
+   "tarih": "2026-12-20T22:57:13"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-20T20:00:49"
+   "tarih": "2026-12-20T22:57:13"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "17 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-20T20:00:49"
+   "tarih": "2026-12-20T22:57:13"
   }
  ],
  "firmalar": [
@@ -158,6 +158,5 @@
  ],
  "yeni_sorunlar": [],
  "yeni_sorun": false,
- "veri_degisti": true,
  "veri_tarihi": "2026-12-20T20:00:49"
 }

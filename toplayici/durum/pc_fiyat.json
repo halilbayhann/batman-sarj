@@ -21,7 +21,7 @@
    11.5
   ],
   "kanit": "AC veya DC şarj seçenekleriyle şarj edin. AC TARİFE AC Şarj 8,50 TL / kWh Konut, iş yeri ve uzun süreli … park alanları için ekonomik şarj seçeneği. DC TARİFE DC Hızlı Şarj 11,50 TL / kWh Hızlı enerji ihtiyacı bulunan",
-  "t": "2026-12-20T18:22:54"
+  "t": "2026-12-20T20:00:13"
  },
  "tuvturk": {
   "ac": [
@@ -33,6 +33,30 @@
    13.7
   ],
   "kanit": "AC Soketler 9.90 TL / KWh DC Soketler 13.70 TL / KWh true false Elektrikli",
-  "t": "2026-12-20T18:22:54"
+  "t": "2026-12-20T20:00:13"
+ },
+ "asplus": {
+  "ac": [
+   9.49,
+   9.49
+  ],
+  "dc": [
+   13.9,
+   13.9
+  ],
+  "kanit": "Tarifesi AC Tip 7.5/11 KW Soket 9.49 ₺ / kWh AC Tip 22 KW Soket 9.49 ₺ / kWh DC Fiyat Tarifesi DC Tip 60 KW Soket 13.90 ₺ / kWh DC Tip 120 KW Soket 13.90 ₺ / kWh DC Tip 180 KW Soket 13.90",
+  "t": "2026-12-20T20:00:13"
+ },
+ "turuncu": {
+  "ac": [
+   9.49,
+   9.49
+  ],
+  "dc": [
+   12.0,
+   12.0
+  ],
+  "kanit": "tarifeler üzerinden ücretlendirilmektedir. AC ŞARJ TARİFELERİ 22 kVA'a kadar Tüm AC Soketler Tarife: ACK 9.49 ₺/KWh DC ŞARJ TARİFELERİ 60 kW'a kadar Tüm DC Soketler Tarife: DCK1 12 ₺/KWh Diğer Tüm DC Soketler Tarife: DCK2 12 ₺/KWh We will call you Please leave",
+  "t": "2026-12-20T20:00:13"
  }
 }

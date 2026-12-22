@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-22T20:01:20",
- "sure_sn": 37.8,
+ "calisma": "2026-12-23T00:23:54",
+ "sure_sn": 43.0,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -21,22 +21,22 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-22T20:01:20"
+   "ayrinti": "Opet",
+   "tarih": "2026-12-23T00:23:54"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-22T20:01:20"
+   "tarih": "2026-12-23T00:23:54"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "17 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-22T20:01:20"
+   "tarih": "2026-12-23T00:23:54"
   }
  ],
  "firmalar": [
@@ -44,9 +44,9 @@
    "id": "asplus",
    "ad": "AS Plus Şarj",
    "gosterilen": "site",
-   "hata": "Zaman aşımı (site yanıt vermedi)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "checkpoint",
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "fastgo",
@@ -116,9 +116,9 @@
    "id": "turuncu",
    "ad": "Turuncu Şarj",
    "gosterilen": "site",
-   "hata": "Zaman aşımı (site yanıt vermedi)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "tuvturk",
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-22T20:01:20"
+ "veri_tarihi": "2026-12-23T00:23:54"
 }

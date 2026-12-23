@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-23T00:23:54",
- "sure_sn": 43.0,
+ "calisma": "2026-12-23T07:00:24",
+ "sure_sn": 28.4,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -21,22 +21,22 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Opet",
-   "tarih": "2026-12-23T00:23:54"
+   "ayrinti": "Opet + Petrol Ofisi",
+   "tarih": "2026-12-23T07:00:24"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
-   "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-23T00:23:54"
+   "ayrinti": "12 banka tarandı, 19 kampanya",
+   "tarih": "2026-12-23T07:00:24"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "17 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-23T00:23:54"
+   "tarih": "2026-12-23T07:00:24"
   }
  ],
  "firmalar": [
@@ -159,5 +159,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-23T00:23:54"
+ "veri_tarihi": "2026-12-23T07:00:24"
 }

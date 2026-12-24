@@ -1,13 +1,13 @@
 {
- "calisma": "2026-12-24T13:00:25",
- "sure_sn": 58.7,
+ "calisma": "2026-12-24T14:22:16",
+ "sure_sn": 50.9,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon, 48 konum",
+   "ayrinti": "73 istasyon (bugün indirilen liste)",
    "tarih": "2026-12-24T13:00:25"
   },
   {
@@ -22,28 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-24T13:00:25"
+   "tarih": "2026-12-24T14:22:16"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-24T13:00:25"
+   "tarih": "2026-12-24T14:22:16"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 7/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-24T13:00:25"
-  },
-  {
-   "ad": "WAT Mobilite kampanyaları",
-   "tur": "kampanya",
-   "durum": "eski",
-   "ayrinti": "Site 522 hatası verdi (önceki liste gösteriliyor)",
-   "tarih": null
+   "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-24T14:22:16"
   }
  ],
  "firmalar": [
@@ -146,10 +139,10 @@
   {
    "id": "wat",
    "ad": "WAT Mobilite",
-   "gosterilen": "eski",
-   "hata": "Site 522 hatası verdi",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "zes",
@@ -168,5 +161,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-24T13:00:25"
+ "veri_tarihi": "2026-12-24T14:22:16"
 }

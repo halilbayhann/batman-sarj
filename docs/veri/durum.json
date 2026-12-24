@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-24T00:14:44",
- "sure_sn": 48.4,
+ "calisma": "2026-12-24T07:00:38",
+ "sure_sn": 44.2,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -21,22 +21,22 @@
    "ad": "Akaryakıt fiyatı",
    "tur": "yakit",
    "durum": "ok",
-   "ayrinti": "Opet + Petrol Ofisi",
-   "tarih": "2026-12-24T00:14:44"
+   "ayrinti": "Petrol Ofisi",
+   "tarih": "2026-12-24T07:00:38"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-24T00:14:44"
+   "tarih": "2026-12-24T07:00:38"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-24T00:14:44"
+   "tarih": "2026-12-24T07:00:38"
   }
  ],
  "firmalar": [
@@ -44,9 +44,9 @@
    "id": "asplus",
    "ad": "AS Plus Şarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "checkpoint",
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "fastgo",
@@ -116,9 +116,9 @@
    "id": "turuncu",
    "ad": "Turuncu Şarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "tuvturk",
@@ -158,11 +158,8 @@
   "Otojet fiyatı 14 gündür güncellenemedi",
   "Voltrun fiyatı 14 gündür güncellenemedi"
  ],
- "yeni_sorunlar": [
-  "Otojet fiyatı 14 gündür güncellenemedi",
-  "Voltrun fiyatı 14 gündür güncellenemedi"
- ],
- "yeni_sorun": true,
+ "yeni_sorunlar": [],
+ "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-24T00:14:44"
+ "veri_tarihi": "2026-12-24T07:00:38"
 }

@@ -1,6 +1,6 @@
 {
  "il": "BATMAN",
- "toplam_epdk": 17428,
+ "toplam_epdk": 17442,
  "istasyon_sayisi": 73,
  "halka_sayisi": 61,
  "lokasyonlar": [
@@ -545,7 +545,7 @@
     {
      "marka": "zes",
      "firma": "zes",
-     "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ",
+     "unvan": "ELECTRİP ENERJİ TİCARET ANONİM ŞİRKETİ",
      "istasyon": 1,
      "adlar": [
       "MSA Otomotiv Bosch Car Service"
@@ -1008,7 +1008,7 @@
     {
      "marka": "zes",
      "firma": "zes",
-     "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ",
+     "unvan": "ELECTRİP ENERJİ TİCARET ANONİM ŞİRKETİ",
      "istasyon": 1,
      "adlar": [
       "TP FSM Petrol Batman"
@@ -1951,7 +1951,7 @@
    "halka": 2,
    "ac": 4,
    "dc": 0,
-   "unvan": "ZES DİJİTAL TİCARET ANONİM ŞİRKETİ"
+   "unvan": "ELECTRİP ENERJİ TİCARET ANONİM ŞİRKETİ"
   },
   {
    "marka": "ASTORŞARJ",
@@ -2026,6 +2026,6 @@
    "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ"
   }
  ],
- "tarih": "2026-12-24T13:00:25",
+ "tarih": "2026-12-25T13:00:35",
  "eski": false
 }

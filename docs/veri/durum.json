@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-25T14:27:09",
- "sure_sn": 46.7,
+ "calisma": "2026-12-25T19:00:34",
+ "sure_sn": 26.0,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-25T14:27:09"
+   "tarih": "2026-12-25T19:00:34"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
-   "durum": "ok",
-   "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-25T14:27:09"
+   "durum": "kismen",
+   "ayrinti": "12 banka tarandı, 19 kampanya; açılamayan: VakıfBank",
+   "tarih": "2026-12-25T19:00:34"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-25T14:27:09"
+   "ayrinti": "16 firma kampanyası, 7/8 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-25T19:00:34"
   }
  ],
  "firmalar": [
@@ -44,9 +44,9 @@
    "id": "asplus",
    "ad": "AS Plus Şarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "checkpoint",
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "fastgo",
@@ -99,10 +99,10 @@
   {
    "id": "sarjmatik",
    "ad": "Şarjmatik",
-   "gosterilen": "eski",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "trugo",
@@ -116,9 +116,9 @@
    "id": "turuncu",
    "ad": "Turuncu Şarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Zaman aşımı (site yanıt vermedi)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "tuvturk",
@@ -160,5 +160,6 @@
  ],
  "yeni_sorunlar": [],
  "yeni_sorun": false,
- "veri_tarihi": "2026-12-25T13:00:35"
+ "veri_degisti": true,
+ "veri_tarihi": "2026-12-25T19:00:34"
 }

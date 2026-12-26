@@ -1,6 +1,6 @@
 {
  "il": "BATMAN",
- "toplam_epdk": 17442,
+ "toplam_epdk": 17448,
  "istasyon_sayisi": 73,
  "halka_sayisi": 61,
  "lokasyonlar": [
@@ -735,9 +735,9 @@
       "Petrolcity"
      ],
      "nolar": [
-      "ŞRJ/21467",
       "ŞRJ/17110",
-      "ŞRJ/6406"
+      "ŞRJ/6406",
+      "ŞRJ/21467"
      ],
      "halka": true,
      "ozel": false,
@@ -2026,6 +2026,6 @@
    "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ"
   }
  ],
- "tarih": "2026-12-25T13:00:35",
+ "tarih": "2026-12-26T13:00:19",
  "eski": false
 }

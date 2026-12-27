@@ -1,14 +1,14 @@
 {
- "calisma": "2026-12-27T07:00:29",
- "sure_sn": 48.0,
+ "calisma": "2026-12-27T13:00:20",
+ "sure_sn": 52.9,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon (bugün indirilen liste)",
-   "tarih": "2026-12-26T13:00:19"
+   "ayrinti": "73 istasyon, 48 konum",
+   "tarih": "2026-12-27T13:00:20"
   },
   {
    "ad": "Araclo (ikinci kaynak)",
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-27T07:00:29"
+   "tarih": "2026-12-27T13:00:20"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
-   "ayrinti": "12 banka tarandı, 19 kampanya",
-   "tarih": "2026-12-27T07:00:29"
+   "ayrinti": "12 banka tarandı, 22 kampanya",
+   "tarih": "2026-12-27T13:00:20"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-27T07:00:29"
+   "tarih": "2026-12-27T13:00:20"
   }
  ],
  "firmalar": [
@@ -161,5 +161,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-27T07:00:29"
+ "veri_tarihi": "2026-12-27T13:00:20"
 }

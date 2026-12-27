@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-27T23:04:01",
- "sure_sn": 49.9,
+ "calisma": "2026-12-27T23:58:22",
+ "sure_sn": 52.9,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-27T23:04:01"
+   "tarih": "2026-12-27T23:58:22"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
-   "ayrinti": "12 banka tarandı, 19 kampanya",
-   "tarih": "2026-12-27T23:04:01"
+   "ayrinti": "12 banka tarandı, 22 kampanya",
+   "tarih": "2026-12-27T23:58:22"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-27T23:04:01"
+   "tarih": "2026-12-27T23:58:22"
   }
  ],
  "firmalar": [
@@ -158,11 +158,8 @@
   "Otojet fiyatı 18 gündür güncellenemedi",
   "Voltrun fiyatı 18 gündür güncellenemedi"
  ],
- "yeni_sorunlar": [
-  "Otojet fiyatı 18 gündür güncellenemedi",
-  "Voltrun fiyatı 18 gündür güncellenemedi"
- ],
- "yeni_sorun": true,
+ "yeni_sorunlar": [],
+ "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-27T23:04:01"
+ "veri_tarihi": "2026-12-27T23:58:22"
 }

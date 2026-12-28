@@ -1,13 +1,13 @@
 {
- "calisma": "2026-12-28T13:00:28",
- "sure_sn": 52.8,
+ "calisma": "2026-12-28T15:57:24",
+ "sure_sn": 47.2,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon, 48 konum",
+   "ayrinti": "73 istasyon (bugün indirilen liste)",
    "tarih": "2026-12-28T13:00:28"
   },
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-28T13:00:28"
+   "tarih": "2026-12-28T15:57:24"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
-   "durum": "ok",
-   "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-28T13:00:28"
+   "durum": "kismen",
+   "ayrinti": "12 banka tarandı, 22 kampanya; açılamayan: Türkiye Finans",
+   "tarih": "2026-12-28T15:57:24"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-28T13:00:28"
+   "tarih": "2026-12-28T15:57:24"
   }
  ],
  "firmalar": [
@@ -161,5 +161,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-28T13:00:28"
+ "veri_tarihi": "2026-12-28T15:57:24"
 }

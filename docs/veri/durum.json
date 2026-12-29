@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-28T20:01:57",
- "sure_sn": 53.0,
+ "calisma": "2026-12-29T03:35:54",
+ "sure_sn": 49.8,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-28T20:01:57"
+   "tarih": "2026-12-29T03:35:54"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "ok",
    "ayrinti": "12 banka tarandı, 22 kampanya",
-   "tarih": "2026-12-28T20:01:57"
+   "tarih": "2026-12-29T03:35:54"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-28T20:01:57"
+   "tarih": "2026-12-29T03:35:54"
   }
  ],
  "firmalar": [
@@ -155,11 +155,14 @@
  ],
  "sorunlar": [
   "Araclo (ikinci kaynak): ValueError: Araclo sayfa yapısı değişmiş",
-  "Otojet fiyatı 18 gündür güncellenemedi",
-  "Voltrun fiyatı 18 gündür güncellenemedi"
+  "Otojet fiyatı 19 gündür güncellenemedi",
+  "Voltrun fiyatı 19 gündür güncellenemedi"
  ],
- "yeni_sorunlar": [],
- "yeni_sorun": false,
+ "yeni_sorunlar": [
+  "Otojet fiyatı 19 gündür güncellenemedi",
+  "Voltrun fiyatı 19 gündür güncellenemedi"
+ ],
+ "yeni_sorun": true,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-28T20:01:57"
+ "veri_tarihi": "2026-12-29T03:35:54"
 }

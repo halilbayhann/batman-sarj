@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-30T20:01:00",
- "sure_sn": 61.2,
+ "calisma": "2026-12-31T00:59:12",
+ "sure_sn": 45.1,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-30T20:01:00"
+   "tarih": "2026-12-31T00:59:12"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
-   "durum": "kismen",
-   "ayrinti": "12 banka tarandı, 17 kampanya; açılamayan: VakıfBank, Türkiye Finans",
-   "tarih": "2026-12-30T20:01:00"
+   "durum": "ok",
+   "ayrinti": "12 banka tarandı, 21 kampanya",
+   "tarih": "2026-12-31T00:59:12"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 6/7 kart kampanyasının koşulu okundu (1 firma listesi PDF'ten)",
-   "tarih": "2026-12-30T20:01:00"
+   "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-31T00:59:12"
   }
  ],
  "firmalar": [
@@ -155,11 +155,14 @@
  ],
  "sorunlar": [
   "Araclo (ikinci kaynak): ValueError: Araclo sayfa yapısı değişmiş",
-  "Otojet fiyatı 20 gündür güncellenemedi",
-  "Voltrun fiyatı 20 gündür güncellenemedi"
+  "Otojet fiyatı 21 gündür güncellenemedi",
+  "Voltrun fiyatı 21 gündür güncellenemedi"
  ],
- "yeni_sorunlar": [],
- "yeni_sorun": false,
+ "yeni_sorunlar": [
+  "Otojet fiyatı 21 gündür güncellenemedi",
+  "Voltrun fiyatı 21 gündür güncellenemedi"
+ ],
+ "yeni_sorun": true,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-30T20:01:00"
+ "veri_tarihi": "2026-12-31T00:59:12"
 }

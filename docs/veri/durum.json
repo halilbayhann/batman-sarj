@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-30T01:09:19",
- "sure_sn": 60.9,
+ "calisma": "2026-12-30T07:00:27",
+ "sure_sn": 60.8,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-30T01:09:19"
+   "tarih": "2026-12-30T07:00:27"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
    "ayrinti": "12 banka tarandı, 19 kampanya; açılamayan: Kuveyt Türk",
-   "tarih": "2026-12-30T01:09:19"
+   "tarih": "2026-12-30T07:00:27"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 9/11 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-30T01:09:19"
+   "tarih": "2026-12-30T07:00:27"
   }
  ],
  "firmalar": [

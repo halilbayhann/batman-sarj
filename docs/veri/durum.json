@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-30T14:46:06",
- "sure_sn": 61.3,
+ "calisma": "2026-12-30T19:00:23",
+ "sure_sn": 38.7,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,28 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-30T14:46:06"
+   "tarih": "2026-12-30T19:00:23"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
-   "ayrinti": "12 banka tarandı, 16 kampanya; açılamayan: Kuveyt Türk, VakıfBank, Türkiye Finans",
-   "tarih": "2026-12-30T14:46:06"
+   "ayrinti": "12 banka tarandı, 18 kampanya; açılamayan: VakıfBank",
+   "tarih": "2026-12-30T19:00:23"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 5/8 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-30T14:46:06"
-  },
-  {
-   "ad": "WAT Mobilite kampanyaları",
-   "tur": "kampanya",
-   "durum": "eski",
-   "ayrinti": "Site 522 hatası verdi (önceki liste gösteriliyor)",
-   "tarih": null
+   "ayrinti": "16 firma kampanyası, 7/8 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2026-12-30T19:00:23"
   }
  ],
  "firmalar": [
@@ -146,10 +139,10 @@
   {
    "id": "wat",
    "ad": "WAT Mobilite",
-   "gosterilen": "eski",
-   "hata": "Site 522 hatası verdi",
+   "gosterilen": "site",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "zes",
@@ -168,5 +161,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-30T14:46:06"
+ "veri_tarihi": "2026-12-30T19:00:23"
 }

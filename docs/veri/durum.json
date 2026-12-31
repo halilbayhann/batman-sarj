@@ -1,6 +1,6 @@
 {
- "calisma": "2026-12-31T21:06:58",
- "sure_sn": 60.9,
+ "calisma": "2027-01-01T00:49:52",
+ "sure_sn": 61.3,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-31T21:06:58"
+   "tarih": "2027-01-01T00:49:52"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
-   "ayrinti": "12 banka tarandı, 20 kampanya; açılamayan: QNB",
-   "tarih": "2026-12-31T21:06:58"
+   "ayrinti": "12 banka tarandı, 16 kampanya; açılamayan: QNB, VakıfBank",
+   "tarih": "2027-01-01T00:49:52"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 8/10 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-31T21:06:58"
+   "ayrinti": "16 firma kampanyası, 6/7 kart kampanyasının koşulu okundu (1 firma listesi PDF'ten)",
+   "tarih": "2027-01-01T00:49:52"
   }
  ],
  "firmalar": [
@@ -158,11 +158,8 @@
   "Otojet fiyatı 22 gündür güncellenemedi",
   "Voltrun fiyatı 22 gündür güncellenemedi"
  ],
- "yeni_sorunlar": [
-  "Otojet fiyatı 22 gündür güncellenemedi",
-  "Voltrun fiyatı 22 gündür güncellenemedi"
- ],
- "yeni_sorun": true,
+ "yeni_sorunlar": [],
+ "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-31T21:06:58"
+ "veri_tarihi": "2027-01-01T00:49:52"
 }

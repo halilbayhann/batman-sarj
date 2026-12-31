@@ -1,14 +1,14 @@
 {
- "calisma": "2026-12-31T13:00:47",
- "sure_sn": 69.9,
+ "calisma": "2026-12-31T15:09:02",
+ "sure_sn": 64.7,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
-   "durum": "eski",
-   "ayrinti": "EPDK'ya ulaşılamadı (Site 429 hatası verdi); kayıtlı liste",
-   "tarih": "2026-12-30T13:00:31"
+   "durum": "ok",
+   "ayrinti": "73 istasyon, 48 konum",
+   "tarih": "2026-12-31T15:09:02"
   },
   {
    "ad": "Araclo (ikinci kaynak)",
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2026-12-31T13:00:47"
+   "tarih": "2026-12-31T15:09:02"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
-   "ayrinti": "12 banka tarandı, 20 kampanya; açılamayan: QNB",
-   "tarih": "2026-12-31T13:00:47"
+   "ayrinti": "12 banka tarandı, 21 kampanya; açılamayan: QNB, Türkiye Finans",
+   "tarih": "2026-12-31T15:09:02"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 8/10 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2026-12-31T13:00:47"
+   "tarih": "2026-12-31T15:09:02"
   }
  ],
  "firmalar": [
@@ -44,9 +44,9 @@
    "id": "asplus",
    "ad": "AS Plus Şarj",
    "gosterilen": "site",
-   "hata": "Zaman aşımı (site yanıt vermedi)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "checkpoint",
@@ -60,9 +60,9 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": null,
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
-   "github": "ok"
+   "github": "hata"
   },
   {
    "id": "fastgo",
@@ -116,9 +116,9 @@
    "id": "turuncu",
    "ad": "Turuncu Şarj",
    "gosterilen": "site",
-   "hata": "Zaman aşımı (site yanıt vermedi)",
+   "hata": null,
    "uyari": null,
-   "github": "hata"
+   "github": "ok"
   },
   {
    "id": "tuvturk",
@@ -161,5 +161,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2026-12-31T13:00:47"
+ "veri_tarihi": "2026-12-31T15:09:02"
 }

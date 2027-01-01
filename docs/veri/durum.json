@@ -1,14 +1,14 @@
 {
- "calisma": "2027-01-01T07:00:32",
- "sure_sn": 61.0,
+ "calisma": "2027-01-01T13:00:15",
+ "sure_sn": 64.3,
  "ortam": "github",
  "kaynaklar": [
   {
    "ad": "EPDK istasyon listesi",
    "tur": "istasyon",
    "durum": "ok",
-   "ayrinti": "73 istasyon (bugün indirilen liste)",
-   "tarih": "2026-12-31T15:09:02"
+   "ayrinti": "73 istasyon, 48 konum",
+   "tarih": "2027-01-01T13:00:15"
   },
   {
    "ad": "Araclo (ikinci kaynak)",
@@ -22,28 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2027-01-01T07:00:32"
+   "tarih": "2027-01-01T13:00:15"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
-   "ayrinti": "12 banka tarandı, 16 kampanya; açılamayan: QNB, VakıfBank",
-   "tarih": "2027-01-01T07:00:32"
+   "ayrinti": "12 banka tarandı, 17 kampanya; açılamayan: QNB, VakıfBank",
+   "tarih": "2027-01-01T13:00:15"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 5/7 kart kampanyasının koşulu okundu (1 firma listesi PDF'ten)",
-   "tarih": "2027-01-01T07:00:32"
-  },
-  {
-   "ad": "ZES kampanyaları",
-   "tur": "kampanya",
-   "durum": "eski",
-   "ayrinti": "RuntimeError: Başsız Edge açılamadı: RuntimeError: Tarayıcı hata ayıklama bağlantısı açılmadı (önceki liste gösteriliyor)",
-   "tarih": null
+   "ayrinti": "16 firma kampanyası, 7/8 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
+   "tarih": "2027-01-01T13:00:15"
   }
  ],
  "firmalar": [
@@ -67,7 +60,7 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "RuntimeError: Başsız Edge açılamadı: RuntimeError: Tarayıcı hata ayıklama bağlantısı açılmadı",
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
    "github": "hata"
   },
@@ -107,7 +100,7 @@
    "id": "sarjmatik",
    "ad": "Şarjmatik",
    "gosterilen": "eski",
-   "hata": "RuntimeError: Başsız Edge açılamadı: RuntimeError: Tarayıcı hata ayıklama bağlantısı açılmadı",
+   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
    "uyari": null,
    "github": "hata"
   },
@@ -168,5 +161,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2027-01-01T07:00:32"
+ "veri_tarihi": "2027-01-01T13:00:15"
 }

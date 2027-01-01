@@ -1,5 +1,5 @@
 {
- "calisma": "2027-01-01T15:37:28",
+ "calisma": "2027-01-01T19:00:24",
  "sure_sn": 61.2,
  "ortam": "github",
  "kaynaklar": [
@@ -22,21 +22,21 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2027-01-01T15:37:28"
+   "tarih": "2027-01-01T19:00:24"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
    "ayrinti": "12 banka tarandı, 18 kampanya; açılamayan: QNB, VakıfBank",
-   "tarih": "2027-01-01T15:37:28"
+   "tarih": "2027-01-01T19:00:24"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
    "ayrinti": "16 firma kampanyası, 7/8 kart kampanyasının koşulu okundu (2 firma listesi PDF'ten)",
-   "tarih": "2027-01-01T15:37:28"
+   "tarih": "2027-01-01T19:00:24"
   }
  ],
  "firmalar": [
@@ -160,6 +160,5 @@
  ],
  "yeni_sorunlar": [],
  "yeni_sorun": false,
- "veri_degisti": true,
  "veri_tarihi": "2027-01-01T15:37:28"
 }

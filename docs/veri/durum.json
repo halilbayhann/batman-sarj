@@ -1,6 +1,6 @@
 {
- "calisma": "2027-01-01T00:49:52",
- "sure_sn": 61.3,
+ "calisma": "2027-01-01T07:00:32",
+ "sure_sn": 61.0,
  "ortam": "github",
  "kaynaklar": [
   {
@@ -22,21 +22,28 @@
    "tur": "yakit",
    "durum": "ok",
    "ayrinti": "Petrol Ofisi",
-   "tarih": "2027-01-01T00:49:52"
+   "tarih": "2027-01-01T07:00:32"
   },
   {
    "ad": "Banka kampanyaları",
    "tur": "banka",
    "durum": "kismen",
    "ayrinti": "12 banka tarandı, 16 kampanya; açılamayan: QNB, VakıfBank",
-   "tarih": "2027-01-01T00:49:52"
+   "tarih": "2027-01-01T07:00:32"
   },
   {
    "ad": "İndirim koşulları",
    "tur": "indirim",
    "durum": "ok",
-   "ayrinti": "16 firma kampanyası, 6/7 kart kampanyasının koşulu okundu (1 firma listesi PDF'ten)",
-   "tarih": "2027-01-01T00:49:52"
+   "ayrinti": "16 firma kampanyası, 5/7 kart kampanyasının koşulu okundu (1 firma listesi PDF'ten)",
+   "tarih": "2027-01-01T07:00:32"
+  },
+  {
+   "ad": "ZES kampanyaları",
+   "tur": "kampanya",
+   "durum": "eski",
+   "ayrinti": "RuntimeError: Başsız Edge açılamadı: RuntimeError: Tarayıcı hata ayıklama bağlantısı açılmadı (önceki liste gösteriliyor)",
+   "tarih": null
   }
  ],
  "firmalar": [
@@ -60,7 +67,7 @@
    "id": "esarj",
    "ad": "Eşarj",
    "gosterilen": "site",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": "RuntimeError: Başsız Edge açılamadı: RuntimeError: Tarayıcı hata ayıklama bağlantısı açılmadı",
    "uyari": null,
    "github": "hata"
   },
@@ -100,7 +107,7 @@
    "id": "sarjmatik",
    "ad": "Şarjmatik",
    "gosterilen": "eski",
-   "hata": "Fiyat sayfada bulunamadı (site tasarımı değişmiş olabilir)",
+   "hata": "RuntimeError: Başsız Edge açılamadı: RuntimeError: Tarayıcı hata ayıklama bağlantısı açılmadı",
    "uyari": null,
    "github": "hata"
   },
@@ -161,5 +168,5 @@
  "yeni_sorunlar": [],
  "yeni_sorun": false,
  "veri_degisti": true,
- "veri_tarihi": "2027-01-01T00:49:52"
+ "veri_tarihi": "2027-01-01T07:00:32"
 }

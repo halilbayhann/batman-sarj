@@ -42,10 +42,10 @@
       "Auto Store"
      ],
      "nolar": [
-      "ŞRJ/3149",
       "ŞRJ/3152",
-      "ŞRJ/3150",
-      "ŞRJ/3151"
+      "ŞRJ/3149",
+      "ŞRJ/3151",
+      "ŞRJ/3150"
      ],
      "halka": true,
      "ozel": false,
@@ -588,8 +588,8 @@
      ],
      "nolar": [
       "ŞRJ/2071",
-      "ŞRJ/2069",
-      "ŞRJ/2070"
+      "ŞRJ/2070",
+      "ŞRJ/2069"
      ],
      "halka": true,
      "ozel": false,
@@ -735,9 +735,9 @@
       "Petrolcity"
      ],
      "nolar": [
-      "ŞRJ/17110",
       "ŞRJ/21467",
-      "ŞRJ/6406"
+      "ŞRJ/6406",
+      "ŞRJ/17110"
      ],
      "halka": true,
      "ozel": false,
@@ -977,8 +977,8 @@
       "Soil Petrol"
      ],
      "nolar": [
-      "ŞRJ/2079",
-      "ŞRJ/2078"
+      "ŞRJ/2078",
+      "ŞRJ/2079"
      ],
      "halka": true,
      "ozel": false,
@@ -1666,9 +1666,9 @@
      ],
      "nolar": [
       "ŞRJ/2326",
-      "ŞRJ/2327",
       "ŞRJ/2329",
-      "ŞRJ/2330"
+      "ŞRJ/2330",
+      "ŞRJ/2327"
      ],
      "halka": false,
      "ozel": true,
@@ -1704,8 +1704,8 @@
       "Derya Park"
      ],
      "nolar": [
-      "ŞRJ/5020",
-      "ŞRJ/5019"
+      "ŞRJ/5019",
+      "ŞRJ/5020"
      ],
      "halka": false,
      "ozel": true,
@@ -1833,8 +1833,8 @@
       "Nova Park"
      ],
      "nolar": [
-      "ŞRJ/5165",
-      "ŞRJ/5163"
+      "ŞRJ/5163",
+      "ŞRJ/5165"
      ],
      "halka": false,
      "ozel": true,
@@ -2026,6 +2026,6 @@
    "unvan": "WAT MOBİLİTE ÇÖZÜMLERİ TEKNOLOJİ VE TİCARET ANONİM ŞİRKETİ"
   }
  ],
- "tarih": "2027-01-01T13:00:15",
+ "tarih": "2027-01-02T13:00:24",
  "eski": false
 }
